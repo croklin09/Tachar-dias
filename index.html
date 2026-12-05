@@ -468,6 +468,21 @@
   #road .rdn .dl{background:none;padding:0}#road .rdn .dl small{color:#c27a1e;font-weight:600}
   #road .rdn .ux{color:#d9574a}
   @keyframes rdpulse{50%{box-shadow:0 0 0 9px rgba(239,159,147,.35)}}
+  #road .rdreg{position:absolute;left:-18px;right:-18px;background:linear-gradient(180deg,var(--c2),var(--c1));border-top:2px dashed rgba(51,64,59,.12);overflow:hidden}
+  #road .rgw{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-family:var(--brush);font-size:220px;line-height:1;color:rgba(51,64,59,.06);pointer-events:none}
+  #road .rgn{position:absolute;left:22px;top:10px;display:flex;flex-direction:column;line-height:1.15}
+  #road .rgn b{font-family:var(--brush);font-weight:400;font-size:22px;color:rgba(51,64,59,.55)}
+  #road .rgn small{font-size:10.5px;color:rgba(51,64,59,.45)}
+  #road .rdsvg,#road .rdn{z-index:1}
+  #road .rdn .bg{position:relative;overflow:visible}
+  #road .rdn .bg.hasfig{background:none!important;border:0!important;box-shadow:none!important;color:transparent;width:58px;height:58px}
+  #road .rdn.major .bg.hasfig{width:78px;height:78px}
+  #road .fig{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(51,64,59,.35))}
+  #road .rdn.lost .fig{filter:grayscale(1) drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+  #road .rdn.won .bg.hasfig::after{width:60px;height:3px;background:#d9574a;z-index:2}
+  #road .hero{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:0;height:0}
+  #road .hero.hasfig{width:56px;height:56px}
+  #road .hero img{width:100%;filter:drop-shadow(0 6px 6px rgba(51,64,59,.35))}
   .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
@@ -595,7 +610,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 38</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 39</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -1716,20 +1731,20 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{render
 // ===== 修行之路 · camino a La Meta =====
 const ROAD_START='2026-12-05',ROAD_GOAL='2027-03-21';
 const RANKS=[[0,'凡人','Mortal'],[150,'学徒','Aprendiz'],[400,'弟子','Discípulo'],[800,'武者','Guerrero'],[1300,'侠客','Caballero errante'],[1900,'剑仙','Inmortal de la espada'],[2600,'宗师','Gran maestro']];
-const WK_DEMONS=[['魑','Chi, demonio de la montaña'],['魅','Mei, espíritu que seduce'],['魍','Wang, espectro del agua'],['魉','Liang, sombra del pantano']];
+const WK_DEMONS=[['魑','Chi, demonio de la montaña','chi'],['魅','Mei, espíritu que seduce','mei'],['魍','Wang, espectro del agua','wang'],['魉','Liang, sombra del pantano','liang']];
 const MAJOR=[
- {d:'2026-12-25',r:['2026-12-24','2026-12-25'],g:'叉',zh:'夜叉',es:'Yaksha · Nochebuena y Navidad'},
- {d:'2027-01-01',r:['2026-12-31','2027-01-01'],g:'饕',zh:'饕餮',es:'Taotie, el glotón · Año Nuevo'},
- {d:'2027-02-06',r:['2027-02-05','2027-02-06'],g:'年',zh:'年兽',es:'Bestia Nian · Año Nuevo chino'},
- {d:'2027-03-05',r:['2027-03-05','2027-03-05'],g:'沌',zh:'混沌',es:'Hundun, el caos · 90 días'},
- {d:'2027-03-21',r:['2027-03-21','2027-03-21'],g:'心',zh:'心魔',es:'Jefe final: el demonio interior'}
+ {d:'2026-12-25',r:['2026-12-24','2026-12-25'],fig:'yecha',g:'叉',zh:'夜叉',es:'Yaksha · Nochebuena y Navidad'},
+ {d:'2027-01-01',r:['2026-12-31','2027-01-01'],fig:'taotie',g:'饕',zh:'饕餮',es:'Taotie, el glotón · Año Nuevo'},
+ {d:'2027-02-06',r:['2027-02-05','2027-02-06'],fig:'nian',g:'年',zh:'年兽',es:'Bestia Nian · Año Nuevo chino'},
+ {d:'2027-03-05',r:['2027-03-05','2027-03-05'],fig:'hundun',g:'沌',zh:'混沌',es:'Hundun, el caos · 90 días'},
+ {d:'2027-03-21',r:['2027-03-21','2027-03-21'],fig:'xinmo',g:'心',zh:'心魔',es:'Jefe final: el demonio interior'}
 ];
 const WALLS=[[4,30,'破墙'],[7,50,'七日'],[14,80,'半月'],[30,120,'一月'],[60,160,'双月'],[90,200,'百日']];
 function rdDays(a,b){const o=[];const d=parse(a),e=parse(b);while(d<=e){o.push(key(d));d.setDate(d.getDate()+1)}return o}
 function rdBosses(){
   const out=[];let i=0;const d=parse(ROAD_START),e=parse(ROAD_GOAL);
   while(d<=e){if(d.getDay()===0){const s=new Date(d);s.setDate(s.getDate()-1);const k=key(d);
-    if(!MAJOR.some(m=>m.d===k)){const w=WK_DEMONS[i++%4];out.push({d:k,r:[key(s)<ROAD_START?k:key(s),k],g:w[0],zh:w[0]+'鬼',es:w[1]+' · fin de semana',xp:25,major:false})}}
+    if(!MAJOR.some(m=>m.d===k)){const w=WK_DEMONS[i++%4];out.push({d:k,r:[key(s)<ROAD_START?k:key(s),k],fig:w[2],g:w[0],zh:w[0]+'鬼',es:w[1]+' · fin de semana',xp:25,major:false})}}
     d.setDate(d.getDate()+1)}
   MAJOR.forEach(m=>out.push({...m,xp:60,major:true}));
   return out.sort((a,b)=>a.d<b.d?-1:1);
@@ -1775,14 +1790,18 @@ function renderRoad(){
     const cls=(k===t?'t ':'')+(f[k]==='g'?'g':f[k]==='b'?'b':k<t?'x':'f');
     const ux=(state.urges||[]).filter(x=>key(new Date(x))===k).length;
     let h='<div class="rdn '+cls+(b?' boss '+st+(b.major?' major':''):'')+'" style="top:'+y+'px;left:'+xs[i]+'%" data-k="'+k+'">';
-    h+=b?'<span class="bg">'+b.g+'</span>':'<span class="dt"></span>';
+    h+=b?'<span class="bg">'+b.g+'<img class="fig" src="assets/fig/'+b.fig+'.webp" alt="" loading="lazy" onload="this.parentNode.classList.add(\'hasfig\')" onerror="this.remove()"></span>':(k===t?'<span class="dt"></span><span class="hero"><img src="assets/fig/hero.webp" alt="" onload="this.parentNode.classList.add(\'hasfig\')" onerror="this.remove()"></span>':'<span class="dt"></span>');
     if(ux)h+='<span class="ux">'+'斩'.repeat(Math.min(ux,3))+'</span>';
     if(b)h+='<span class="bl '+(xs[i]>50?'L':'R')+'"><b>'+b.zh+'</b><small>'+b.es+'</small><em>'+({won:'已斩 ✓',lost:'败',now:'今日迎战',future:''})[st]+'</em></span>';
     else if(k===t||parse(k).getDate()===1)h+='<span class="bl dl '+(xs[i]>50?'L':'R')+'"><small>'+(k===t?'今天':(parse(k).getMonth()+1)+'月')+'</small></span>';
     return h+'</div>'}).join('');
+  const REG={11:['竹林','Bosque de bambú','#cfe8d2','#e6f3df','竹'],0:['冰河','Río helado','#d4e7f2','#e8f1f8','河'],1:['雪山','Montañas nevadas','#e4def3','#f1edf9','山'],2:['山顶寺','Templo de la cima','#f8dccf','#fbeadf','寺']};
+  let bands='';[11,0,1,2].forEach(m=>{const idx=days.map((k,i)=>parse(k).getMonth()===m?i:-1).filter(i=>i>=0);if(!idx.length)return;
+    const top=(N-1-idx[idx.length-1])*H-6,bot=(N-1-idx[0])*H+H+6,r=REG[m];
+    bands+='<div class="rdreg" style="top:'+top+'px;height:'+(bot-top)+'px;--c1:'+r[2]+';--c2:'+r[3]+'"><span class="rgw" aria-hidden="true">'+r[4]+'</span><span class="rgn"><b>'+r[0]+'</b><small>'+r[1]+'</small></span></div>'});
   const pts=days.map((_,i)=>xs[i]+','+((N-1-i)*H+14)).join(' ');
   $('rdPath').style.height=(N*H+20)+'px';
-  $('rdPath').innerHTML='<svg class="rdsvg" viewBox="0 0 100 '+(N*H+20)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg><div class="rdpeak" aria-hidden="true">终</div>'+rows;
+  $('rdPath').innerHTML=bands+'<svg class="rdsvg" viewBox="0 0 100 '+(N*H+20)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg><div class="rdpeak" aria-hidden="true">终</div>'+rows;
 }
 function openRoad(){rdCheckLevel();renderRoad();$('road').classList.add('open');
   requestAnimationFrame(()=>{const n=$('rdPath').querySelector('.rdn.t')||$('rdPath').querySelector('.rdn');if(n)n.scrollIntoView({block:'center'})})}
