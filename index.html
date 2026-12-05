@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E3%80%87%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8B%E4%B9%88%E4%B9%9D%E4%BA%8C%E4%BA%94%E4%BB%8A%E4%BB%8E%E4%BF%AE%E5%80%BC%E5%81%9C%E5%85%AB%E5%85%AD%E5%86%A5%E5%86%AC%E5%88%86%E5%88%9D%E5%8D%81%E5%8D%85%E5%8D%8A%E5%8F%8C%E5%90%97%E5%9B%9B%E5%A4%84%E5%A4%8F%E5%A4%A7%E5%A4%A9%E5%A7%8B%E5%AD%90%E5%AD%97%E5%AE%9C%E5%AF%92%E5%B0%8F%E5%BB%BF%E5%BC%80%E5%BD%95%E5%BD%B1%E5%BE%97%E5%BF%8C%E6%80%8E%E6%83%8A%E6%83%B3%E6%8B%B3%E6%98%8E%E6%98%A5%E6%9A%91%E6%9C%88%E6%9C%9B%E6%9E%9C%E6%A0%87%E6%A0%B7%E6%AD%A3%E6%B0%B4%E6%B1%89%E6%B8%85%E6%BB%A1%E7%99%BD%E7%99%BE%E7%9B%AE%E7%A7%8B%E7%A7%8D%E7%AB%8B%E7%AC%AC%E7%BB%93%E7%BB%AD%E7%BD%AE%E8%85%8A%E8%87%B3%E8%8A%92%E8%9B%B0%E8%AE%BE%E8%B0%B7%E8%BF%87%E8%BF%91%E8%BF%9E%E9%99%8D%E9%9B%A8%E9%9B%AA%E9%9B%B6%E9%9C%9C%E9%9C%B2%E9%9F%B3" rel="stylesheet">
 <link rel="stylesheet" href="assets/icons/style.css">
@@ -546,6 +547,57 @@
   .chgo{padding:10px 16px;border-radius:12px;border:0;background:#8fcbb0;color:#1f3a2e;font:600 15px var(--sans);cursor:pointer}
   .chfoot{margin-top:12px}.chq{border:0;background:none;color:#5d6b64;font-size:13px;text-decoration:underline;cursor:pointer}
   @media (prefers-reduced-motion:reduce){.chbr{transition:none}}
+  /* ===== GBC pixel theme para 修行之路 ===== */
+  #road{--gb-ink:#181818;--gb-bg:#f8f0d8;--gb-red:#e04838;font-family:'DotGothic16','Geist Mono',monospace;background:#f8f0d8 !important;color:#181818}
+  #road::before{display:none}
+  #road *{font-family:inherit !important}
+  #road .rdtitle{font-size:22px;letter-spacing:.06em;color:#181818}
+  #road .rdx{border-radius:0;border:3px solid #181818;background:#fff;color:#181818;box-shadow:3px 3px 0 #181818}
+  #road .rdtop{background:#fff;border:3px solid #181818;outline:2px solid #fff;outline-offset:-7px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #181818;padding:12px}
+  #road .rdseal{border-radius:0;background:#e04838;box-shadow:3px 3px 0 #181818;width:48px;height:48px;font-size:30px;color:#fff}
+  #road .rdrk b{font-size:20px}#road .rdrk small,#road .rdsub{color:#504840}
+  #road .gbar{height:8px;border-radius:0;background:#e0d8c0;border:2px solid #181818;box-sizing:content-box}
+  #road .gbar i{background:repeating-linear-gradient(90deg,#58a848 0 6px,#307838 6px 8px) !important}
+  #road .rdurge{border-radius:0;background:#e04838;color:#fff;border:3px solid #181818;box-shadow:3px 3px 0 #181818}
+  #road .rdurge small{color:#f8d848}
+  #road .rdtabs{background:none;padding:0;gap:6px}
+  #road .rdtabs button{border-radius:0;border:3px solid #181818;background:#fff;color:#181818;box-shadow:3px 3px 0 #181818;padding:5px 2px}
+  #road .rdtabs button.on{background:#f8d848;transform:translate(2px,2px);box-shadow:1px 1px 0 #181818}
+  #road .mpbar{color:#504840}.mpsteps b{color:#e04838 !important}
+  #road .mpscroll{border-radius:0;border:3px solid #181818;box-shadow:4px 4px 0 #181818;background:#d8d0e8;overflow-x:hidden}
+  #road .mpboard{aspect-ratio:auto;margin:0 auto}
+  .mpcv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+  .mpov{position:absolute;inset:0}
+  .gbhit{position:absolute;transform:translate(-50%,-60%);width:34px;height:34px;background:none;border:0;padding:0;cursor:pointer}
+  .gbhit.big{width:64px;height:64px}
+  .gbmv{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:3px solid #181818;background:#f8d848;color:#181818;font-size:12px;line-height:1;cursor:pointer;z-index:3;animation:gbblink 1s steps(2) infinite}
+  .gbmv.foe{background:#e04838;color:#fff}
+  .gbmv.lock{background:#c0b8d0;animation:none}
+  @keyframes gbblink{50%{transform:translate(-50%,-62%)}}
+  @media (prefers-reduced-motion:reduce){.gbmv{animation:none}}
+  .gbme{position:absolute;width:1px;height:1px;pointer-events:none}
+  .gblbl{position:absolute;left:12px;transform:translateY(-50%);font-size:11px;color:#fff;background:#283878;padding:0 4px;border:2px solid #181818;pointer-events:none;z-index:2}
+  .gblbl.big{left:50%;transform:translate(-50%,-50%);font-size:14px;letter-spacing:.3em;padding:1px 8px}
+  .gbreg{position:absolute;right:6px;transform:translateY(-50%);font-size:12px;background:#fff;border:2px solid #181818;padding:0 4px;pointer-events:none;z-index:2;box-shadow:2px 2px 0 #181818}
+  .gbdlg{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;display:none;white-space:pre-line;font-size:15px;line-height:1.6;background:#fff;color:#181818;padding:14px 16px 18px;border:4px solid #181818;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #181818;cursor:pointer}
+  .gbdlg.on{display:block}
+  .gbdlg::after{content:'▼';position:absolute;right:12px;bottom:6px;font-size:11px;animation:gbblink2 .8s steps(2) infinite}
+  @keyframes gbblink2{50%{opacity:0}}
+  #road>.gbdlg{position:absolute}
+  #road .skills{background:#fff;border-radius:0;border:3px solid #181818;box-shadow:4px 4px 0 #181818}
+  #road .skg{border-radius:0;box-shadow:3px 3px 0 #181818;font-size:26px}
+  #road .skt span{color:#e04838}
+  #road .rdw{border-radius:0;border:2px solid #181818;background:#fff;color:#181818}
+  #road .rdw.on{background:#e04838;color:#fff}
+  #road .rdheat span{border-radius:0;border:2px solid #181818}
+  #road .chbox{border-radius:0;border:4px solid #181818;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #181818,6px 6px 0 rgba(0,0,0,.25);background:#fff}
+  #road .chg{border-radius:0;border:3px solid #181818;box-shadow:3px 3px 0 #181818;background:#a868d8;color:#fff}
+  #road .chop button{border-radius:0;border:3px solid #181818;box-shadow:2px 2px 0 #181818}
+  #road .chhold{border-radius:0;border:4px solid #181818;box-shadow:0 6px 0 #181818;background:#a868d8;color:#fff}
+  #road .chhold.on{box-shadow:0 1px 0 #181818}
+  #road .chbr{border-radius:0;background:#58b888;border:3px solid #181818}
+  #road .chgo{border-radius:0;border:3px solid #181818;background:#58a848;color:#fff}
+  #road .chal{background:rgba(24,24,24,.35);backdrop-filter:none}
   .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
@@ -673,7 +725,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 41</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 42</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -746,6 +798,7 @@
     <button role="tab" data-tab="war">战事 <small>Demonios</small></button>
   </div>
   <div class="chal" id="chal" role="dialog" aria-modal="true" aria-label="挑战"></div>
+  <div class="gbdlg" id="gbDlg" role="status" aria-live="polite"></div>
   <div class="rdpanel on" data-panel="map">
     <div class="mpbar"><span class="mpsteps">步 <b id="mpSteps">0</b> <small>pasos</small></span><span class="mphint" id="mpHint">Tocá un punto brillante para avanzar</span></div>
     <div class="mpscroll" id="mpScroll"><div class="mpboard" id="mpBoard"></div></div>
@@ -1887,7 +1940,7 @@ function renderRoad(){
   $('rdPath').innerHTML=bands+'<svg class="rdsvg" viewBox="0 0 100 '+(N*H+20)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg><div class="rdpeak" aria-hidden="true">终</div>'+rows;
 }
 function openRoad(){rdCheckLevel();renderRoad();renderMap();renderSkills();$('road').classList.add('open');
-  requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center'})})}
+  requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.gbme,.me');if(me)me.scrollIntoView({block:'center'})})}
 $('openRoad').onclick=openRoad;
 $('rdClose').onclick=()=>{try{chalClose()}catch(e){};$('road').classList.remove('open')};
 function logUrge(){(state.urges=state.urges||[]).push(Date.now());save();rdCheckLevel();toast('斩妖 +4 功 · Tentación vencida')}
@@ -2010,16 +2063,16 @@ function renderMap(){
 function mpMove(c,r){
   const m=mpState(),sx=skXP();if(!mpSteps())return;
   const g=GUARDS.find(q=>q.c===c&&q.r===r&&!m.won.includes(c+','+r));
-  if(g&&!mpNeed(g,sx)){toast('🔒 '+g.zh+': necesitás '+mpNeedTxt(g));return}
+  if(g&&!mpNeed(g,sx)){gbSay(g.zh+' te bloquea el paso.\nNecesitás '+mpNeedTxt(g));return}
   if(g&&!mpMove._fight){chalStart(g,()=>{mpMove._fight=true;mpMove(c,r);mpMove._fight=false});return}
   m.path.push([c,r]);
-  if(g){m.won.push(c+','+r);toast(g.final?'心魔已斩！ La Meta. 修行圆满':'斩 '+g.zh+'！ +40 功');try{const ac=bxAC();if(ac){const t=ac.currentTime+.02;[523.25,659.25,783.99,1046.5].forEach((f,i)=>pluck(f,t+i*.1,.3))}}catch(e){}}
+  if(g){m.won.push(c+','+r);gbSay(g.final?'心魔已斩！\nLa Meta. 修行圆满':'¡Venciste a '+g.zh+'!\n斩 +40 功');try{const ac=bxAC();if(ac){const t=ac.currentTime+.02;[523.25,659.25,783.99,1046.5].forEach((f,i)=>pluck(f,t+i*.1,.3))}}catch(e){}}
   const p=PICKS.find(q=>q.c===c&&q.r===r&&!m.got.includes(c+','+r));
-  if(p){m.got.push(c+','+r);toast(p.zh+' · '+p.es+' +'+p.gain[1]+' '+SK[p.gain[0]][0])}
+  if(p){m.got.push(c+','+r);gbSay('Encontraste '+p.zh+'!\n'+p.es+' · +'+p.gain[1]+' '+SK[p.gain[0]][0])}
   save();rdCheckLevel();renderRoad();renderMap();renderSkills();
-  requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center',behavior:'smooth'})});
+  requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.gbme,.me');if(me)me.scrollIntoView({block:'center',behavior:'smooth'})});
 }
-$('mpBoard').addEventListener('click',e=>{const mv=e.target.closest('.mv');if(mv){const [c,r]=mv.dataset.mv.split(',').map(Number);mpMove(c,r);return}
+$('mpBoard').addEventListener('click',e=>{const mv=e.target.closest('.mv,.gbmv');if(mv){const [c,r]=mv.dataset.mv.split(',').map(Number);mpMove(c,r);return}
   const pc=e.target.closest('[data-info]');if(pc)toast(pc.dataset.info)});
 function renderSkills(){
   const sx=skXP();
@@ -2029,7 +2082,7 @@ function renderSkills(){
 document.querySelectorAll('.rdtabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.rdtabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.rdpanel').forEach(p=>p.classList.toggle('on',p.dataset.panel===b.dataset.tab));
-  if(b.dataset.tab==='map')requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center'})});
+  if(b.dataset.tab==='map')requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.gbme,.me');if(me)me.scrollIntoView({block:'center'})});
   if(b.dataset.tab==='war')requestAnimationFrame(()=>{const n=$('rdPath').querySelector('.rdn.t');if(n)n.scrollIntoView({block:'center'})});
 });
 
@@ -2091,6 +2144,96 @@ function chalStart(g,onWin){
   if(g.final){chalWen(g,()=>chalXin(g,()=>chalWu(g,()=>chalYi(g,win))),3);return}
   ({wu:chalWu,xin:chalXin,wen:(a,b)=>chalWen(a,b,g.need[1]-1),yi:chalYi})[g.need[0]](g,win);
 }
+
+// ===== Estilo Game Boy Color: mapa en pixel art =====
+const PX={'k':'#181818','w':'#f8f8f8','r':'#e04838','R':'#a82818','o':'#f8a038','y':'#f8d848','g':'#58a848','G':'#307838','b':'#4878d8','B':'#283878','s':'#f8c8a0','p':'#a868d8','P':'#683898','n':'#a87848','N':'#704818','l':'#c8c8d8','d':'#787890','c':'#68c8e8','m':'#f890b0'};
+const SPR={
+hero:["......kkkk......",".....kkkkkk.....","....kkkkkkkk....","....krrrrrrk....","....kssssssk....","....kskssksk....","....kssssssk....",".....kssssk.....","....krrwwrrk....","...krrrwwrrrk...","...ksrrrrrrsk...","...kkrryyrrkk...","....krrrrrrk....","....krrkkrrk....","....kkk..kkk....","................"],
+demon:["................","..k..........k..",".kyk........kyk.",".kyyk.kkkk.kyyk.","..kkkkMMMMkkkk..","...kMMMMMMMMk...","..kMMwkMMkwMMk..","..kMMkkMMkkMMk..","..kMMMMMMMMMMk..","..kMMkwwwwkMMk..","..kMMMkkkkMMMk..","...kDDMMMMDDk...","..kDDDMMMMDDDk..","..kDkDDkkDDkDk..","...k.kk..kk.k...","................"],
+house:["................",".......kk.......","......krrk......","....kkrrrrkk....","...krrrrrrrrk...","..krrrrrrrrrrk..","..kkkkkkkkkkkk..","...kwwwwwwwwk...","...kwkkwwkkwk...","...kwkcwwkcwk...","...kwwwnnwwwk...","...kwwwnnwwwk...","...kkkkkkkkkk...","................","................","................"],
+chest:["................","................","................","................","...kkkkkkkkkk...","..knnnnnnnnnnk..","..knNNNNNNNNnk..","..kkkkkyykkkkk..","..knnnnyynnnnk..","..knnnnnnnnnnk..","..knnnnnnnnnnk..","..kkkkkkkkkkkk..","................","................","................","................"],
+bamboo:["..G.....","..gG..G.","..gk.Gg.","..g...g.",".Gg...gk","..g...g.","..k...g.","..g...k."],
+tree:["..kkkk..",".kGgggk.","kGgggggk","kGgGgggk",".kGgggk.","..kkkk..","...nn...","...nn..."],
+pine:["...k....","..kGk...","..kGk...",".kGGGk..",".kGgGk..","kGGgGGk.","...n....","...n...."],
+mtn:["...kk...","..kwwk..","..kwlk..",".kllldk.",".klldlk.","klldllk.","kldddldk","kkkkkkkk"],
+rock:["........","........","..kkk...",".kllkk..",".klldk..","kdldddk.","kkkkkkk.","........"],
+flower:["........","..m.....",".mym....","..m..m..","..g.mym.","..g..m..","..g..g..","........"],
+lantern:["..kk....",".krrk...",".kryk...",".krrk...","..kk....","..nn....","..nn....","..nn...."]
+};
+function sprDraw(ctx,name,x,y,sc,pal){const s=SPR[name];const sz=s.length;const p=Object.assign({},PX,pal||{});
+  for(let j=0;j<sz;j++){const row=s[j];for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;ctx.fillStyle=p[ch]||'#f0f';ctx.fillRect(x+i*sc,y+j*sc,sc,sc)}}}
+const GT=8,GS=2,GM=2,GW=(GM*2+(MC-1)*GS+1)*GT,GH=(GM*2+(MR-1)*GS+1)*GT;
+function gXY(c,r){return [(GM+c*GS)*GT+GT/2,(GM+(MR-1-r)*GS)*GT+GT/2]}
+function gHash(a,b){let x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)}
+const GREG=[{to:7,base:'#90d878',dot:'#70b858',dec:['bamboo','bamboo','flower','tree']},{to:15,base:'#c8e8e0',dot:'#a8d0c8',dec:['pine','pine','rock','tree']},{to:23,base:'#eef0f8',dot:'#d0d4e8',dec:['mtn','mtn','pine','rock']},{to:99,base:'#f0d8b0',dot:'#d8b890',dec:['lantern','tree','flower','rock']}];
+function gReg(rf){return GREG.find(g=>rf<=g.to+0.5)}
+function gRender(){
+  const cv=$('mpCv'),ctx=cv.getContext('2d');cv.width=GW;cv.height=GH;ctx.imageSmoothingEnabled=false;
+  const m=mpState(),sx=skXP();
+  const cols=GW/GT,rows=GH/GT;
+  for(let ty=0;ty<rows;ty++)for(let tx=0;tx<cols;tx++){
+    const rf=MR-1-(ty-GM)/GS;const rg=gReg(Math.max(0,rf));
+    const isRiver=RIVERS.some(([r])=>rf>r&&rf<r+1);
+    const X=tx*GT,Y=ty*GT;
+    if(isRiver){ctx.fillStyle='#4890e0';ctx.fillRect(X,Y,GT,GT);ctx.fillStyle='#88c8f8';if((tx+ty)%2===0)ctx.fillRect(X+1,Y+2,3,1);else ctx.fillRect(X+4,Y+5,3,1);continue}
+    ctx.fillStyle=rg.base;ctx.fillRect(X,Y,GT,GT);
+    ctx.fillStyle=rg.dot;for(let k=0;k<3;k++){const h=gHash(tx*7+k,ty*3+k);ctx.fillRect(X+Math.floor(h*8),Y+Math.floor(gHash(ty+k,tx)*8),1,1)}
+    const onV=(tx-GM)%GS===0&&tx>=GM&&tx<=GM+(MC-1)*GS,onH=(ty-GM)%GS===0&&ty>=GM&&ty<=GM+(MR-1)*GS;
+    const inside=tx>=GM&&tx<=GM+(MC-1)*GS&&ty>=GM&&ty<=GM+(MR-1)*GS;
+    if(!(onV&&inside)&&!(onH&&inside)){const h=gHash(tx,ty);if(h<(inside?0.33:0.6))sprDraw(ctx,rg.dec[Math.floor(gHash(ty,tx)*4)],X,Y,1)}
+  }
+  // caminos (líneas del 象棋)
+  ctx.fillStyle='#e8d098';
+  for(let r=0;r<MR;r++){const [x0,y]=gXY(0,r),[x1]=gXY(8,r);ctx.fillRect(x0-1,y-1,x1-x0+2,2)}
+  for(let c=0;c<MC;c++){const [x,y0]=gXY(c,MR-1),[,y1]=gXY(c,0);ctx.fillRect(x-1,y0,2,y1-y0)}
+  // puentes sobre ríos
+  RIVERS.forEach(([r])=>{for(let c=0;c<MC;c++){const [x,ya]=gXY(c,r+1),[,yb]=gXY(c,r);ctx.fillStyle='#a87848';ctx.fillRect(x-3,ya+2,6,yb-ya-4);ctx.fillStyle='#704818';for(let yy=ya+3;yy<yb-2;yy+=2)ctx.fillRect(x-3,yy,6,1)}});
+  // palacios: diagonales punteadas
+  [[0,2],[28,30]].forEach(([a,b])=>{const [xa,ya]=gXY(3,a),[xb,yb]=gXY(5,b);ctx.fillStyle='#c8a868';for(let t=0;t<=1;t+=0.04){ctx.fillRect(Math.round(xa+(xb-xa)*t),Math.round(ya+(yb-ya)*t),1,1);ctx.fillRect(Math.round(xb-(xb-xa)*t),Math.round(ya+(yb-ya)*t),1,1)}});
+  // intersecciones (piedritas)
+  for(let r=0;r<MR;r++)for(let c=0;c<MC;c++){const [x,y]=gXY(c,r);ctx.fillStyle='#c8b080';ctx.fillRect(x-1,y-1,2,2)}
+  // rastro
+  ctx.fillStyle='#e04838';m.path.forEach(([c,r],i)=>{if(!i)return;const [x0,y0]=gXY(...m.path[i-1]),[x1,y1]=gXY(c,r);for(let t=0;t<=1;t+=0.25)ctx.fillRect(Math.round(x0+(x1-x0)*t)-1,Math.round(y0+(y1-y0)*t)-1,2,2)});
+  // tesoros y demonios
+  PICKS.forEach(p=>{const id=p.c+','+p.r;if(m.got.includes(id)||!mpSeen(p.c,p.r))return;const [x,y]=gXY(p.c,p.r);sprDraw(ctx,p.g==='宝'?'chest':'house',x-8,y-12,1)});
+  const DC={wu:['#e86040','#a03020'],xin:['#58b888','#307858'],wen:['#5888e0','#2848a0'],yi:['#a868d8','#683898'],all:['#e04838','#681818']};
+  GUARDS.forEach(g=>{const id=g.c+','+g.r,won=m.won.includes(id);if(!won&&!mpSeen(g.c,g.r))return;const [x,y]=gXY(g.c,g.r);const col=DC[g.need[0]];
+    const sc=g.final?2:1,off=8*sc;
+    if(won){ctx.globalAlpha=.35}
+    sprDraw(ctx,'demon',x-off,y-off-4*sc,sc,{M:col[0],D:col[1]});ctx.globalAlpha=1;
+    if(won){ctx.fillStyle='#e04838';for(let k=-7;k<=7;k++)ctx.fillRect(x+k,y-4+k,2,2)}});
+  // niebla con tramado
+  for(let ty=0;ty<rows;ty++)for(let tx=0;tx<cols;tx++){const c=(tx-GM)/GS,r=MR-1-(ty-GM)/GS;if(mpSeen(c,r))continue;
+    const X=tx*GT,Y=ty*GT;ctx.fillStyle='#d8d0e8';ctx.fillRect(X,Y,GT,GT);ctx.fillStyle='#c0b8d8';
+    for(let j=0;j<GT;j++)for(let i=(j%2);i<GT;i+=2)if(gHash(tx*8+i,ty*8+j)<.35)ctx.fillRect(X+i,Y+j,1,1);
+    if(gHash(tx*3,ty*5)<.05){ctx.fillStyle='#f0ecf8';ctx.fillRect(X+1,Y+3,6,3);ctx.fillRect(X+2,Y+2,4,1)}}
+  // héroe
+  const pos=m.path[m.path.length-1],[hx,hy]=gXY(pos[0],pos[1]);sprDraw(ctx,'hero',hx-8,hy-13,1);
+}
+function renderMap(){
+  const m=mpState(),sx=skXP(),steps=mpSteps(),moves=mpMoves();
+  $('mpSteps').textContent=steps;
+  $('mpHint').textContent=steps?'▶ Elegí un camino':'Cada día 好 = 1 paso';
+  const box=$('mpScroll'),avail=Math.max(GW*2,box.clientWidth-8);const sc=Math.max(2,Math.floor(avail/GW));
+  let cv=$('mpCv');
+  if(!cv){$('mpBoard').innerHTML='<canvas id="mpCv" class="mpcv"></canvas><div class="mpov" id="mpOv"></div>';cv=$('mpCv')}
+  $('mpBoard').style.width=(GW*sc)+'px';$('mpBoard').style.height=(GH*sc)+'px';
+  gRender();
+  const P=(c,r)=>{const [x,y]=gXY(c,r);return 'left:'+(x*sc)+'px;top:'+(y*sc)+'px'};
+  let h='';
+  RIVERS.forEach(([r,zh,es],i)=>{const [,ya]=gXY(0,r+1),[,yb]=gXY(0,r);const yy=(ya+yb)/2*sc;h+='<span class="gblbl'+(i===1?' big':'')+'" style="top:'+yy+'px">'+zh+'</span>'});
+  [[3.5,'竹林'],[11.5,'冰原'],[19.5,'雪山'],[26.5,'山顶寺']].forEach(([r,zh])=>{if(!mpSeen(4,Math.round(r))&&r<26)return;const [,y]=gXY(0,r);h+='<span class="gbreg" style="top:'+(y*sc)+'px">'+zh+'</span>'});
+  PICKS.forEach(p=>{const id=p.c+','+p.r;if(m.got.includes(id)||!mpSeen(p.c,p.r))return;h+='<button class="gbhit" style="'+P(p.c,p.r)+'" data-info="'+p.zh+'\n'+p.es+' · +'+p.gain[1]+' '+SK[p.gain[0]][0]+'"></button>'});
+  GUARDS.forEach(g=>{const id=g.c+','+g.r,won=m.won.includes(id);if(!won&&!mpSeen(g.c,g.r))return;
+    h+='<button class="gbhit'+(g.final?' big':'')+'" style="'+P(g.c,g.r)+'" data-info="'+g.zh+'\n'+g.es+(won?'\n已斩 ✓':'\nNecesita '+mpNeedTxt(g))+'"></button>'});
+  if(steps)moves.forEach(([c,r])=>{const g=GUARDS.find(q=>q.c===c&&q.r===r&&!m.won.includes(c+','+r));const lock=g&&!mpNeed(g,sx);
+    h+='<button class="gbmv'+(lock?' lock':'')+(g?' foe':'')+'" style="'+P(c,r)+'" data-mv="'+c+','+r+'" aria-label="Mover">'+(lock?'×':'▼')+'</button>'});
+  const pos=m.path[m.path.length-1];h+='<span class="gbme" style="'+P(pos[0],pos[1])+'"></span>';
+  $('mpOv').innerHTML=h;
+}
+function gbSay(t){const d=$('gbDlg');d.textContent=t;d.classList.add('on')}
+$('mpBoard').addEventListener('click',e=>{const pc=e.target.closest('.gbhit');if(pc){e.stopPropagation();gbSay(pc.dataset.info)}},true);
+$('gbDlg').onclick=()=>$('gbDlg').classList.remove('on');
 </script>
 </body>
 </html>
