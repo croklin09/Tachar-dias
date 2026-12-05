@@ -380,6 +380,94 @@
   .sosstep{margin:14px auto 0;max-width:340px;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid #4a3d1f;border-radius:12px;background:#17150d}
   .sosstep b{font-size:16px;font-weight:600;color:var(--amber)}
   .sosstep small{font-size:13px;color:var(--ink2);margin-bottom:4px}
+  /* 修行之路 */
+  button.mark{border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;padding:0;touch-action:manipulation}
+  button.mark:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .mklv{position:absolute;right:-5px;top:-6px;min-width:17px;height:17px;border-radius:5px;background:var(--seal);color:#fff;font:600 10px/17px var(--sans);font-style:normal;text-align:center;padding:0 2px}
+  .mklv:empty{display:none}
+  #road{background:radial-gradient(120% 50% at 50% 0%,#18241d,var(--bg) 70%);gap:10px}
+  .rdtitle{font-family:var(--brush);font-weight:400;font-size:30px;letter-spacing:.08em;color:var(--ink)}
+  .rdx{width:40px;height:40px;border-radius:var(--r-ctl);border:1px solid var(--line);background:none;color:var(--mute);font-size:22px;cursor:pointer}
+  .rdtop{display:flex;gap:12px;align-items:center}
+  .rdseal{flex:none;width:58px;height:58px;border-radius:10px;background:var(--seal);color:#fbe9e3;font-family:var(--brush);font-size:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12)}
+  .rdmeta{flex:1;min-width:0}
+  .rdrk{display:flex;align-items:baseline;gap:8px}.rdrk b{font-family:var(--brush);font-weight:400;font-size:24px}.rdrk small{color:var(--ink2);font-size:12px}
+  .rdbar{margin:6px 0 4px}.rdbar i{background:linear-gradient(90deg,var(--moss),var(--amber))}
+  .rdsub{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .rdrow{display:flex;gap:8px;align-items:center}
+  .rdwalls{flex:1;display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .rdw{flex:none;display:flex;flex-direction:column;align-items:center;font-family:var(--brush);font-size:15px;color:var(--mute);border:1px dashed var(--line);border-radius:7px;padding:2px 5px;line-height:1.1}
+  .rdw small{font:500 9px var(--mono);opacity:.8}.rdw.on{color:#fbe9e3;background:var(--seal);border:1px solid var(--seal)}
+  .rdurge{flex:none;padding:9px 12px;border-radius:var(--r-ctl);border:1px solid #6b2f28;background:#2a1412;color:#f0b7ac;font:600 15px var(--sans);cursor:pointer;touch-action:manipulation}
+  .rdurge small{color:var(--amber);font-weight:500}
+  .rdurge:active{transform:scale(.97)}
+  .rdheat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .rdheat span{display:flex;flex-direction:column;align-items:center;border-radius:6px;padding:3px 0;background:color-mix(in srgb,var(--bad) calc(var(--h)*70%),var(--card));border:1px solid var(--line)}
+  .rdheat b{font-weight:500;font-size:12px}.rdheat small{font:500 10px var(--mono);color:var(--ink2)}
+  .rdhours{margin:0;font-size:11.5px;color:var(--mute);text-align:center}
+  .rdscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line);margin:0 -18px;padding:0 18px;
+    background:url(assets/mountains.png) center bottom/120% auto no-repeat;}
+  .rdpath{position:relative;margin:56px 0 20px}
+  .rdsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .rdsvg polyline{fill:none;stroke:#3a4a40;stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+  .rdpeak{position:absolute;left:50%;top:-50px;transform:translateX(-50%);font-family:var(--brush);font-size:30px;color:var(--seal)}
+  .rdn{position:absolute;transform:translateX(-50%);width:28px;height:28px;display:grid;place-items:center}
+  .rdn .dt{width:12px;height:12px;border-radius:50%;background:#26332c;border:2px solid #3a4a40}
+  .rdn.g .dt{background:var(--accent);border-color:var(--accent)}
+  .rdn.b .dt{background:var(--bad);border-color:var(--bad)}
+  .rdn.t .dt{width:18px;height:18px;background:var(--amber);border-color:#f3d79a;box-shadow:0 0 0 6px rgba(216,166,80,.18)}
+  .rdn .bg{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--brush);font-size:20px;background:#1d1716;color:#d4796c;border:1.5px solid #6b2f28}
+  .rdn.major .bg{width:40px;height:40px;font-size:28px;border-radius:10px;border-width:2px;box-shadow:0 0 18px rgba(196,71,58,.25)}
+  .rdn.won .bg{background:var(--seal);color:#fbe9e3;border-color:var(--seal);box-shadow:none}
+  .rdn.won .bg::after{content:'';position:absolute;width:44px;height:2px;background:#fbe9e3;transform:rotate(-35deg);opacity:.85}
+  .rdn.lost .bg{opacity:.45;filter:grayscale(.6)}
+  .rdn.now .bg{animation:rdpulse 1.6s ease-in-out infinite}
+  @keyframes rdpulse{50%{box-shadow:0 0 0 8px rgba(196,71,58,.25)}}
+  @media (prefers-reduced-motion:reduce){.rdn.now .bg{animation:none}}
+  .rdn .ux{position:absolute;top:-10px;right:-14px;font-family:var(--brush);font-size:12px;color:var(--amber)}
+  .rdn .bl{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;display:flex;flex-direction:column;line-height:1.2;pointer-events:none}
+  .rdn .bl.R{left:calc(100% + 8px)}.rdn .bl.L{right:calc(100% + 8px);align-items:flex-end;text-align:right}
+  .rdn .bl b{font-family:var(--brush);font-weight:400;font-size:17px;color:var(--ink)}
+  .rdn .bl small{font-size:10.5px;color:var(--ink2)}
+  .rdn .bl em{font-style:normal;font-size:11px;color:var(--amber)}
+  .rdn.won .bl em{color:var(--accent)}.rdn.lost .bl em{color:var(--bad)}
+  .rdn .dl small{font-size:11px;color:var(--amber)}
+  /* 修行之路 · acuarela pastel */
+  #road{--p-ink:#33403b;--p-ink2:#5d6b64;--p-jade:#8fcbb0;--p-coral:#ef9f93;--p-honey:#f4c977;--p-lav:#c9b8e6;--p-peach:#f6cdb8;--p-sky:#cfe6e4;
+    background:linear-gradient(180deg,#d7ebe8 0%,#e9e3f1 38%,#f7dcd0 72%,#f9e7c9 100%);color:var(--p-ink)}
+  #road::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(6px 6px at 12% 18%,#f4b6c2 60%,transparent 62%),radial-gradient(5px 5px at 86% 12%,#f4b6c2 60%,transparent 62%),radial-gradient(4px 4px at 72% 30%,#f7c7d1 60%,transparent 62%),radial-gradient(5px 5px at 24% 44%,#f4b6c2 60%,transparent 62%),radial-gradient(4px 4px at 90% 58%,#f7c7d1 60%,transparent 62%),radial-gradient(6px 6px at 8% 76%,#f4b6c2 60%,transparent 62%),radial-gradient(4px 4px at 60% 88%,#f7c7d1 60%,transparent 62%)}
+  #road>*{position:relative}
+  #road .rdtitle{color:var(--p-ink)}
+  #road .rdx{border-color:rgba(51,64,59,.18);color:var(--p-ink2);background:rgba(255,255,255,.45)}
+  #road .rdseal{background:#d9574a;box-shadow:0 4px 14px rgba(217,87,74,.3),inset 0 0 0 3px rgba(255,255,255,.25)}
+  #road .rdrk small,#road .rdsub,#road .rdhours{color:var(--p-ink2)}
+  #road .gbar{background:rgba(51,64,59,.12)}
+  #road .rdbar i{background:linear-gradient(90deg,var(--p-jade),var(--p-honey),var(--p-coral))}
+  #road .rdw{color:var(--p-ink2);border-color:rgba(51,64,59,.25);background:rgba(255,255,255,.4)}
+  #road .rdw.on{background:#d9574a;border-color:#d9574a;color:#fff}
+  #road .rdurge{background:linear-gradient(180deg,#f7b7aa,#ee9a8c);border:0;color:#5a1f17;box-shadow:0 4px 12px rgba(238,154,140,.45)}
+  #road .rdurge small{color:#7a2b20}
+  #road .rdheat span{border:0;background:color-mix(in srgb,var(--p-coral) calc(var(--h)*85%),rgba(255,255,255,.55))}
+  #road .rdheat b{color:var(--p-ink)}#road .rdheat small{color:var(--p-ink2)}
+  #road .rdscroll{border-top:0;background:none;border-radius:18px 18px 0 0;box-shadow:inset 0 10px 18px -14px rgba(51,64,59,.35)}
+  #road .rdsvg polyline{stroke:#b9a48c;stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}
+  #road .rdpeak{color:#d9574a;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+  #road .rdpeak::after{content:"";position:absolute;left:50%;top:6px;width:120px;height:46px;transform:translateX(-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent)}
+  #road .rdn .dt{background:rgba(255,255,255,.8);border:2px solid #c9b9a4}
+  #road .rdn.g .dt{background:var(--p-jade);border-color:#6fb594}
+  #road .rdn.b .dt{background:var(--p-coral);border-color:#e0867a}
+  #road .rdn.t .dt,#road .rdn.t.g .dt{width:18px;height:18px;background:var(--p-honey);border-color:#fff;box-shadow:0 0 0 7px rgba(244,201,119,.35)}
+  #road .rdn .bg{background:var(--p-lav);color:#4b3a6b;border:2px solid #fff;box-shadow:0 3px 10px rgba(120,100,160,.25)}
+  #road .rdn.major .bg{background:var(--p-peach);color:#8a3b2c;box-shadow:0 4px 16px rgba(217,87,74,.3)}
+  #road .rdn.won .bg{background:#d9574a;color:#fff;border-color:#fff}
+  #road .rdn.lost .bg{opacity:.4}
+  #road .rdn .bl b{color:var(--p-ink)}#road .rdn .bl small{color:var(--p-ink2)}
+  #road .rdn .bl em{color:#c27a1e}#road .rdn.won .bl em{color:#3f8f6b}#road .rdn.lost .bl em{color:#c2554a}
+  #road .rdn .bl{background:rgba(255,255,255,.55);padding:3px 7px;border-radius:8px;backdrop-filter:blur(2px)}
+  #road .rdn .dl{background:none;padding:0}#road .rdn .dl small{color:#c27a1e;font-weight:600}
+  #road .rdn .ux{color:#d9574a}
+  @keyframes rdpulse{50%{box-shadow:0 0 0 9px rgba(239,159,147,.35)}}
   .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
@@ -389,7 +477,7 @@
 <div class="wrap">
   <h1 class="sr-only">一天一天</h1>
   <header>
-    <span class="mark" aria-hidden="true">修</span>
+    <button type="button" class="mark" id="openRoad" aria-label="修行之路 · Camino a La Meta">修<i class="mklv" id="markLv" aria-hidden="true"></i></button>
     <input id="title" name="title" autocomplete="off" spellcheck="false" value="一天一天" aria-label="标题" maxlength="40">
     <button class="sosbtn" id="openSos" aria-label="SOS">SOS</button>
     <button class="gear" id="openSet" aria-label="设置"><i class="ph ph-gear-six" data-fb="⚙" aria-hidden="true"></i></button>
@@ -507,7 +595,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 37</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 38</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -565,6 +653,20 @@
     <div class="row" style="margin-top:0"><button id="bClose">关闭</button><button class="primary" id="bStart">开始</button></div>
   </div>
 </div>
+<div class="full" id="road" role="dialog" aria-modal="true" aria-labelledby="rdTitle">
+  <div class="ghead"><h3 id="rdTitle" class="rdtitle">修行之路</h3><button class="rdx" id="rdClose" aria-label="关闭">×</button></div>
+  <div class="rdtop">
+    <span class="rdseal" id="rdSeal" aria-hidden="true">凡</span>
+    <div class="rdmeta"><div class="rdrk"><b id="rdRank">凡人</b><small id="rdRankEs" lang="es"></small></div>
+      <div class="gbar rdbar"><i id="rdBar"></i></div>
+      <div class="rdsub"><span id="rdXp">0 功</span><span id="rdLeft"></span></div></div>
+  </div>
+  <div class="rdrow"><div class="rdwalls" id="rdWalls"></div><button class="rdurge" id="rdUrgeBtn">斩一妖 <small>+4</small><span id="rdUrge" class="sr-only"></span></button></div>
+  <div class="rdheat" id="rdHeat" aria-label="错 por día de la semana"></div>
+  <p class="rdhours" id="rdHours"></p>
+  <div class="rdscroll"><div class="rdpath" id="rdPath"></div></div>
+</div>
+
 <div class="full" id="game" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="ghead">
     <h3 id="gTitle">汉字</h3>
@@ -865,7 +967,7 @@ function renderFoco(){
     $('total').textContent='-';$('total').style.color='';$('goalTxt').textContent='未设定';$('left').textContent='-';
     $('arc').style.strokeDashoffset=276.5;drawSegs(null);$('newMeta').hidden=false;
   }
-  const q=message(s,g);$('qDay').textContent='第'+cnNum(q.n)+'天';$('qDay').title=q.n+' / 90';try{renderAlmanac()}catch(e){};try{renderQu()}catch(e){};try{renderTip()}catch(e){};{const y=parse(tk);y.setDate(y.getDate()-1);const yb=f[key(y)]==='b';$('msg').textContent=f[tk]==='b'?'一个“错”抹不掉你学到的东西。明天，重新开始第一天。':(yb&&!f[tk])?'绊一下不算摔倒。摔倒了，就站起来。':q.t;}
+  const q=message(s,g);$('qDay').textContent='第'+cnNum(q.n)+'天';$('qDay').title=q.n+' / 90';try{renderAlmanac()}catch(e){};try{renderQu()}catch(e){};try{renderTip()}catch(e){};try{rdCheckLevel()}catch(e){};{const y=parse(tk);y.setDate(y.getDate()-1);const yb=f[key(y)]==='b';$('msg').textContent=f[tk]==='b'?'一个“错”抹不掉你学到的东西。明天，重新开始第一天。':(yb&&!f[tk])?'绊一下不算摔倒。摔倒了，就站起来。':q.t;}
   const endK=key(fEnd());
   $('endTxt').textContent=M?parse(M.start).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' → '+parse(M.end).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'}):'-';
   // medallas foco
@@ -1173,7 +1275,7 @@ async function openSos(){
 }
 function closeSos(){$('sosPlay').pause();$('sos').classList.remove('open')}
 $('openSos').onclick=openSos;
-$('sosOk').onclick=()=>{closeSos();toast('做得好。连续记录保住了')};
+$('sosOk').onclick=()=>{closeSos();(state.urges=state.urges||[]).push(Date.now());save();try{rdCheckLevel()}catch(e){};toast('斩妖 +4 功 · 连续记录保住了')};
 $('sosBreath').onclick=()=>{closeSos();bMin=2;bOpts();bStop(false);$('breath').classList.add('open');bStart()};
 
 /* ---- 汉字 rápido ---- */
@@ -1430,6 +1532,7 @@ $('bStart').onclick=bStart;
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   if($('calm').classList.contains('on')){hideCalm();return}
+  if($('road').classList.contains('open')){$('rdClose').click();return}
   if($('game').classList.contains('open')){$('gClose').click();return}
   if($('boxer').classList.contains('open')){$('bxClose').click();return}
   if($('breath').classList.contains('open')){$('bClose').click();return}
@@ -1609,6 +1712,86 @@ async function notifSetup(){
 $('notifBtn').onclick=notifSetup;
 if(state.notif&&'Notification' in window&&Notification.permission==='granted')$('notifNote').textContent='✓ 已开启 · Activados';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{renderTip()}catch(e){}});
+
+// ===== 修行之路 · camino a La Meta =====
+const ROAD_START='2026-12-05',ROAD_GOAL='2027-03-21';
+const RANKS=[[0,'凡人','Mortal'],[150,'学徒','Aprendiz'],[400,'弟子','Discípulo'],[800,'武者','Guerrero'],[1300,'侠客','Caballero errante'],[1900,'剑仙','Inmortal de la espada'],[2600,'宗师','Gran maestro']];
+const WK_DEMONS=[['魑','Chi, demonio de la montaña'],['魅','Mei, espíritu que seduce'],['魍','Wang, espectro del agua'],['魉','Liang, sombra del pantano']];
+const MAJOR=[
+ {d:'2026-12-25',r:['2026-12-24','2026-12-25'],g:'叉',zh:'夜叉',es:'Yaksha · Nochebuena y Navidad'},
+ {d:'2027-01-01',r:['2026-12-31','2027-01-01'],g:'饕',zh:'饕餮',es:'Taotie, el glotón · Año Nuevo'},
+ {d:'2027-02-06',r:['2027-02-05','2027-02-06'],g:'年',zh:'年兽',es:'Bestia Nian · Año Nuevo chino'},
+ {d:'2027-03-05',r:['2027-03-05','2027-03-05'],g:'沌',zh:'混沌',es:'Hundun, el caos · 90 días'},
+ {d:'2027-03-21',r:['2027-03-21','2027-03-21'],g:'心',zh:'心魔',es:'Jefe final: el demonio interior'}
+];
+const WALLS=[[4,30,'破墙'],[7,50,'七日'],[14,80,'半月'],[30,120,'一月'],[60,160,'双月'],[90,200,'百日']];
+function rdDays(a,b){const o=[];const d=parse(a),e=parse(b);while(d<=e){o.push(key(d));d.setDate(d.getDate()+1)}return o}
+function rdBosses(){
+  const out=[];let i=0;const d=parse(ROAD_START),e=parse(ROAD_GOAL);
+  while(d<=e){if(d.getDay()===0){const s=new Date(d);s.setDate(s.getDate()-1);const k=key(d);
+    if(!MAJOR.some(m=>m.d===k)){const w=WK_DEMONS[i++%4];out.push({d:k,r:[key(s)<ROAD_START?k:key(s),k],g:w[0],zh:w[0]+'鬼',es:w[1]+' · fin de semana',xp:25,major:false})}}
+    d.setDate(d.getDate()+1)}
+  MAJOR.forEach(m=>out.push({...m,xp:60,major:true}));
+  return out.sort((a,b)=>a.d<b.d?-1:1);
+}
+function rdStatus(b){const t=todayK(),f=state.foco;const ds=rdDays(b.r[0],b.r[1]);
+  if(ds.some(x=>f[x]==='b'))return 'lost';
+  if(ds[ds.length-1]>t||(ds.includes(t)&&f[t]!=='g'))return ds[0]<=t?'now':'future';
+  return ds.every(x=>f[x]==='g')?'won':'lost';
+}
+function rdBest(){const f=state.foco;let best=0,cur=0;for(const k of rdDays(ROAD_START,todayK())){if(f[k]==='g'){cur++;best=Math.max(best,cur)}else if(f[k]==='b'||k<todayK())cur=f[k]==='g'?cur:0}return best}
+function rdXP(){
+  const f=state.foco,t=todayK();let xp=0;const parts={hao:0,fit:0,med:0,qu:0,urge:0,boss:0,wall:0};
+  for(const k of rdDays(ROAD_START,t)){
+    if(f[k]==='g'){xp+=10;parts.hao+=10}
+    if(state.trained.includes(k)){xp+=5;parts.fit+=5}
+    if((state.medit[k]||0)>=600){xp+=5;parts.med+=5}
+    if((state.qu[k]||[]).length){xp+=3;parts.qu+=3}
+  }
+  const u=(state.urges||[]).filter(x=>x>=parse(ROAD_START).getTime()).length;xp+=u*4;parts.urge=u*4;
+  for(const b of rdBosses())if(rdStatus(b)==='won'){xp+=b.xp;parts.boss+=b.xp}
+  const best=rdBest();for(const w of WALLS)if(best>=w[0]){xp+=w[1];parts.wall+=w[1]}
+  return {xp,parts,best,urges:u};
+}
+function rdRank(xp){let i=0;RANKS.forEach((r,j)=>{if(xp>=r[0])i=j});const n=RANKS[i+1];return {i,r:RANKS[i],next:n,pct:n?(xp-RANKS[i][0])/(n[0]-RANKS[i][0]):1}}
+function rdCheckLevel(){const {xp}=rdXP(),rk=rdRank(xp);if((state.rankI??-1)<rk.i){const up=state.rankI!=null;state.rankI=rk.i;save();if(up)toast('升级！'+rk.r[1]+' · Subiste a '+rk.r[2])}
+  const b=$('markLv');if(b)b.textContent=cnNum(rk.i)}
+function renderRoad(){
+  const {xp,best,urges}=rdXP(),rk=rdRank(xp),t=todayK(),f=state.foco;
+  $('rdSeal').textContent=rk.r[1].slice(-1);$('rdRank').textContent=rk.r[1];$('rdRankEs').textContent=rk.r[2];
+  $('rdXp').textContent=xp+(rk.next?' / '+rk.next[0]:'')+' 功';$('rdBar').style.transform='scaleX('+Math.max(.02,rk.pct)+')';
+  const left=Math.round((parse(ROAD_GOAL)-parse(t))/864e5);$('rdLeft').textContent='心魔 · 还有 '+left+' 天';
+  $('rdUrge').textContent='斩妖 '+urges;
+  $('rdWalls').innerHTML=WALLS.map(w=>'<span class="rdw'+(best>=w[0]?' on':'')+'" title="'+w[0]+' días seguidos">'+w[2]+'<small>'+w[0]+'</small></span>').join('');
+  // mapa de riesgo: 错 por día de semana (historial completo) + tentaciones por franja
+  const wd=[0,0,0,0,0,0,0];Object.entries(f).forEach(([k,v])=>{if(v==='b')wd[(parse(k).getDay()+6)%7]++});const mx=Math.max(1,...wd);
+  $('rdHeat').innerHTML='一二三四五六日'.split('').map((c,i)=>'<span style="--h:'+(wd[i]/mx).toFixed(2)+'"><b>'+c+'</b><small>'+wd[i]+'</small></span>').join('');
+  const fr=[0,0,0,0];(state.urges||[]).forEach(x=>{const h=new Date(x).getHours();fr[h<6?3:h<12?0:h<18?1:2]++});
+  $('rdHours').textContent='斩妖 · 上午 '+fr[0]+' · 下午 '+fr[1]+' · 晚上 '+fr[2]+' · 深夜 '+fr[3];
+  // sendero
+  const days=rdDays(ROAD_START,ROAD_GOAL),bosses=Object.fromEntries(rdBosses().map(b=>[b.d,b]));
+  const H=40,N=days.length,xs=days.map((_,i)=>50+30*Math.sin(i/2.3));
+  const rows=days.map((k,i)=>{const b=bosses[k],st=b?rdStatus(b):null,y=(N-1-i)*H;
+    const cls=(k===t?'t ':'')+(f[k]==='g'?'g':f[k]==='b'?'b':k<t?'x':'f');
+    const ux=(state.urges||[]).filter(x=>key(new Date(x))===k).length;
+    let h='<div class="rdn '+cls+(b?' boss '+st+(b.major?' major':''):'')+'" style="top:'+y+'px;left:'+xs[i]+'%" data-k="'+k+'">';
+    h+=b?'<span class="bg">'+b.g+'</span>':'<span class="dt"></span>';
+    if(ux)h+='<span class="ux">'+'斩'.repeat(Math.min(ux,3))+'</span>';
+    if(b)h+='<span class="bl '+(xs[i]>50?'L':'R')+'"><b>'+b.zh+'</b><small>'+b.es+'</small><em>'+({won:'已斩 ✓',lost:'败',now:'今日迎战',future:''})[st]+'</em></span>';
+    else if(k===t||parse(k).getDate()===1)h+='<span class="bl dl '+(xs[i]>50?'L':'R')+'"><small>'+(k===t?'今天':(parse(k).getMonth()+1)+'月')+'</small></span>';
+    return h+'</div>'}).join('');
+  const pts=days.map((_,i)=>xs[i]+','+((N-1-i)*H+14)).join(' ');
+  $('rdPath').style.height=(N*H+20)+'px';
+  $('rdPath').innerHTML='<svg class="rdsvg" viewBox="0 0 100 '+(N*H+20)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg><div class="rdpeak" aria-hidden="true">终</div>'+rows;
+}
+function openRoad(){rdCheckLevel();renderRoad();$('road').classList.add('open');
+  requestAnimationFrame(()=>{const n=$('rdPath').querySelector('.rdn.t')||$('rdPath').querySelector('.rdn');if(n)n.scrollIntoView({block:'center'})})}
+$('openRoad').onclick=openRoad;
+$('rdClose').onclick=()=>$('road').classList.remove('open');
+function logUrge(){(state.urges=state.urges||[]).push(Date.now());save();rdCheckLevel();toast('斩妖 +4 功 · Tentación vencida')}
+$('rdUrgeBtn').onclick=()=>{logUrge();renderRoad()};
+$('rdPath').addEventListener('click',e=>{const n=e.target.closest('.rdn');if(!n)return;const b=rdBosses().find(x=>x.d===n.dataset.k);
+  if(b)toast(b.zh+' · '+b.es);});
 </script>
 </body>
 </html>
