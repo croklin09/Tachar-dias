@@ -507,7 +507,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 36</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 37</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -1571,12 +1571,14 @@ const TIPS={
  night:['二十一点了。手机放厨房。','Son más de las 21. El celular a la cocina.'],
  wall:['第{n}天：这是你的墙。今晚出门，或和人在一起。','Día {n}: es tu pared. Esta noche, afuera o con gente.'],
  after:['绊一下不算摔倒。摔倒了，就站起来。','Tropezón no es caída. Y si caés, levantate.'],
- weekend:['周末风险高。中午前出门，约一个人。','Fin de semana, día de riesgo. Salí antes del mediodía y vé a alguien.']
+ weekend:['周末风险高。中午前出门，约一个人。','Fin de semana, día de riesgo. Salí antes del mediodía y vé a alguien.'],
+ home:['到家了：洗澡，吃饭，床上不看屏幕。','Llegaste a casa: ducha, comida y nada de pantalla en la cama.']
 };
 function tipFor(now,st,inApp){
   const h=now.getHours(),dw=now.getDay();
   if(st.todayBad)return null;
   if(h>=21)return {id:'night',t:TIPS.night};
+  if(dw>=1&&dw<=5&&h>=18)return {id:'home',t:TIPS.home};
   if(st.dayN===3||st.dayN===4)return {id:'wall'+st.dayN,t:TIPS.wall.map(x=>x.replace('{n}',st.dayN))};
   if(!inApp&&st.yBad&&!st.todayMarked)return {id:'after',t:TIPS.after};
   if((dw===5&&h>=12)||dw===6||dw===0)return {id:'weekend',t:TIPS.weekend};

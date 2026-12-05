@@ -1,4 +1,4 @@
-const CACHE = 'tachar-dias-v36';
+const CACHE = 'tachar-dias-v37';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/fonts/fonts.css', 'assets/fonts/geist-latin-400-normal.woff2', 'assets/fonts/geist-latin-500-normal.woff2', 'assets/fonts/geist-latin-600-normal.woff2', 'assets/fonts/geist-latin-700-normal.woff2', 'assets/fonts/geist-mono-latin-400-normal.woff2', 'assets/fonts/geist-mono-latin-500-normal.woff2', 'assets/fonts/geist-mono-latin-600-normal.woff2', 'assets/icons/style.css', 'assets/icons/Phosphor.woff2', 'assets/mountains.png', 'icon-192.png', 'apple-touch-icon.png', 'icon-512.png', 'icon-192-maskable.png', 'icon-512-maskable.png'];
 
 self.addEventListener('install', e => {
@@ -30,7 +30,8 @@ const TIPS = {
   night: ['二十一点了。手机放厨房。', 'Son más de las 21. El celular a la cocina.'],
   wall: ['第{n}天：这是你的墙。今晚出门，或和人在一起。', 'Día {n}: es tu pared. Esta noche, afuera o con gente.'],
   after: ['绊一下不算摔倒。摔倒了，就站起来。', 'Tropezón no es caída. Y si caés, levantate.'],
-  weekend: ['周末风险高。中午前出门，约一个人。', 'Fin de semana, día de riesgo. Salí antes del mediodía y vé a alguien.']
+  weekend: ['周末风险高。中午前出门，约一个人。', 'Fin de semana, día de riesgo. Salí antes del mediodía y vé a alguien.'],
+  home: ['到家了：洗澡，吃饭，床上不看屏幕。', 'Llegaste a casa: ducha, comida y nada de pantalla en la cama.']
 };
 function kday(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 async function tipNotify(){
@@ -41,6 +42,7 @@ async function tipNotify(){
   const h = now.getHours(), dw = now.getDay(); let tp = null;
   if (fresh && st.todayBad) return;
   if (h >= 21) tp = {id:'night', t:TIPS.night};
+  else if (dw >= 1 && dw <= 5 && h >= 18) tp = {id:'home', t:TIPS.home};
   else if (fresh && (st.dayN === 3 || st.dayN === 4)) tp = {id:'wall', t:TIPS.wall.map(x => x.replace('{n}', st.dayN))};
   else if (fresh && st.yBad && !st.todayMarked) tp = {id:'after', t:TIPS.after};
   else if ((dw === 5 && h >= 12) || dw === 6 || dw === 0) tp = {id:'weekend', t:TIPS.weekend};
