@@ -521,6 +521,31 @@
   .skb{flex:1;min-width:0}.skt{display:flex;justify-content:space-between;font-size:14px}.skt b{font-weight:600}.skt span{font:700 14px var(--mono);color:#c2554a}
   .skb .gbar{margin:5px 0 3px;background:rgba(51,64,59,.12)}.skb small{font-size:11px;color:var(--p-ink2)}
   .rdlbl{margin:4px 0 0;font-size:12px;color:var(--p-ink2)}
+  .mpfog{z-index:1;pointer-events:none}
+  .pc,.mv{z-index:2}.pc.me{z-index:4}
+  .chal{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(233,227,241,.75);backdrop-filter:blur(6px)}
+  .chal.open{display:flex}
+  #road>.chal{position:absolute}
+  .mv.onfoe{width:46px;height:46px;background:transparent;border:3px solid #f4c977}
+  .mv.onfoe.lock{border-color:#d5cbe3;background:transparent}
+  .chbox{width:100%;max-width:380px;background:#fffaf4;border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 20px 50px rgba(90,70,110,.3);position:relative}
+  .chg{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:var(--brush);font-size:42px;background:radial-gradient(circle at 35% 30%,#efe6fb,#c9b8e6);color:#4b3a6b;border:4px solid #fff;box-shadow:0 6px 0 rgba(90,70,110,.25)}
+  .chbox h4{margin:30px 0 2px;font-family:var(--brush);font-weight:400;font-size:28px;color:#33403b}
+  .chz{margin:0;font-size:15px;color:#33403b}.che{margin:2px 0 10px;font-size:12.5px;color:#5d6b64}
+  .chbody{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .cht{font:700 44px var(--mono);color:#d9574a;font-variant-numeric:tabular-nums}
+  .chc{font:700 26px var(--mono);color:#33403b}.chs{font-size:10.5px;color:#5d6b64}
+  .chbr{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#bfe3d2,#8fcbb0);transition:transform 4s ease-in-out}
+  .chbr.in{transform:scale(1.6);transition-duration:4s}.chbr.out{transform:scale(.8);transition-duration:6s}
+  .chpr{font-size:12px;color:#5d6b64}.chhz{font-size:52px;color:#33403b;line-height:1.1}
+  .chop{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .chop button{padding:12px 6px;border-radius:12px;border:2px solid #e6dff0;background:#fff;font:500 14px var(--sans);color:#33403b;cursor:pointer}
+  .chop button.ok{background:#bfe3d2;border-color:#8fcbb0}.chop button.no{background:#f6cdc6;border-color:#ef9f93}
+  .chhold{width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#f3e3ff,#c9a6e0);color:#4b3a6b;font:700 18px var(--sans);box-shadow:0 8px 0 #a888c4;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+  .chhold.on{transform:translateY(6px);box-shadow:0 2px 0 #a888c4;background:radial-gradient(circle at 35% 30%,#fff,#d9b9ef)}
+  .chgo{padding:10px 16px;border-radius:12px;border:0;background:#8fcbb0;color:#1f3a2e;font:600 15px var(--sans);cursor:pointer}
+  .chfoot{margin-top:12px}.chq{border:0;background:none;color:#5d6b64;font-size:13px;text-decoration:underline;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.chbr{transition:none}}
   .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
@@ -648,7 +673,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 40</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 41</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -720,6 +745,7 @@
     <button role="tab" data-tab="char">角色 <small>Personaje</small></button>
     <button role="tab" data-tab="war">战事 <small>Demonios</small></button>
   </div>
+  <div class="chal" id="chal" role="dialog" aria-modal="true" aria-label="挑战"></div>
   <div class="rdpanel on" data-panel="map">
     <div class="mpbar"><span class="mpsteps">步 <b id="mpSteps">0</b> <small>pasos</small></span><span class="mphint" id="mpHint">Tocá un punto brillante para avanzar</span></div>
     <div class="mpscroll" id="mpScroll"><div class="mpboard" id="mpBoard"></div></div>
@@ -1602,6 +1628,7 @@ $('bStart').onclick=bStart;
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   if($('calm').classList.contains('on')){hideCalm();return}
+  if($('chal').classList.contains('open')){$('chQuit').click();return}
   if($('road').classList.contains('open')){$('rdClose').click();return}
   if($('game').classList.contains('open')){$('gClose').click();return}
   if($('boxer').classList.contains('open')){$('bxClose').click();return}
@@ -1862,7 +1889,7 @@ function renderRoad(){
 function openRoad(){rdCheckLevel();renderRoad();renderMap();renderSkills();$('road').classList.add('open');
   requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center'})})}
 $('openRoad').onclick=openRoad;
-$('rdClose').onclick=()=>$('road').classList.remove('open');
+$('rdClose').onclick=()=>{try{chalClose()}catch(e){};$('road').classList.remove('open')};
 function logUrge(){(state.urges=state.urges||[]).push(Date.now());save();rdCheckLevel();toast('斩妖 +4 功 · Tentación vencida')}
 $('rdUrgeBtn').onclick=()=>{logUrge();renderRoad();try{renderSkills()}catch(e){}};
 $('rdPath').addEventListener('click',e=>{const n=e.target.closest('.rdn');if(!n)return;const b=rdBosses().find(x=>x.d===n.dataset.k);
@@ -1971,11 +1998,12 @@ function renderMap(){
   let h=mpSvg();
   const trail=m.path.map(([c,r])=>mpXY(c,r).join(',')).join(' ');
   h+='<svg class="mpsvg" viewBox="0 0 '+MW+' '+MH+'" aria-hidden="true"><polyline points="'+trail+'" fill="none" stroke="#e58f7f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 8"/></svg>';
-  PICKS.forEach(p=>{const id=p.c+','+p.r;if(m.got.includes(id))return;h+='<button class="pc pick" style="'+P(p.c,p.r)+'" data-info="'+p.zh+' · '+p.es+' · +'+p.gain[1]+' '+SK[p.gain[0]][0]+'">'+p.g+'</button>'});
-  GUARDS.forEach(g=>{const id=g.c+','+g.r,won=m.won.includes(id),ok=mpNeed(g,sx);
+  PICKS.forEach(p=>{const id=p.c+','+p.r;if(m.got.includes(id)||!mpSeen(p.c,p.r))return;h+='<button class="pc pick" style="'+P(p.c,p.r)+'" data-info="'+p.zh+' · '+p.es+' · +'+p.gain[1]+' '+SK[p.gain[0]][0]+'">'+p.g+'</button>'});
+  h+=mpFog();
+  GUARDS.forEach(g=>{const id=g.c+','+g.r,won=m.won.includes(id),ok=mpNeed(g,sx);if(!won&&!mpSeen(g.c,g.r))return;
     h+='<button class="pc foe'+(won?' won':'')+(g.final?' final':'')+(!won&&!ok?' lock':'')+'" style="'+P(g.c,g.r)+'" data-info="'+g.zh+' · '+g.es+(won?' · 已斩 ✓':' · Necesita '+mpNeedTxt(g))+'">'+g.g+'</button>'});
   if(steps)moves.forEach(([c,r])=>{const g=GUARDS.find(q=>q.c===c&&q.r===r&&!m.won.includes(c+','+r));const lock=g&&!mpNeed(g,sx);
-    h+='<button class="mv'+(lock?' lock':'')+'" style="'+P(c,r)+'" data-mv="'+c+','+r+'" aria-label="Mover"></button>'});
+    h+='<button class="mv'+(g?' onfoe':'')+(lock?' lock':'')+'" style="'+P(c,r)+'" data-mv="'+c+','+r+'" aria-label="Mover"></button>'});
   h+='<div class="pc me" style="'+P(pos[0],pos[1])+'" aria-label="Vos">修</div>';
   $('mpBoard').innerHTML=h;
 }
@@ -1983,8 +2011,9 @@ function mpMove(c,r){
   const m=mpState(),sx=skXP();if(!mpSteps())return;
   const g=GUARDS.find(q=>q.c===c&&q.r===r&&!m.won.includes(c+','+r));
   if(g&&!mpNeed(g,sx)){toast('🔒 '+g.zh+': necesitás '+mpNeedTxt(g));return}
+  if(g&&!mpMove._fight){chalStart(g,()=>{mpMove._fight=true;mpMove(c,r);mpMove._fight=false});return}
   m.path.push([c,r]);
-  if(g){m.won.push(c+','+r);toast(g.final?'心魔已斩！ La Meta. 修行圆满':'斩 '+g.zh+'！ +40 功')}
+  if(g){m.won.push(c+','+r);toast(g.final?'心魔已斩！ La Meta. 修行圆满':'斩 '+g.zh+'！ +40 功');try{const ac=bxAC();if(ac){const t=ac.currentTime+.02;[523.25,659.25,783.99,1046.5].forEach((f,i)=>pluck(f,t+i*.1,.3))}}catch(e){}}
   const p=PICKS.find(q=>q.c===c&&q.r===r&&!m.got.includes(c+','+r));
   if(p){m.got.push(c+','+r);toast(p.zh+' · '+p.es+' +'+p.gain[1]+' '+SK[p.gain[0]][0])}
   save();rdCheckLevel();renderRoad();renderMap();renderSkills();
@@ -2003,6 +2032,65 @@ document.querySelectorAll('.rdtabs button').forEach(b=>b.onclick=()=>{
   if(b.dataset.tab==='map')requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center'})});
   if(b.dataset.tab==='war')requestAnimationFrame(()=>{const n=$('rdPath').querySelector('.rdn.t');if(n)n.scrollIntoView({block:'center'})});
 });
+
+// ===== 雾 niebla + 挑战 combates =====
+function mpSeen(c,r){const m=mpState();if(r>=27)return true;return m.path.some(([a,b])=>Math.hypot(a-c,(b-r)*0.9)<=2.6)}
+function mpFog(){
+  const m=mpState();
+  const holes=m.path.map(([c,r])=>{const [x,y]=mpXY(c,r);return '<circle cx="'+x+'" cy="'+y+'" r="'+(CW*2.9)+'" fill="url(#fh)"/>'}).join('');
+  const top=mpXY(4,29);
+  return '<svg class="mpsvg mpfog" viewBox="0 0 '+MW+' '+MH+'" aria-hidden="true"><defs>'+
+   '<radialGradient id="fh"><stop offset="55%" stop-color="#000"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+   '<mask id="fm"><rect width="'+MW+'" height="'+MH+'" fill="#fff"/>'+holes+'<ellipse cx="'+top[0]+'" cy="'+(top[1]-10)+'" rx="'+(CW*2.6)+'" ry="'+(CW*2.2)+'" fill="url(#fh)"/></mask>'+
+   '<pattern id="cl" width="90" height="70" patternUnits="userSpaceOnUse"><rect width="90" height="70" fill="#ece6f2"/>'+
+   '<path d="M10 40 q8-14 20-6 q4-12 16-6 q12-4 14 8 q10 2 6 12 h-52 q-8-4-4-8z" fill="#f7f3fa" stroke="#c9bedb" stroke-width="1.2"/>'+
+   '<path d="M52 18 q6 -6 12 0 q6 -2 8 4 q-4 6 -10 2 q-4 4 -10 -6z" fill="#f7f3fa" stroke="#c9bedb" stroke-width="1"/>'+
+   '<path d="M20 46 q6 -6 12 -2 q4 4 0 7" fill="none" stroke="#c9bedb" stroke-width="1"/></pattern></defs>'+
+   '<rect width="'+MW+'" height="'+MH+'" fill="url(#cl)" mask="url(#fm)" opacity=".96"/></svg>';
+}
+const CH={on:false,timer:null};
+function chalClose(){clearInterval(CH.timer);CH.on=false;$('chal').classList.remove('open')}
+function chalUI(g,zh,es,body,foot){
+  $('chal').innerHTML='<div class="chbox"><span class="chg">'+g.g+'</span><h4>'+g.zh+'</h4><p class="chz">'+zh+'</p><p class="che" lang="es">'+es+'</p><div class="chbody" id="chBody">'+body+'</div><div class="chfoot">'+(foot||'')+'<button class="chq" id="chQuit">认输 · Rendirse</button></div></div>';
+  $('chal').classList.add('open');$('chQuit').onclick=()=>{chalClose();toast(g.zh+' sigue ahí. Volvé cuando quieras')};
+}
+function chalTimer(sec,tick,done){let left=sec;const el=()=>$('chT');if(el())el().textContent=left;clearInterval(CH.timer);
+  CH.timer=setInterval(()=>{left--;if(el())el().textContent=left;tick&&tick(left);if(left<=0){clearInterval(CH.timer);done()}},1000)}
+function chalWu(g,next){
+  const C=['1 · 2','1 · 1 · 2','1 · 2 · 3','2 · 3 · 2','1 · 2 · 5 · 2','3 · 2 · 3','1 · 6 · 3 · 2','5 · 6','1 · 2 · 1 · 2'];
+  chalUI(g,'影子拳六十秒。','Sombra 60 segundos: tirá cada combinación que aparece.','<div class="cht" id="chT">60</div><div class="chc" id="chC">'+C[0]+'</div><small class="chs">1 jab · 2 cross · 3 gancho · 4 gancho atrás · 5 upper · 6 upper atrás</small>');
+  try{sndBell(1)}catch(e){}
+  chalTimer(60,l=>{if(l%4===0&&$('chC'))$('chC').textContent=C[Math.floor(Math.random()*C.length)]},()=>{try{sndBell(3)}catch(e){};next()});
+}
+function chalXin(g,next){
+  chalUI(g,'静心六十秒。','Respirá 60 segundos: inhalá cuando crece, exhalá cuando se achica.','<div class="cht" id="chT">60</div><div class="chbr" id="chBr"></div><div class="chc" id="chC">吸</div>');
+  let ph=0;const br=$('chBr');br.classList.add('in');
+  chalTimer(60,l=>{ph=(60-l)%10;const inn=ph<4;br.classList.toggle('in',inn);br.classList.toggle('out',!inn);if($('chC'))$('chC').textContent=inn?'吸 · inhalá':'呼 · exhalá'},()=>next());
+}
+function chalWen(g,next,lvl){
+  const pool=VOCAB.filter(v=>v[0]<=Math.max(1,Math.min(3,lvl||2)));const qs=shuffle(pool.slice()).slice(0,5);let i=0,ok=0;
+  chalUI(g,'五题对四题。','5 preguntas de 汉字: acertá 4 para vencerlo.','');
+  const ask=()=>{if(i>=5){if(ok>=4)next();else{$('chBody').innerHTML='<p class="chc">'+ok+' / 5</p><button class="chgo" id="chRe">再来 · Otra vez</button>';$('chRe').onclick=()=>chalWen(g,next,lvl)}return}
+    const q=qs[i],opts=shuffle([q,...shuffle(pool.filter(v=>v!==q)).slice(0,3)]);
+    $('chBody').innerHTML='<div class="chpr">'+(i+1)+' / 5 · ✓ '+ok+'</div><div class="chhz">'+q[1]+'</div><div class="chop">'+opts.map((o,j)=>'<button data-j="'+j+'">'+o[3]+'</button>').join('')+'</div>';
+    $('chBody').querySelectorAll('.chop button').forEach(b=>b.onclick=()=>{const r=opts[+b.dataset.j]===q;if(r)ok++;b.classList.add(r?'ok':'no');
+      if(!r)$('chBody').querySelectorAll('.chop button').forEach(x=>{if(opts[+x.dataset.j]===q)x.classList.add('ok')});
+      (state.hzLog=state.hzLog||[]).push([Date.now(),r?1:0]);setTimeout(()=>{i++;ask()},650)})};
+  ask();
+}
+function chalYi(g,next){
+  chalUI(g,'按住二十秒，不放手。','Voluntad: mantené apretado 20 segundos sin soltar. Si soltás, vuelve a cero.','<div class="cht" id="chT">20</div><button class="chhold" id="chHold">按住 · Mantené</button>');
+  const b=$('chHold');let t0=0,iv=null;
+  const stop=()=>{clearInterval(iv);iv=null;if($('chT'))$('chT').textContent=20;b.classList.remove('on')};
+  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);t0=Date.now();b.classList.add('on');
+    iv=setInterval(()=>{const l=20-Math.floor((Date.now()-t0)/1000);if($('chT'))$('chT').textContent=Math.max(0,l);if(l<=0){clearInterval(iv);b.onpointerup=b.onpointercancel=null;next()}},200)};
+  b.onpointerup=b.onpointercancel=stop;
+}
+function chalStart(g,onWin){
+  CH.on=true;const win=()=>{chalClose();onWin()};
+  if(g.final){chalWen(g,()=>chalXin(g,()=>chalWu(g,()=>chalYi(g,win))),3);return}
+  ({wu:chalWu,xin:chalXin,wen:(a,b)=>chalWen(a,b,g.need[1]-1),yi:chalYi})[g.need[0]](g,win);
+}
 </script>
 </body>
 </html>
