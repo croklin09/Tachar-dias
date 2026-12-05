@@ -22,7 +22,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);height:100%;overflow:hidden}
   body{height:100vh;height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
-  .wrap{max-width:460px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+  .wrap{max-width:460px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.wrap::-webkit-scrollbar{display:none}
   header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
   #title{font-family:var(--sans);font-size:24px;font-weight:700;background:none;border:0;color:var(--ink);width:100%;padding:4px 0;outline:none}
   #title:focus{border-bottom:1px dashed var(--line)}
@@ -44,11 +44,11 @@
   .btn:active{transform:scale(.98)}
   .btn.done{background:var(--card);color:var(--ok);border:1px solid var(--line)}
   .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:13px 18px}
-  .cal{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:10px 12px}
+  .cal{flex:1 0 auto;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:10px 12px}
   .calhead{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
   .calhead h2{font-family:var(--sans);font-weight:500;font-size:19px;margin:0}
   .calhead button{background:none;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:var(--r-ctl);font-size:16px;cursor:pointer}
-  .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto repeat(6,minmax(0,1fr));gap:5px}
+  .grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto repeat(var(--wk,6),minmax(34px,1fr));gap:5px}
   .dow{font-size:11px;color:var(--mute);text-align:center;padding-bottom:4px}
   .day{position:relative;min-height:0;border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;font-size:14px;background:#18211c;border:1px solid transparent;cursor:pointer;user-select:none}
   .day.empty{background:none;cursor:default}
@@ -370,6 +370,16 @@
   .qudo:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
   .qchip{font-size:11px;font-weight:600;color:var(--amber);border:1px solid #5a4a26;border-radius:5px;padding:1px 6px;letter-spacing:0;text-transform:none}
   .qchip.on{background:var(--amber);color:#1c1406;border-color:var(--amber)}
+  .tip{flex:none;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#1d1a10,#16150e);border:1px solid #4a3d1f;border-left:3px solid var(--amber);border-radius:var(--r-card);padding:6px 6px 6px 11px}
+  .tip[hidden]{display:none}
+  .tipt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tipt b{font-weight:600;font-size:14px;color:var(--ink);line-height:1.35}
+  .tipt small{font-size:12px;color:var(--ink2);line-height:1.35}
+  .tipx{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+  .tipx:focus-visible{outline:2px solid var(--amber)}
+  .sosstep{margin:14px auto 0;max-width:340px;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid #4a3d1f;border-radius:12px;background:#17150d}
+  .sosstep b{font-size:16px;font-weight:600;color:var(--amber)}
+  .sosstep small{font-size:13px;color:var(--ink2);margin-bottom:4px}
   .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
@@ -418,6 +428,8 @@
     </div>
     <div class="medals" id="medals"></div>
   </section>
+
+  <div class="tip" id="tip" hidden role="status"><div class="tipt"><b id="tipZh" lang="zh-CN"></b><small id="tipEs" lang="es"></small></div><button type="button" class="tipx" id="tipX" aria-label="关闭">×</button></div>
 
   <div class="actions" style="grid-template-columns:1fr auto auto auto">
     <button class="btn" id="todayBtn">今天 好</button>
@@ -490,10 +502,12 @@
       <audio id="sosPlayer" controls hidden></audio>
       <div class="row" id="sosActions" hidden><button class="danger" id="sosDel">删除 SOS 录音</button></div>
     </div>
+    <div class="row"><button id="notifBtn">开启提醒 · Activar avisos</button></div>
+    <p class="note" id="notifNote" style="margin-top:4px"></p>
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 35</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 36</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -520,6 +534,7 @@
     <div class="n" id="sosN">0</div>
     <div class="k" id="sosNl">连续天数</div>
     <h2>值得从零开始吗？</h2>
+    <div class="sosstep"><b lang="zh-CN">“就看一下”＝已经开始了。</b><small lang="es">"Una entradita" ya es la caída.</small><b lang="zh-CN">起身 · 换房间 · 十五分钟 · 出门</b><small lang="es">Levantate · cambiá de habitación · 15 minutos · salí a la calle</small></div>
   </div>
   <div class="sosaudio" id="sosBox">
     <p id="sosLabel">给这个时刻的你</p>
@@ -850,7 +865,7 @@ function renderFoco(){
     $('total').textContent='-';$('total').style.color='';$('goalTxt').textContent='未设定';$('left').textContent='-';
     $('arc').style.strokeDashoffset=276.5;drawSegs(null);$('newMeta').hidden=false;
   }
-  const q=message(s,g);$('qDay').textContent='第'+cnNum(q.n)+'天';$('qDay').title=q.n+' / 90';try{renderAlmanac()}catch(e){};try{renderQu()}catch(e){};{const y=parse(tk);y.setDate(y.getDate()-1);const yb=f[key(y)]==='b';$('msg').textContent=f[tk]==='b'?'一个“错”抹不掉你学到的东西。明天，重新开始第一天。':(yb&&!f[tk])?'绊一下不算摔倒。摔倒了，就站起来。':q.t;}
+  const q=message(s,g);$('qDay').textContent='第'+cnNum(q.n)+'天';$('qDay').title=q.n+' / 90';try{renderAlmanac()}catch(e){};try{renderQu()}catch(e){};try{renderTip()}catch(e){};{const y=parse(tk);y.setDate(y.getDate()-1);const yb=f[key(y)]==='b';$('msg').textContent=f[tk]==='b'?'一个“错”抹不掉你学到的东西。明天，重新开始第一天。':(yb&&!f[tk])?'绊一下不算摔倒。摔倒了，就站起来。':q.t;}
   const endK=key(fEnd());
   $('endTxt').textContent=M?parse(M.start).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' → '+parse(M.end).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'}):'-';
   // medallas foco
@@ -867,6 +882,7 @@ function renderFoco(){
   const grid=$('grid');grid.innerHTML='';
   ['一','二','三','四','五','六','日'].forEach(x=>{const e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e)});
   const first=(view.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  grid.style.setProperty('--wk',Math.ceil((first+days)/7));
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';grid.appendChild(e)}
   for(let d=1;d<=days;d++){
     const k=key(new Date(view.getFullYear(),view.getMonth(),d));
@@ -1549,6 +1565,48 @@ $('quDo').onclick=e=>{e.stopPropagation();const tk=todayK();
   if((state.qu[tk]||[]).length){delete state.qu[tk];save();render();return}
   state.qu[tk]=[quIdx(tk)];save();render();toast(['好玩','活着真好','不错','今天有趣'][quHash(tk+'t')%4]);
   try{const ac=bxAC();if(ac){const t=ac.currentTime+.02;[587.33,739.99].forEach((f,j)=>pluck(f,t+j*.1,.25))}}catch(err){}};
+
+// ===== Consejos según el momento + avisos =====
+const TIPS={
+ night:['二十一点了。手机放厨房。','Son más de las 21. El celular a la cocina.'],
+ wall:['第{n}天：这是你的墙。今晚出门，或和人在一起。','Día {n}: es tu pared. Esta noche, afuera o con gente.'],
+ after:['绊一下不算摔倒。摔倒了，就站起来。','Tropezón no es caída. Y si caés, levantate.'],
+ weekend:['周末风险高。中午前出门，约一个人。','Fin de semana, día de riesgo. Salí antes del mediodía y vé a alguien.']
+};
+function tipFor(now,st,inApp){
+  const h=now.getHours(),dw=now.getDay();
+  if(st.todayBad)return null;
+  if(h>=21)return {id:'night',t:TIPS.night};
+  if(st.dayN===3||st.dayN===4)return {id:'wall'+st.dayN,t:TIPS.wall.map(x=>x.replace('{n}',st.dayN))};
+  if(!inApp&&st.yBad&&!st.todayMarked)return {id:'after',t:TIPS.after};
+  if((dw===5&&h>=12)||dw===6||dw===0)return {id:'weekend',t:TIPS.weekend};
+  return null;
+}
+function tipStatus(){
+  const f=state.foco,tk=todayK(),y=parse(tk);y.setDate(y.getDate()-1);const s=fStreak();
+  return {dayN:f[tk]==='b'?0:(f[tk]==='g'?s:s+1),todayBad:f[tk]==='b',todayMarked:!!f[tk],yBad:f[key(y)]==='b'};
+}
+function renderTip(){
+  const st=tipStatus(),tp=tipFor(new Date(),st,true),el=$('tip');
+  const dk=todayK()+'|'+(tp&&tp.id);
+  if(!tp||state.tipOff===dk){el.hidden=true}else{$('tipZh').textContent=tp.t[0];$('tipEs').textContent=tp.t[1];el.hidden=false}
+  try{caches.open('tachar-status').then(c=>c.put('status.json',new Response(JSON.stringify({...st,day:todayK(),saved:Date.now()}),{headers:{'content-type':'application/json'}})))}catch(e){}
+}
+$('tipX').onclick=()=>{const tp=tipFor(new Date(),tipStatus(),true);if(tp){state.tipOff=todayK()+'|'+tp.id;save()}$('tip').hidden=true};
+async function notifSetup(){
+  const n=$('notifNote');
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){n.textContent='这个浏览器不支持提醒 · Este navegador no admite avisos';return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){n.textContent='没有权限 · Permiso denegado: activalo en Ajustes de Android → Apps → Chrome → Notificaciones';return}
+  const reg=await navigator.serviceWorker.ready;let ok=false;
+  try{if('periodicSync' in reg){const ps=await navigator.permissions.query({name:'periodic-background-sync'});if(ps.state==='granted'){await reg.periodicSync.register('tips',{minInterval:4*60*60*1000});ok=true}}}catch(e){}
+  reg.showNotification('一天一天',{body:'提醒已开启。\nAvisos activados.',icon:'icon-192.png',badge:'icon-192.png',tag:'tips'});
+  state.notif=true;save();
+  n.textContent=ok?'✓ 已开启 · Activados (Android decide la frecuencia, suele ser 1–3 por día)':'✓ 已开启 · Activados, pero Android no habilitó avisos en segundo plano: instalá la app en la pantalla de inicio';
+}
+$('notifBtn').onclick=notifSetup;
+if(state.notif&&'Notification' in window&&Notification.permission==='granted')$('notifNote').textContent='✓ 已开启 · Activados';
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{renderTip()}catch(e){}});
 </script>
 </body>
 </html>
