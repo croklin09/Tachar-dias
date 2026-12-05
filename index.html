@@ -493,7 +493,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 34</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 35</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -850,7 +850,7 @@ function renderFoco(){
     $('total').textContent='-';$('total').style.color='';$('goalTxt').textContent='未设定';$('left').textContent='-';
     $('arc').style.strokeDashoffset=276.5;drawSegs(null);$('newMeta').hidden=false;
   }
-  const q=message(s,g);$('qDay').textContent='第'+cnNum(q.n)+'天';$('qDay').title=q.n+' / 90';try{renderAlmanac()}catch(e){};try{renderQu()}catch(e){};$('msg').textContent=f[tk]==='b'?'一个“错”抹不掉你学到的东西。明天，重新开始第一天。':q.t;
+  const q=message(s,g);$('qDay').textContent='第'+cnNum(q.n)+'天';$('qDay').title=q.n+' / 90';try{renderAlmanac()}catch(e){};try{renderQu()}catch(e){};{const y=parse(tk);y.setDate(y.getDate()-1);const yb=f[key(y)]==='b';$('msg').textContent=f[tk]==='b'?'一个“错”抹不掉你学到的东西。明天，重新开始第一天。':(yb&&!f[tk])?'绊一下不算摔倒。摔倒了，就站起来。':q.t;}
   const endK=key(fEnd());
   $('endTxt').textContent=M?parse(M.start).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' → '+parse(M.end).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'}):'-';
   // medallas foco
