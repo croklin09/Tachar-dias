@@ -483,6 +483,44 @@
   #road .hero{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:0;height:0}
   #road .hero.hasfig{width:56px;height:56px}
   #road .hero img{width:100%;filter:drop-shadow(0 6px 6px rgba(51,64,59,.35))}
+  #road .rdtop .rdurge{align-self:center;padding:8px 10px;display:flex;flex-direction:column;line-height:1.1}
+  .rdtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.4);border-radius:12px;padding:4px}
+  .rdtabs button{border:0;background:none;border-radius:9px;padding:7px 4px;font:600 15px var(--sans);color:var(--p-ink2);cursor:pointer;display:flex;flex-direction:column;line-height:1.15}
+  .rdtabs button small{font-weight:400;font-size:10.5px}
+  .rdtabs button.on{background:#fff;color:var(--p-ink);box-shadow:0 2px 8px rgba(51,64,59,.12)}
+  .rdpanel{display:none;flex:1;min-height:0;flex-direction:column;gap:8px}
+  .rdpanel.on{display:flex}
+  .rdpanel[data-panel="char"]{overflow-y:auto}
+  .rdpanel[data-panel="char"]>*{flex:none}
+  .rdpanel .rdwalls{flex-wrap:wrap}
+  .rdpanel .rdscroll{flex:1}
+  .mpbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--p-ink2)}
+  .mpsteps{font-size:14px;color:var(--p-ink)}.mpsteps b{font:700 18px var(--mono);color:#c2554a}
+  .mpscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:14px;box-shadow:0 6px 20px rgba(90,70,50,.18),inset 0 0 0 1px rgba(138,106,74,.25);background:#f5ecd8}
+  .mpboard{position:relative;width:100%;aspect-ratio:376 / 1256;margin:0 auto}
+  .mpsvg{position:absolute;inset:0;width:100%;height:100%}
+  .mptx{font-family:var(--brush);font-size:15px;fill:#5b7d93;letter-spacing:.1em}
+  .mptx.big{font-size:20px;fill:#4a6d84}.mptx.sm{font-size:11px;fill:#8a6a4a}
+  .mprg{font-family:var(--brush);font-size:12px;fill:#8a6a4a;opacity:.75;letter-spacing:.08em}
+  .pc{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--brush);font-size:18px;line-height:1;padding:0;cursor:pointer;
+    border:2px solid #fff;box-shadow:0 3px 0 rgba(90,70,50,.35),0 5px 10px rgba(90,70,50,.25);touch-action:manipulation}
+  .pc.pick{background:radial-gradient(circle at 35% 30%,#d7f0e2,#8fcbb0);color:#2f5f49}
+  .pc.foe{background:radial-gradient(circle at 35% 30%,#efe6fb,#c9b8e6);color:#4b3a6b;width:34px;height:34px;font-size:21px}
+  .pc.foe.final{width:46px;height:46px;font-size:30px;background:radial-gradient(circle at 35% 30%,#ffd9cf,#ef9f93);color:#7a2b20}
+  .pc.foe.lock::after{content:'🔒';position:absolute;right:-8px;top:-8px;font-size:11px;font-family:system-ui}
+  .pc.foe.won{background:#d9574a;color:#fff;opacity:.75}
+  .pc.foe.won::before{content:'';position:absolute;width:40px;height:2.5px;background:#fff;transform:rotate(-35deg)}
+  .pc.me{width:38px;height:38px;font-size:24px;background:radial-gradient(circle at 35% 30%,#ff8f7d,#d9574a);color:#fff;border:3px solid #fff;z-index:3;cursor:default;box-shadow:0 4px 0 #9e3a30,0 8px 14px rgba(217,87,74,.45)}
+  .mv{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:#f4c977;cursor:pointer;z-index:2;padding:0;box-shadow:0 0 0 6px rgba(244,201,119,.35);animation:mvp 1.4s ease-in-out infinite}
+  .mv.lock{background:#d5cbe3;box-shadow:none;animation:none}
+  @keyframes mvp{50%{box-shadow:0 0 0 11px rgba(244,201,119,.15)}}
+  @media (prefers-reduced-motion:reduce){.mv{animation:none}}
+  .skills{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.45);border-radius:14px;padding:12px}
+  .sk{display:flex;gap:12px;align-items:center}
+  .skg{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--brush);font-size:30px;color:#fff;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+  .skb{flex:1;min-width:0}.skt{display:flex;justify-content:space-between;font-size:14px}.skt b{font-weight:600}.skt span{font:700 14px var(--mono);color:#c2554a}
+  .skb .gbar{margin:5px 0 3px;background:rgba(51,64,59,.12)}.skb small{font-size:11px;color:var(--p-ink2)}
+  .rdlbl{margin:4px 0 0;font-size:12px;color:var(--p-ink2)}
   .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
@@ -610,7 +648,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 39</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 40</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -675,11 +713,27 @@
     <div class="rdmeta"><div class="rdrk"><b id="rdRank">凡人</b><small id="rdRankEs" lang="es"></small></div>
       <div class="gbar rdbar"><i id="rdBar"></i></div>
       <div class="rdsub"><span id="rdXp">0 功</span><span id="rdLeft"></span></div></div>
+    <button class="rdurge" id="rdUrgeBtn">斩妖<small>+4</small></button><span id="rdUrge" class="sr-only"></span>
   </div>
-  <div class="rdrow"><div class="rdwalls" id="rdWalls"></div><button class="rdurge" id="rdUrgeBtn">斩一妖 <small>+4</small><span id="rdUrge" class="sr-only"></span></button></div>
-  <div class="rdheat" id="rdHeat" aria-label="错 por día de la semana"></div>
-  <p class="rdhours" id="rdHours"></p>
-  <div class="rdscroll"><div class="rdpath" id="rdPath"></div></div>
+  <div class="rdtabs" role="tablist">
+    <button role="tab" class="on" data-tab="map">天下 <small>Mapa</small></button>
+    <button role="tab" data-tab="char">角色 <small>Personaje</small></button>
+    <button role="tab" data-tab="war">战事 <small>Demonios</small></button>
+  </div>
+  <div class="rdpanel on" data-panel="map">
+    <div class="mpbar"><span class="mpsteps">步 <b id="mpSteps">0</b> <small>pasos</small></span><span class="mphint" id="mpHint">Tocá un punto brillante para avanzar</span></div>
+    <div class="mpscroll" id="mpScroll"><div class="mpboard" id="mpBoard"></div></div>
+  </div>
+  <div class="rdpanel" data-panel="char">
+    <div class="skills" id="skills"></div>
+    <div class="rdwalls" id="rdWalls"></div>
+    <p class="rdlbl">错 por día · Caídas por día de la semana</p>
+    <div class="rdheat" id="rdHeat"></div>
+    <p class="rdhours" id="rdHours"></p>
+  </div>
+  <div class="rdpanel" data-panel="war">
+    <div class="rdscroll"><div class="rdpath" id="rdPath"></div></div>
+  </div>
 </div>
 
 <div class="full" id="game" role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -1329,6 +1383,7 @@ function gStart(){
 }
 function gFinish(){
   if(!G.on)return;G.on=false;clearInterval(G.timer);
+  (state.hzLog=state.hzLog||[]).push([Date.now(),G.right]);
   const best=Math.max(state.gameBest||0,G.score);const nb=G.score>(state.gameBest||0);state.gameBest=best;save();
   $('gPlay').hidden=true;$('gOpts').hidden=true;$('gEnd').classList.add('show');$('gAgain').hidden=false;
   $('gFinal').textContent=G.score;
@@ -1765,6 +1820,7 @@ function rdXP(){
   }
   const u=(state.urges||[]).filter(x=>x>=parse(ROAD_START).getTime()).length;xp+=u*4;parts.urge=u*4;
   for(const b of rdBosses())if(rdStatus(b)==='won'){xp+=b.xp;parts.boss+=b.xp}
+  try{const mm=mpState();xp+=mm.won.length*40;parts.boss+=mm.won.length*40;xp+=mm.got.length*10}catch(e){}
   const best=rdBest();for(const w of WALLS)if(best>=w[0]){xp+=w[1];parts.wall+=w[1]}
   return {xp,parts,best,urges:u};
 }
@@ -1803,14 +1859,150 @@ function renderRoad(){
   $('rdPath').style.height=(N*H+20)+'px';
   $('rdPath').innerHTML=bands+'<svg class="rdsvg" viewBox="0 0 100 '+(N*H+20)+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg><div class="rdpeak" aria-hidden="true">终</div>'+rows;
 }
-function openRoad(){rdCheckLevel();renderRoad();$('road').classList.add('open');
-  requestAnimationFrame(()=>{const n=$('rdPath').querySelector('.rdn.t')||$('rdPath').querySelector('.rdn');if(n)n.scrollIntoView({block:'center'})})}
+function openRoad(){rdCheckLevel();renderRoad();renderMap();renderSkills();$('road').classList.add('open');
+  requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center'})})}
 $('openRoad').onclick=openRoad;
 $('rdClose').onclick=()=>$('road').classList.remove('open');
 function logUrge(){(state.urges=state.urges||[]).push(Date.now());save();rdCheckLevel();toast('斩妖 +4 功 · Tentación vencida')}
-$('rdUrgeBtn').onclick=()=>{logUrge();renderRoad()};
+$('rdUrgeBtn').onclick=()=>{logUrge();renderRoad();try{renderSkills()}catch(e){}};
 $('rdPath').addEventListener('click',e=>{const n=e.target.closest('.rdn');if(!n)return;const b=rdBosses().find(x=>x.d===n.dataset.k);
   if(b)toast(b.zh+' · '+b.es);});
+
+// ===== 天下 · mapa de rol con grilla de 象棋 =====
+const MC=9,MR=31,CW=40,MM=28,MW=(MC-1)*CW+2*MM,MH=(MR-1)*CW+2*MM;
+const RIVERS=[[7,'冰河','Río helado'],[15,'楚河　　汉界','El río que divide'],[23,'云河','Río de nubes']];
+const SK={wu:['武','Boxeo y entreno','#e58f7f'],xin:['心','Meditación','#8fcbb0'],wen:['文','Chino','#9bb9e0'],yi:['意','Voluntad','#c9a6e0']};
+const SKL=[0,40,100,180,280,400,550,730,940,1200];
+const GUARDS=[
+ {c:4,r:4,g:'魑',zh:'魑鬼',es:'Chi, demonio de la montaña',need:['yi',2]},
+ {c:4,r:8,g:'魅',zh:'魅鬼',es:'Mei, espíritu que seduce',need:['xin',2]},
+ {c:2,r:11,g:'魍',zh:'魍鬼',es:'Wang, espectro del agua',need:['wen',2]},
+ {c:6,r:11,g:'魉',zh:'魉鬼',es:'Liang, sombra del pantano',need:['wu',2]},
+ {c:4,r:13,g:'叉',zh:'夜叉',es:'Yaksha',need:['wu',3]},
+ {c:1,r:18,g:'饕',zh:'饕餮',es:'Taotie, el glotón',need:['xin',3]},
+ {c:4,r:19,g:'年',zh:'年兽',es:'Bestia Nian',need:['wen',3]},
+ {c:7,r:18,g:'沌',zh:'混沌',es:'Hundun, el caos',need:['yi',4]},
+ {c:4,r:29,g:'心',zh:'心魔',es:'El demonio interior · jefe final',need:['all',4],final:true}
+];
+const PICKS=[
+ {c:1,r:9,g:'茶',zh:'茶亭',es:'Casa de té',gain:['xin',30]},
+ {c:7,r:9,g:'书',zh:'书院',es:'Academia',gain:['wen',30]},
+ {c:0,r:13,g:'馆',zh:'武馆',es:'Escuela marcial',gain:['wu',30]},
+ {c:8,r:14,g:'宝',zh:'宝箱',es:'Cofre',gain:['yi',30]},
+ {c:0,r:20,g:'庙',zh:'山庙',es:'Santuario',gain:['xin',40]},
+ {c:8,r:21,g:'泉',zh:'灵泉',es:'Manantial',gain:['wu',40]},
+ {c:2,r:25,g:'塔',zh:'古塔',es:'Pagoda antigua',gain:['wen',40]},
+ {c:6,r:26,g:'剑',zh:'古剑',es:'Espada antigua',gain:['yi',40]}
+];
+function mpState(){return state.map||(state.map={path:[[4,0]],won:[],got:[]})}
+function skXP(){
+  const f=state.foco,days=rdDays(ROAD_START,todayK()),m=mpState();
+  const x={wu:0,xin:0,wen:0,yi:0};
+  days.forEach(k=>{if(f[k]==='g')x.yi+=10;if(state.trained.includes(k))x.wu+=20;x.xin+=Math.floor((state.medit[k]||0)/60)});
+  x.yi+=5*(state.urges||[]).filter(t=>t>=parse(ROAD_START).getTime()).length;
+  x.wen+=2*(state.hzLog||[]).filter(e=>e[0]>=parse(ROAD_START).getTime()).reduce((a,e)=>a+e[1],0);
+  m.got.forEach(id=>{const p=PICKS.find(q=>q.c+','+q.r===id);if(p)x[p.gain[0]]+=p.gain[1]});
+  return x;
+}
+function skLv(v){let l=1;SKL.forEach((t,i)=>{if(v>=t)l=i+1});const lo=SKL[l-1],hi=SKL[l]||lo+300;return {l,pct:Math.min(1,(v-lo)/(hi-lo)),hi}}
+function mpSteps(){const f=state.foco;const tot=rdDays(ROAD_START,todayK()).filter(k=>f[k]==='g').length;return Math.max(0,tot-(mpState().path.length-1))}
+function mpXY(c,r){return [MM+c*CW,MH-MM-r*CW]}
+function mpNeed(g,sx){if(g.need[0]==='all'){return Object.keys(SK).every(k=>skLv(sx[k]).l>=g.need[1])&&todayK()>=ROAD_GOAL}return skLv(sx[g.need[0]]).l>=g.need[1]}
+function mpNeedTxt(g){return g.need[0]==='all'?'Todas las skills Lv '+g.need[1]+' y el 21/3':SK[g.need[0]][0]+' '+SK[g.need[0]][1]+' Lv '+g.need[1]}
+function mpMoves(){
+  const m=mpState(),[c,r]=m.path[m.path.length-1],vis=new Set(m.path.map(p=>p+''));const out=[];
+  const cand=[[c,r+1]];if(r>=8){cand.push([c-1,r],[c+1,r])}
+  cand.forEach(([a,b])=>{if(a<0||a>=MC||b>=MR||vis.has(a+','+b))return;
+    if(b>=28&&(a<3||a>5)&&false)return;
+    out.push([a,b])});
+  return out;
+}
+let mpSvgCache=null;
+function mpSvg(){
+  if(mpSvgCache)return mpSvgCache;
+
+  const R=n=>{let x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+  const y=r=>MH-MM-r*CW,x=c=>MM+c*CW;let o='';
+  o+='<defs><filter id="rough"><feTurbulence baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>'+
+     '<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#8a7a66" stroke-width=".7" opacity=".35"/></pattern></defs>';
+  o+='<rect width="'+MW+'" height="'+MH+'" fill="#f5ecd8"/>';
+  [[0,7,'#d6ecd6'],[8,15,'#d7e8f3'],[16,23,'#e6def2'],[24,30,'#f7dccd']].forEach(([a,b,col])=>{o+='<rect x="0" y="'+(y(b)-CW/2)+'" width="'+MW+'" height="'+((b-a+1)*CW)+'" fill="'+col+'" opacity=".7"/>'});
+  // bambú
+  for(let i=0;i<26;i++){const px=8+R(i+1)*(MW-16),py=y(0)+10-R(i+50)*(7.4*CW);const h=14+R(i+9)*12;
+    o+='<g stroke="#6aa57e" stroke-width="1.6" stroke-linecap="round" opacity=".55"><line x1="'+px+'" y1="'+py+'" x2="'+px+'" y2="'+(py-h)+'"/><line x1="'+px+'" y1="'+(py-h*.6)+'" x2="'+(px+6)+'" y2="'+(py-h*.75)+'"/><line x1="'+px+'" y1="'+(py-h*.35)+'" x2="'+(px-6)+'" y2="'+(py-h*.5)+'"/></g>'}
+  // árboles redondos región 2
+  for(let i=0;i<18;i++){const px=10+R(i+101)*(MW-20),py=y(8)+12-R(i+140)*(7.4*CW);
+    o+='<g opacity=".5"><circle cx="'+px+'" cy="'+py+'" r="6" fill="#9cc7c0" stroke="#5f8f86" stroke-width="1"/><line x1="'+px+'" y1="'+(py+6)+'" x2="'+px+'" y2="'+(py+10)+'" stroke="#5f8f86"/></g>'}
+  // montañas estilo Tolkien
+  for(let i=0;i<22;i++){const px=14+R(i+201)*(MW-28),py=y(16)+16-R(i+240)*(7.6*CW),w=14+R(i+260)*14,h=16+R(i+280)*18;
+    o+='<g opacity=".7"><path d="M'+(px-w)+' '+py+' L'+px+' '+(py-h)+' L'+(px+w)+' '+py+'" fill="#efeaf6" stroke="#7a6a8e" stroke-width="1.4" stroke-linejoin="round"/>'+
+       '<path d="M'+px+' '+(py-h)+' L'+(px+w)+' '+py+' L'+(px+w*.2)+' '+py+' Z" fill="url(#hatch)"/>'+
+       '<path d="M'+(px-w*.35)+' '+(py-h*.65)+' L'+px+' '+(py-h)+' L'+(px+w*.3)+' '+(py-h*.7)+'" fill="#fff" stroke="#7a6a8e" stroke-width=".8"/></g>'}
+  // templos y pinos arriba
+  for(let i=0;i<10;i++){const px=12+R(i+301)*(MW-24),py=y(24)+14-R(i+330)*(6.4*CW);
+    o+='<path opacity=".55" d="M'+px+' '+(py-16)+' l-7 9 h4 l-6 7 h18 l-6-7 h4 Z" fill="#b9d7b5" stroke="#6f8f6b" stroke-width="1"/>'}
+  // ríos
+  RIVERS.forEach(([r,zh,es],i)=>{const yy=(y(r)+y(r+1))/2,big=i===1;const amp=big?5:3,th=big?24:14;let d='M -5 '+(yy);
+    for(let xx=0;xx<=MW+10;xx+=20)d+=' Q '+(xx+10)+' '+(yy+(xx/20%2?amp:-amp))+' '+(xx+20)+' '+yy;
+    o+='<path d="'+d+'" stroke="#a7d0e4" stroke-width="'+th+'" fill="none" stroke-linecap="round" opacity=".9"/>'+
+       '<path d="'+d+'" stroke="#fff" stroke-width="1.2" fill="none" stroke-dasharray="5 9" opacity=".8"/>'+
+       '<text x="'+(big?MW/2:MW*0.27)+'" y="'+(yy+(big?6:4))+'" text-anchor="middle" class="mptx'+(big?' big':'')+'">'+zh+'</text>'});
+  // grilla 象棋
+  let g='';for(let r=0;r<MR;r++)g+='<line x1="'+x(0)+'" y1="'+y(r)+'" x2="'+x(8)+'" y2="'+y(r)+'"/>';
+  const segs=[[0,7],[8,15],[16,23],[24,30]];
+  for(let c=0;c<MC;c++){if(c===0||c===8){g+='<line x1="'+x(c)+'" y1="'+y(0)+'" x2="'+x(c)+'" y2="'+y(30)+'"/>'}else segs.forEach(([a,b])=>{g+='<line x1="'+x(c)+'" y1="'+y(a)+'" x2="'+x(c)+'" y2="'+y(b)+'"/>'})}
+  [[0,2],[28,30]].forEach(([a,b])=>{g+='<line x1="'+x(3)+'" y1="'+y(a)+'" x2="'+x(5)+'" y2="'+y(b)+'"/><line x1="'+x(5)+'" y1="'+y(a)+'" x2="'+x(3)+'" y2="'+y(b)+'"/>'});
+  o+='<g stroke="#5e5146" stroke-width="1" opacity=".55" filter="url(#rough)">'+g+'</g>';
+  // palacios
+  o+='<text x="'+x(4)+'" y="'+(y(1)+46)+'" text-anchor="middle" class="mptx">修 · 家</text><text x="'+x(4)+'" y="'+(y(30)-12)+'" text-anchor="middle" class="mptx big" fill="#c2554a">心魔宫</text>';
+  // regiones
+  [[3.5,'竹林','Bosque de bambú'],[11.5,'冰原','Tierras del hielo'],[19.5,'雪山','Montañas nevadas'],[26.5,'山顶寺','Templo de la cima']].forEach(([r,zh,es],i)=>{
+    const lx=i%2?MW-8:8;o+='<text x="'+lx+'" y="'+y(r)+'" text-anchor="'+(i%2?'end':'start')+'" class="mprg" transform="rotate('+(i%2?90:-90)+' '+lx+' '+y(r)+')">'+zh+' · '+es+'</text>'});
+  // rosa de los vientos y marco
+  const cx=MW-34,cy=MH-40;o+='<g opacity=".7" stroke="#8a6a4a" fill="none"><circle cx="'+cx+'" cy="'+cy+'" r="16"/><path d="M'+cx+' '+(cy-22)+' L'+(cx+4)+' '+cy+' L'+cx+' '+(cy+22)+' L'+(cx-4)+' '+cy+' Z" fill="#e8c9a0"/></g><text x="'+cx+'" y="'+(cy-25)+'" text-anchor="middle" class="mptx sm">北</text>';
+  o+='<rect x="4" y="4" width="'+(MW-8)+'" height="'+(MH-8)+'" fill="none" stroke="#8a6a4a" stroke-width="2.5" rx="6"/><rect x="9" y="9" width="'+(MW-18)+'" height="'+(MH-18)+'" fill="none" stroke="#8a6a4a" stroke-width=".8" rx="4"/>';
+  return mpSvgCache='<svg class="mpsvg" viewBox="0 0 '+MW+' '+MH+'" aria-hidden="true">'+o+'</svg>';
+}
+function renderMap(){
+  const m=mpState(),sx=skXP(),steps=mpSteps(),moves=mpMoves(),pos=m.path[m.path.length-1];
+  $('mpSteps').textContent=steps;
+  $('mpHint').textContent=steps?'Tocá un punto brillante para avanzar':'Cada día 好 te da 1 paso';
+  const P=(c,r)=>{const [px,py]=mpXY(c,r);return 'left:'+(px/MW*100)+'%;top:'+(py/MH*100)+'%'};
+  let h=mpSvg();
+  const trail=m.path.map(([c,r])=>mpXY(c,r).join(',')).join(' ');
+  h+='<svg class="mpsvg" viewBox="0 0 '+MW+' '+MH+'" aria-hidden="true"><polyline points="'+trail+'" fill="none" stroke="#e58f7f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 8"/></svg>';
+  PICKS.forEach(p=>{const id=p.c+','+p.r;if(m.got.includes(id))return;h+='<button class="pc pick" style="'+P(p.c,p.r)+'" data-info="'+p.zh+' · '+p.es+' · +'+p.gain[1]+' '+SK[p.gain[0]][0]+'">'+p.g+'</button>'});
+  GUARDS.forEach(g=>{const id=g.c+','+g.r,won=m.won.includes(id),ok=mpNeed(g,sx);
+    h+='<button class="pc foe'+(won?' won':'')+(g.final?' final':'')+(!won&&!ok?' lock':'')+'" style="'+P(g.c,g.r)+'" data-info="'+g.zh+' · '+g.es+(won?' · 已斩 ✓':' · Necesita '+mpNeedTxt(g))+'">'+g.g+'</button>'});
+  if(steps)moves.forEach(([c,r])=>{const g=GUARDS.find(q=>q.c===c&&q.r===r&&!m.won.includes(c+','+r));const lock=g&&!mpNeed(g,sx);
+    h+='<button class="mv'+(lock?' lock':'')+'" style="'+P(c,r)+'" data-mv="'+c+','+r+'" aria-label="Mover"></button>'});
+  h+='<div class="pc me" style="'+P(pos[0],pos[1])+'" aria-label="Vos">修</div>';
+  $('mpBoard').innerHTML=h;
+}
+function mpMove(c,r){
+  const m=mpState(),sx=skXP();if(!mpSteps())return;
+  const g=GUARDS.find(q=>q.c===c&&q.r===r&&!m.won.includes(c+','+r));
+  if(g&&!mpNeed(g,sx)){toast('🔒 '+g.zh+': necesitás '+mpNeedTxt(g));return}
+  m.path.push([c,r]);
+  if(g){m.won.push(c+','+r);toast(g.final?'心魔已斩！ La Meta. 修行圆满':'斩 '+g.zh+'！ +40 功')}
+  const p=PICKS.find(q=>q.c===c&&q.r===r&&!m.got.includes(c+','+r));
+  if(p){m.got.push(c+','+r);toast(p.zh+' · '+p.es+' +'+p.gain[1]+' '+SK[p.gain[0]][0])}
+  save();rdCheckLevel();renderRoad();renderMap();renderSkills();
+  requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center',behavior:'smooth'})});
+}
+$('mpBoard').addEventListener('click',e=>{const mv=e.target.closest('.mv');if(mv){const [c,r]=mv.dataset.mv.split(',').map(Number);mpMove(c,r);return}
+  const pc=e.target.closest('[data-info]');if(pc)toast(pc.dataset.info)});
+function renderSkills(){
+  const sx=skXP();
+  $('skills').innerHTML=Object.entries(SK).map(([k,[g,es,col]])=>{const v=sx[k],lv=skLv(v);
+    return '<div class="sk"><span class="skg" style="--c:'+col+'">'+g+'</span><div class="skb"><div class="skt"><b>'+es+'</b><span>Lv '+lv.l+'</span></div><div class="gbar"><i style="background:'+col+';transform:scaleX('+Math.max(.03,lv.pct)+')"></i></div><small>'+v+' / '+lv.hi+' exp</small></div></div>'}).join('');
+}
+document.querySelectorAll('.rdtabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.rdtabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.rdpanel').forEach(p=>p.classList.toggle('on',p.dataset.panel===b.dataset.tab));
+  if(b.dataset.tab==='map')requestAnimationFrame(()=>{const me=$('mpBoard').querySelector('.me');if(me)me.scrollIntoView({block:'center'})});
+  if(b.dataset.tab==='war')requestAnimationFrame(()=>{const n=$('rdPath').querySelector('.rdn.t');if(n)n.scrollIntoView({block:'center'})});
+});
 </script>
 </body>
 </html>
