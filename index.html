@@ -15,6 +15,7 @@
 <link rel="preload" href="assets/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E3%80%87%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8B%E4%B9%88%E4%B9%9D%E4%BA%8C%E4%BA%94%E4%BB%8A%E4%BB%8E%E4%BF%AE%E5%80%BC%E5%81%9C%E5%85%AB%E5%85%AD%E5%86%A5%E5%86%AC%E5%88%86%E5%88%9D%E5%8D%81%E5%8D%85%E5%8D%8A%E5%8F%8C%E5%90%97%E5%9B%9B%E5%A4%84%E5%A4%8F%E5%A4%A7%E5%A4%A9%E5%A7%8B%E5%AD%90%E5%AD%97%E5%AE%9C%E5%AF%92%E5%B0%8F%E5%BB%BF%E5%BC%80%E5%BD%95%E5%BD%B1%E5%BE%97%E5%BF%8C%E6%80%8E%E6%83%8A%E6%83%B3%E6%8B%B3%E6%98%8E%E6%98%A5%E6%9A%91%E6%9C%88%E6%9C%9B%E6%9E%9C%E6%A0%87%E6%A0%B7%E6%AD%A3%E6%B0%B4%E6%B1%89%E6%B8%85%E6%BB%A1%E7%99%BD%E7%99%BE%E7%9B%AE%E7%A7%8B%E7%A7%8D%E7%AB%8B%E7%AC%AC%E7%BB%93%E7%BB%AD%E7%BD%AE%E8%85%8A%E8%87%B3%E8%8A%92%E8%9B%B0%E8%AE%BE%E8%B0%B7%E8%BF%87%E8%BF%91%E8%BF%9E%E9%99%8D%E9%9B%A8%E9%9B%AA%E9%9B%B6%E9%9C%9C%E9%9C%B2%E9%9F%B3" rel="stylesheet">
 <link rel="stylesheet" href="assets/icons/style.css">
@@ -598,12 +599,181 @@
   #road .chbr{border-radius:0;background:#58b888;border:3px solid #181818}
   #road .chgo{border-radius:0;border:3px solid #181818;background:#58a848;color:#fff}
   #road .chal{background:rgba(24,24,24,.35);backdrop-filter:none}
-  .day .qd{position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
+  /* ===== LOBBY · juego móvil cartoon ===== */
+  :root{--o:#1b1b2f;--gfont:'Lilita One','ZCOOL KuaiLe','Noto Sans SC',system-ui,sans-serif}
+  .lobby{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr auto;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));font-family:var(--gfont);color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+  body.calview .lobby{display:none}
+  body:not(.calview) .wrap{visibility:hidden}
+  .lbbg{position:absolute;inset:0;z-index:-1;background:
+    radial-gradient(60% 40% at 50% 58%,rgba(255,255,255,.55),transparent 70%),
+    linear-gradient(180deg,#3d7bea 0%,#5fb0ff 45%,#a8dcff 70%,#f6e6c8 70.5%,#eed6ad 100%)}
+  .lbbg::before{content:"";position:absolute;left:0;right:0;bottom:30%;height:38%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E%3Cpath d='M0 160 L0 90 L60 40 L110 85 L170 20 L240 90 L300 50 L400 110 L400 160Z' fill='%237aa9e8'/%3E%3Cpath d='M0 160 L0 120 L80 80 L150 120 L220 70 L310 120 L400 95 L400 160Z' fill='%236897df'/%3E%3Cg fill='%23e04838' stroke='%231b1b2f' stroke-width='3'%3E%3Cpath d='M175 92 h50 l-8 -10 h-34z'/%3E%3Cpath d='M180 110 h40 l-8 -10 h-24z'/%3E%3C/g%3E%3Crect x='190' y='110' width='20' height='30' fill='%23f2d29a' stroke='%231b1b2f' stroke-width='3'/%3E%3C/svg%3E") center bottom/cover no-repeat;opacity:.9}
+  .lbbg::after{content:"";position:absolute;inset:0;background:radial-gradient(4px 4px at 20% 20%,#fff 60%,transparent 62%),radial-gradient(3px 3px at 70% 12%,#fff 60%,transparent 62%),radial-gradient(5px 5px at 85% 30%,#fff 60%,transparent 62%),radial-gradient(3px 3px at 35% 35%,#fff 60%,transparent 62%);opacity:.6}
+  .lobby button{font-family:var(--gfont);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .lobby .tx,.lbbtn span,.lbplay,.lbday,.pill{paint-order:stroke fill;-webkit-text-stroke:3px var(--o)}
+  .lbtop{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+  .lbplayer{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:linear-gradient(#ffd85a,#f6b82e);border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);padding:5px 10px 5px 5px;color:#fff;text-align:left}
+  .lbseal{flex:none;width:40px;height:40px;border-radius:10px;background:#e04838;border:3px solid var(--o);display:grid;place-items:center;font-size:24px;-webkit-text-stroke:0;color:#fff}
+  .lbpl{display:flex;flex-direction:column;min-width:0;flex:1}
+  .lbpl b{font-size:16px;font-weight:400;paint-order:stroke fill;-webkit-text-stroke:3px var(--o);line-height:1.1}
+  .lbpl small{font-size:11px;color:var(--o);font-family:'ZCOOL KuaiLe',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbxp{display:block;height:8px;border-radius:5px;background:#7a4a10;border:2px solid var(--o);overflow:hidden;margin-top:2px}
+  .lbxp>i{display:block;height:100%;background:linear-gradient(#a6f06a,#4cc13a);transform-origin:left}
+  .lbcur{display:flex;flex-direction:column;gap:4px}
+  .pill{display:flex;align-items:center;gap:4px;justify-content:flex-end;min-width:74px;padding:2px 10px;border-radius:999px;background:rgba(27,27,47,.55);border:2.5px solid var(--o);font-size:16px;color:#fff;cursor:pointer}
+  .pill b{font-weight:400}.pill.fire{background:linear-gradient(#ff8a3d,#e04838)}.pill.gong{background:linear-gradient(#b072ff,#7a3fe0)}
+  .lbic{width:46px;height:46px;border-radius:12px;border:3px solid var(--o);background:linear-gradient(#5d6a8a,#3a4462);box-shadow:0 4px 0 var(--o);color:#fff;font-size:22px}
+  .lbside.L{grid-column:1;grid-row:2}.lbside.R{grid-column:3;grid-row:2}.lbstage{grid-column:2;grid-row:2}
+  .lbside{display:flex;flex-direction:column;gap:9px;align-self:center;z-index:2}
+  .lbbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:72px;padding:6px 2px 5px;border-radius:14px;border:3px solid var(--o);box-shadow:0 4px 0 var(--o);color:#fff;font-size:13px;line-height:1.05;background:linear-gradient(#5aa0ff,#2f6fe0)}
+  .lbbtn .ic{font-family:'ZCOOL KuaiLe',sans-serif;font-size:26px;line-height:1}
+  .lbbtn small{display:block;font-size:10px;-webkit-text-stroke:2px var(--o)}
+  .lbbtn:active,.lbplay:active,.lbfit:active,.lbic:active,.lbplayer:active{transform:translateY(3px);box-shadow:0 1px 0 var(--o)}
+  .lbbtn.map{background:linear-gradient(#78d65a,#3c9d33)}.lbbtn.hero{background:linear-gradient(#ffb64d,#f07e1a)}.lbbtn.quest{background:linear-gradient(#ffe066,#f0b400)}.lbbtn.cal{background:linear-gradient(#9b8cff,#6a56e0)}
+  .lbbtn.sos{background:linear-gradient(#ff6b5a,#d62e1f)}.lbbtn.med{background:linear-gradient(#6fe0b4,#27a87a)}.lbbtn.med.done{filter:saturate(.6)}.lbbtn.box{background:linear-gradient(#ff8f6b,#e0522e)}.lbbtn.hz{background:linear-gradient(#6fb6ff,#2c7be0)}.lbbtn.mic{background:linear-gradient(#c49bff,#8a55e6)}
+  .bdg{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#e04838;border:2.5px solid var(--o);font-style:normal;font-size:12px;line-height:17px;color:#fff;-webkit-text-stroke:0}
+  .bdg.ready{background:#4cc13a;animation:bdgp 1s ease-in-out infinite}
+  @keyframes bdgp{50%{transform:scale(1.18)}}
+  .lbstage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0;padding-bottom:4px}
+  .lbday{position:absolute;top:2%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;background:linear-gradient(#ff8a3d,#e04838);border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);padding:4px 14px;color:#fff;font-size:22px;white-space:nowrap;z-index:2}
+  .lbday small{font-size:11px;-webkit-text-stroke:2px var(--o)}
+  .lbbubble{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#fff;color:var(--o);border:3px solid var(--o);border-radius:16px;padding:7px 10px;font-size:13px;line-height:1.3;font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif;text-align:left;box-shadow:0 3px 0 var(--o);z-index:2}
+  .lbbubble::after{content:"";position:absolute;left:calc(50% - 8px);bottom:-12px;border:8px solid transparent;border-top-color:var(--o)}
+  .lbhero{width:min(100%,250px);aspect-ratio:200/250;position:relative;z-index:1;animation:idle 2.6s ease-in-out infinite;transform-origin:50% 95%}
+  @keyframes idle{50%{transform:scaleY(.975) translateY(2px)}}
+  @media (prefers-reduced-motion:reduce){.lbhero,.bdg.ready{animation:none}}
+  .lbhero svg,.hspreview svg{width:100%;height:100%;display:block}
+  .lbpodium{width:70%;max-width:230px;height:26px;margin-top:-22px;border-radius:50%;background:radial-gradient(#fff6e0,#e8c890);border:3px solid var(--o)}
+  .lbbottom{grid-column:1/-1;display:flex;gap:10px;align-items:stretch}
+  .lbplay{flex:1;min-height:64px;border-radius:16px;border:3px solid var(--o);background:linear-gradient(#ffe45c,#f7b500);box-shadow:0 6px 0 var(--o);color:#fff;font-size:28px;letter-spacing:.02em}
+  .lbplay.good{background:linear-gradient(#a6f06a,#3fb52e)}.lbplay.bad{background:linear-gradient(#ff7a6a,#d02a1c)}
+  .lbplay.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+  .lbplay:disabled{filter:grayscale(.7) brightness(.9)}
+  .lbplay.sm{min-height:46px;font-size:18px;flex:none;padding:0 16px}
+  .lbfit{width:84px;border-radius:16px;border:3px solid var(--o);box-shadow:0 6px 0 var(--o);background:linear-gradient(#8fa0c0,#5d6a8a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;paint-order:stroke fill;-webkit-text-stroke:3px var(--o)}
+  .lbfit b{font-size:22px;font-weight:400}.lbfit.on{background:linear-gradient(#ff8f6b,#e0522e)}
+  @media (max-height:720px){.lbbtn{width:64px;padding:4px 2px}.lbbtn .ic{font-size:22px}.lbbtn small{display:none}.lbplay{min-height:54px;font-size:24px}}
+  .calback{display:none;position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;font-family:var(--gfont);font-size:18px;color:#fff;padding:8px 14px;border-radius:14px;border:3px solid var(--o);background:linear-gradient(#ffe45c,#f7b500);box-shadow:0 4px 0 var(--o);paint-order:stroke fill;-webkit-text-stroke:3px var(--o);cursor:pointer}
+  body.calview .calback{display:block}
+  /* hojas de juego */
+  .gsheet{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:linear-gradient(180deg,#3d7bea,#5fb0ff);font-family:var(--gfont);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+  .gsheet.open{display:flex}
+  .gshead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .gshead h3{margin:0;font-weight:400;font-size:24px;paint-order:stroke fill;-webkit-text-stroke:3px var(--o)}
+  .gx{width:44px;height:44px;border-radius:12px;border:3px solid var(--o);background:linear-gradient(#ff6b5a,#d62e1f);box-shadow:0 4px 0 var(--o);color:#fff;font-size:24px;font-family:var(--gfont);cursor:pointer}
+  .gtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .gtabs button{font-family:var(--gfont);font-size:17px;color:#fff;border:3px solid var(--o);border-radius:12px;background:linear-gradient(#5d6a8a,#3a4462);box-shadow:0 4px 0 var(--o);padding:5px 2px;display:flex;flex-direction:column;line-height:1.1;paint-order:stroke fill;-webkit-text-stroke:2.5px var(--o);cursor:pointer}
+  .gtabs button small{font-size:10.5px;-webkit-text-stroke:2px var(--o)}
+  .gtabs button.on{background:linear-gradient(#ffe45c,#f7b500)}
+  .gsbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+  .hspreview{flex:none;height:150px;display:flex;justify-content:center;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.6),transparent 60%)}
+  .hspreview svg{width:auto}
+  .hspanel{display:none;flex-direction:column;gap:10px}.hspanel.on{display:flex}
+  .gslot{background:#fff;border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);padding:8px;display:flex;gap:8px;align-items:flex-start;color:var(--o)}
+  .gsl{flex:none;width:44px;text-align:center;font-family:'ZCOOL KuaiLe',sans-serif;font-size:26px;line-height:1}.gsl small{display:block;font-size:10px;font-family:system-ui}
+  .gitems{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .gitem{border:3px solid var(--o);border-radius:10px;background:#eef3ff;padding:5px 6px;text-align:left;display:flex;flex-direction:column;color:var(--o);cursor:pointer}
+  .gitem b{font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:16px}.gitem small{font-family:system-ui;font-size:10.5px;color:#5a5f78}
+  .gitem.on{background:linear-gradient(#ffe45c,#f7b500);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+  .gitem.lock{background:#d8dbe6;opacity:.8}
+  .gnote{margin:0;font-family:system-ui;font-size:13px;background:rgba(27,27,47,.35);border-radius:10px;padding:8px 10px}
+  .gskill,.gcard,.qs{background:#fff;border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);padding:10px;display:flex;gap:10px;align-items:center;color:var(--o)}
+  .gsk{flex:none;width:46px;height:46px;border-radius:12px;background:var(--c);border:3px solid var(--o);display:grid;place-items:center;font-family:'ZCOOL KuaiLe',sans-serif;font-size:28px;color:#fff}
+  .gsb{flex:1;min-width:0;font-family:system-ui}.gst{display:flex;justify-content:space-between}.gst b{font-size:14px}.gst span{font-family:var(--gfont);color:#e04838}
+  .gbar2{display:block;height:10px;border-radius:6px;background:#e2e6f0;border:2px solid var(--o);overflow:hidden;margin:4px 0 2px}.gbar2>i{display:block;height:100%;transform-origin:left}
+  .gsb small{font-size:11px;color:#5a5f78}
+  .gplus{flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--o);background:linear-gradient(#a6f06a,#3fb52e);box-shadow:0 4px 0 var(--o);color:#fff;font-family:var(--gfont);font-size:26px;paint-order:stroke fill;-webkit-text-stroke:3px var(--o);cursor:pointer}
+  .gplus:disabled,.guse:disabled{filter:grayscale(1);opacity:.5}
+  .gci{position:relative;flex:none;width:52px;height:52px;border-radius:12px;background:linear-gradient(#c49bff,#8a55e6);border:3px solid var(--o);display:grid;place-items:center;font-family:'ZCOOL KuaiLe',sans-serif;font-size:30px;color:#fff}
+  .gci i{position:absolute;right:-8px;bottom:-8px;min-width:22px;height:22px;border-radius:999px;background:#ffe45c;border:2.5px solid var(--o);font:400 13px/17px var(--gfont);color:var(--o);font-style:normal}
+  .gcb{flex:1;min-width:0;display:flex;flex-direction:column;font-family:system-ui}.gcb b{font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:16px}.gcb small{font-size:12px}.gcb .how{color:#7a7f98;font-size:11px}
+  .guse{flex:none;padding:8px 12px;border-radius:12px;border:3px solid var(--o);background:linear-gradient(#ffe45c,#f7b500);box-shadow:0 4px 0 var(--o);font-family:var(--gfont);font-size:16px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:2.5px var(--o);cursor:pointer}
+  .qs{font-family:system-ui}.qs b{display:block;font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:18px}.qs small{font-size:12px;color:#5a5f78}
+  .qsc{flex:none;width:34px;height:34px;border-radius:10px;border:3px solid var(--o);display:grid;place-items:center;font-family:var(--gfont);font-size:20px;color:#fff;background:#e2e6f0}
+  .qs.ok .qsc{background:linear-gradient(#a6f06a,#3fb52e)}
+  .gqrew{display:flex;flex-direction:column;gap:8px;align-items:stretch;font-family:system-ui;font-size:13px;background:rgba(27,27,47,.35);border-radius:12px;padding:10px;color:#fff}
+  /* 修行之路: mismo lenguaje visual */
+  #road{font-family:var(--gfont) !important;background:linear-gradient(180deg,#3d7bea,#5fb0ff) !important;color:#fff}
+  #road .rdtitle{font-family:var(--gfont) !important;color:#fff;paint-order:stroke fill;-webkit-text-stroke:3px var(--o)}
+  #road .rdx{border-radius:12px !important;background:linear-gradient(#ff6b5a,#d62e1f) !important;color:#fff !important;border:3px solid var(--o) !important;box-shadow:0 4px 0 var(--o) !important}
+  #road .rdtop{border-radius:14px;outline:0;box-shadow:0 4px 0 var(--o) !important;border:3px solid var(--o);color:var(--o)}
+  #road .rdseal{border-radius:10px;border:3px solid var(--o);box-shadow:none}
+  #road .rdurge{border-radius:12px !important;box-shadow:0 4px 0 var(--o) !important}
+  #road .rdtabs button{border-radius:12px !important;box-shadow:0 4px 0 var(--o) !important;background:linear-gradient(#5d6a8a,#3a4462) !important;color:#fff !important;paint-order:stroke fill;-webkit-text-stroke:2.5px var(--o)}
+  #road .rdtabs button.on{background:linear-gradient(#ffe45c,#f7b500) !important;transform:none !important}
+  #road .mpbar,#road .mpbar *{color:#fff !important}
+  #road .mpscroll{border-radius:14px !important;box-shadow:0 4px 0 var(--o) !important}
+  #road .gbdlg{border-radius:14px;font-family:system-ui !important}
+  #road .chbox{border-radius:18px !important}
+  body.calview{--bg:#2f6fe0;--card:#1f4fb8;--line:#1b1b2f;--ink:#ffffff;--ink2:#e3ecff;--mute:#c9d8ff;background:linear-gradient(180deg,#3d7bea,#5fb0ff) fixed}
+  body.calview .ink,body.calview::before{display:none}
+  body.calview .wrap{font-family:var(--gfont)}
+  body.calview .stats,body.calview .cal,body.calview .tip{border:3px solid var(--o) !important;box-shadow:0 4px 0 var(--o);border-radius:16px}
+  body.calview .stats::before,body.calview .stats::after,body.calview .cal::before,body.calview .cal::after{display:none}
+  body.calview .btn{border:3px solid var(--o);box-shadow:0 4px 0 var(--o);border-radius:14px}
+  body.calview #todayBtn{background:linear-gradient(#ffe45c,#f7b500);color:#fff;paint-order:stroke fill;-webkit-text-stroke:3px var(--o);font-family:var(--gfont);font-size:22px}
+  body.calview #todayBtn.fgood{background:linear-gradient(#a6f06a,#3fb52e)}body.calview #todayBtn.fbad{background:linear-gradient(#ff7a6a,#d02a1c)}
+  body.calview .day{border-radius:10px}
+  body.calview header .mark,body.calview .gear,body.calview .sosbtn{border:3px solid var(--o);box-shadow:0 3px 0 var(--o)}
+  body.calview #title{font-family:var(--gfont);paint-order:stroke fill;-webkit-text-stroke:3px var(--o);color:#fff}
+  body.calview .wrap{padding-bottom:70px}
+  body.calview .stats,body.calview .cal,body.calview .tip{background:linear-gradient(180deg,#2457c4,#1c46a6) !important}
+  body.calview .day:not(.fg):not(.fb):not(.empty){background:rgba(255,255,255,.14)}
+  body.calview .calhead button{border:3px solid var(--o);box-shadow:0 3px 0 var(--o);background:#2f6fe0}
+  .day .qd{
+position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="ink" aria-hidden="true"></div>
+<div class="lobby" id="lobby">
+  <div class="lbbg" aria-hidden="true"></div>
+  <div class="lbtop">
+    <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><i class="lbxp"><i id="lbXpBar"></i></i></span></button>
+    <div class="lbcur"><span class="pill fire" id="lbStreak" role="button" tabindex="0" aria-label="Racha · ver calendario">🔥 <b>0</b></span><span class="pill gong">功 <b id="lbGong">0</b></span></div>
+    <button class="lbic" id="lbSet" aria-label="设置">⚙</button>
+  </div>
+  <div class="lbside L">
+    <button class="lbbtn map" id="lbMap"><span class="ic">地</span><span>地图<small>Mapa</small></span><i class="bdg" id="bdMap" hidden></i></button>
+    <button class="lbbtn hero" id="lbHero"><span class="ic">将</span><span>角色<small>Personaje</small></span><i class="bdg" id="bdHero" hidden></i></button>
+    <button class="lbbtn quest" id="lbQuest"><span class="ic">任</span><span>任务<small>Misiones</small></span><i class="bdg" id="bdQuest" hidden></i></button>
+    <button class="lbbtn cal" id="lbCal"><span class="ic">历</span><span>日历<small>Calendario</small></span></button>
+  </div>
+  <div class="lbside R">
+    <button class="lbbtn sos" id="lbSos"><span class="ic">救</span><span>SOS</span></button>
+    <button class="lbbtn med" id="lbMed"><span class="ic">静</span><span>冥想<small id="lbMedN">10</small></span></button>
+    <button class="lbbtn box" id="lbBox"><span class="ic">拳</span><span>影子拳<small>Sombra</small></span></button>
+    <button class="lbbtn hz" id="lbHz"><span class="ic">文</span><span>汉字<small>Chino</small></span></button>
+    <button class="lbbtn mic" id="lbMic"><span class="ic">声</span><span>录音<small>Audio</small></span></button>
+  </div>
+  <div class="lbstage">
+    <button class="lbday" id="lbDay" aria-label="Ver calendario"><span id="lbDayN">第一天</span><small id="lbMeta">目标</small></button>
+    <button class="lbbubble" id="lbBubble"><span id="lbMsg"></span></button>
+    <div class="lbhero" id="lbHeroSvg" aria-hidden="true"></div>
+    <div class="lbpodium" aria-hidden="true"></div>
+  </div>
+  <div class="lbbottom">
+    <button class="lbfit" id="lbFit" aria-label="运动"><span>运动</span><b id="lbFitN">✓</b></button>
+    <button class="lbplay" id="lbPlay">今天 好</button>
+  </div>
+</div>
+<div class="gsheet" id="heroSheet" role="dialog" aria-modal="true" aria-labelledby="hsT">
+  <div class="gshead"><h3 id="hsT">角色 · Personaje</h3><button class="gx" data-close="heroSheet" aria-label="关闭">×</button></div>
+  <div class="gtabs"><button class="on" data-ht="gear">装备<small>Equipo</small></button><button data-ht="skill">技能<small>Skills</small></button><button data-ht="gad">道具<small>Gadgets</small></button></div>
+  <div class="gsbody">
+    <div class="hspreview" id="hsPrev"></div>
+    <div class="hspanel on" data-hp="gear" id="hpGear"></div>
+    <div class="hspanel" data-hp="skill" id="hpSkill"></div>
+    <div class="hspanel" data-hp="gad" id="hpGad"></div>
+  </div>
+</div>
+<div class="gsheet" id="questSheet" role="dialog" aria-modal="true" aria-labelledby="qsT">
+  <div class="gshead"><h3 id="qsT">任务 · Misiones de hoy</h3><button class="gx" data-close="questSheet" aria-label="关闭">×</button></div>
+  <div class="gsbody" id="qsBody"></div>
+</div>
+<button class="calback" id="calBack" aria-label="Volver al lobby">◀ 大厅</button>
+
 <div class="wrap">
   <h1 class="sr-only">一天一天</h1>
   <header>
@@ -725,7 +895,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 42</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 44</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -2113,17 +2283,17 @@ function chalWu(g,next){
   const C=['1 · 2','1 · 1 · 2','1 · 2 · 3','2 · 3 · 2','1 · 2 · 5 · 2','3 · 2 · 3','1 · 6 · 3 · 2','5 · 6','1 · 2 · 1 · 2'];
   chalUI(g,'影子拳六十秒。','Sombra 60 segundos: tirá cada combinación que aparece.','<div class="cht" id="chT">60</div><div class="chc" id="chC">'+C[0]+'</div><small class="chs">1 jab · 2 cross · 3 gancho · 4 gancho atrás · 5 upper · 6 upper atrás</small>');
   try{sndBell(1)}catch(e){}
-  chalTimer(60,l=>{if(l%4===0&&$('chC'))$('chC').textContent=C[Math.floor(Math.random()*C.length)]},()=>{try{sndBell(3)}catch(e){};next()});
+  chalTimer(CH.half?30:60,l=>{if(l%4===0&&$('chC'))$('chC').textContent=C[Math.floor(Math.random()*C.length)]},()=>{try{sndBell(3)}catch(e){};next()});
 }
 function chalXin(g,next){
   chalUI(g,'静心六十秒。','Respirá 60 segundos: inhalá cuando crece, exhalá cuando se achica.','<div class="cht" id="chT">60</div><div class="chbr" id="chBr"></div><div class="chc" id="chC">吸</div>');
   let ph=0;const br=$('chBr');br.classList.add('in');
-  chalTimer(60,l=>{ph=(60-l)%10;const inn=ph<4;br.classList.toggle('in',inn);br.classList.toggle('out',!inn);if($('chC'))$('chC').textContent=inn?'吸 · inhalá':'呼 · exhalá'},()=>next());
+  chalTimer(CH.half?30:60,l=>{ph=(60-l)%10;const inn=ph<4;br.classList.toggle('in',inn);br.classList.toggle('out',!inn);if($('chC'))$('chC').textContent=inn?'吸 · inhalá':'呼 · exhalá'},()=>next());
 }
 function chalWen(g,next,lvl){
   const pool=VOCAB.filter(v=>v[0]<=Math.max(1,Math.min(3,lvl||2)));const qs=shuffle(pool.slice()).slice(0,5);let i=0,ok=0;
   chalUI(g,'五题对四题。','5 preguntas de 汉字: acertá 4 para vencerlo.','');
-  const ask=()=>{if(i>=5){if(ok>=4)next();else{$('chBody').innerHTML='<p class="chc">'+ok+' / 5</p><button class="chgo" id="chRe">再来 · Otra vez</button>';$('chRe').onclick=()=>chalWen(g,next,lvl)}return}
+  const ask=()=>{if(i>=5){if(ok>=(CH.half?3:4))next();else{$('chBody').innerHTML='<p class="chc">'+ok+' / 5</p><button class="chgo" id="chRe">再来 · Otra vez</button>';$('chRe').onclick=()=>chalWen(g,next,lvl)}return}
     const q=qs[i],opts=shuffle([q,...shuffle(pool.filter(v=>v!==q)).slice(0,3)]);
     $('chBody').innerHTML='<div class="chpr">'+(i+1)+' / 5 · ✓ '+ok+'</div><div class="chhz">'+q[1]+'</div><div class="chop">'+opts.map((o,j)=>'<button data-j="'+j+'">'+o[3]+'</button>').join('')+'</div>';
     $('chBody').querySelectorAll('.chop button').forEach(b=>b.onclick=()=>{const r=opts[+b.dataset.j]===q;if(r)ok++;b.classList.add(r?'ok':'no');
@@ -2136,7 +2306,7 @@ function chalYi(g,next){
   const b=$('chHold');let t0=0,iv=null;
   const stop=()=>{clearInterval(iv);iv=null;if($('chT'))$('chT').textContent=20;b.classList.remove('on')};
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);t0=Date.now();b.classList.add('on');
-    iv=setInterval(()=>{const l=20-Math.floor((Date.now()-t0)/1000);if($('chT'))$('chT').textContent=Math.max(0,l);if(l<=0){clearInterval(iv);b.onpointerup=b.onpointercancel=null;next()}},200)};
+    iv=setInterval(()=>{const l=(CH.half?10:20)-Math.floor((Date.now()-t0)/1000);if($('chT'))$('chT').textContent=Math.max(0,l);if(l<=0){clearInterval(iv);b.onpointerup=b.onpointercancel=null;next()}},200)};
   b.onpointerup=b.onpointercancel=stop;
 }
 function chalStart(g,onWin){
@@ -2234,6 +2404,129 @@ function renderMap(){
 function gbSay(t){const d=$('gbDlg');d.textContent=t;d.classList.add('on')}
 $('mpBoard').addEventListener('click',e=>{const pc=e.target.closest('.gbhit');if(pc){e.stopPropagation();gbSay(pc.dataset.info)}},true);
 $('gbDlg').onclick=()=>$('gbDlg').classList.remove('on');
+
+// ===== LOBBY estilo juego móvil =====
+const GEAR={
+ head:[{id:'band',zh:'红头带',es:'Vincha roja'},{id:'hat',zh:'斗笠',es:'Sombrero de bambú',req:['streak',7]},{id:'crown',zh:'武冠',es:'Corona de guerrero',req:['rank',3]}],
+ body:[{id:'robe',zh:'布衣',es:'Túnica'},{id:'armor',zh:'铠甲',es:'Armadura',req:['demons',3]}],
+ hands:[{id:'bare',zh:'空手',es:'Manos libres'},{id:'gloves',zh:'拳套',es:'Guantes de boxeo',req:['wu',2]}],
+ weapon:[{id:'none',zh:'无',es:'Sin arma'},{id:'fan',zh:'铁扇',es:'Abanico de hierro',req:['wen',3]},{id:'sword',zh:'剑',es:'Espada',req:['yi',3]},{id:'guandao',zh:'关刀',es:'Guandao',req:['rank',5]}],
+ back:[{id:'none',zh:'无',es:'Nada'},{id:'gourd',zh:'葫芦',es:'Calabaza del sabio',req:['xin',2]}]
+};
+const SLOT={head:['头','Cabeza'],body:['身','Cuerpo'],hands:['手','Manos'],weapon:['兵','Arma'],back:['背','Espalda']};
+function gearState(){return state.gear||(state.gear={head:'band',body:'robe',hands:'bare',weapon:'none',back:'none'})}
+function reqOk(r){if(!r)return true;const sx=skXP();
+  if(r[0]==='streak')return rdBest()>=r[1];if(r[0]==='rank')return rdRank(rdXP().xp).i>=r[1];
+  if(r[0]==='demons')return mpState().won.length>=r[1];return skLv(sx[r[0]]).l>=r[1]}
+function reqTxt(r){if(r[0]==='streak')return 'Racha de '+r[1]+' días';if(r[0]==='rank')return 'Rango '+RANKS[r[1]][1];if(r[0]==='demons')return 'Vencer '+r[1]+' demonios';return SK[r[0]][0]+' Lv '+r[1]}
+function heroSVG(g){g=g||gearState();const O='#1b1b2f';let s='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">';
+  s+='<ellipse cx="100" cy="236" rx="62" ry="11" fill="rgba(0,0,0,.22)"/>';
+  if(g.back==='gourd')s+='<g stroke="'+O+'" stroke-width="4"><circle cx="146" cy="118" r="16" fill="#e7b24a"/><circle cx="146" cy="92" r="11" fill="#e7b24a"/><rect x="141" y="76" width="10" height="7" rx="2" fill="#a8482a"/></g>';
+  if(g.weapon==='guandao')s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><line x1="166" y1="40" x2="150" y2="230" stroke="#8a5a2b" stroke-width="7"/><path d="M168 8 q22 18 6 52 l-14 -6 q12 -22 8 -46z" fill="#dfe6f0"/><path d="M160 52 l14 6" stroke="#e04838" stroke-width="6"/></g>';
+  // piernas
+  s+='<g stroke="'+O+'" stroke-width="4"><rect x="70" y="190" width="24" height="38" rx="9" fill="#3b3b5c"/><rect x="106" y="190" width="24" height="38" rx="9" fill="#3b3b5c"/><rect x="64" y="218" width="34" height="14" rx="7" fill="#2a2a40"/><rect x="102" y="218" width="34" height="14" rx="7" fill="#2a2a40"/></g>';
+  // cuerpo
+  if(g.body==='armor'){s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M58 128 q42 -20 84 0 l8 72 q-50 12 -100 0z" fill="#f2b440"/><path d="M66 150 h68 M64 168 h72 M62 186 h76" stroke="#b07a18" stroke-width="3"/><path d="M52 124 q-8 14 2 26 l18 -6 -2 -24z M148 124 q8 14 -2 26 l-18 -6 2 -24z" fill="#e04838"/></g>'}
+  else s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M60 130 q40 -18 80 0 l10 70 q-50 12 -100 0z" fill="#e04838"/><path d="M84 124 l16 26 16 -26" fill="#fff4e0"/></g>';
+  s+='<rect x="58" y="176" width="84" height="12" rx="4" fill="#f8d848" stroke="'+O+'" stroke-width="4"/>';
+  // brazos
+  const hand=g.hands==='gloves'?'<circle r="17" fill="#e8413a" stroke="'+O+'" stroke-width="4"/><path d="M-8 -6 q8 -6 16 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>':'<circle r="12" fill="#ffd2b0" stroke="'+O+'" stroke-width="4"/>';
+  s+='<g stroke="'+O+'" stroke-width="4"><path d="M62 136 q-22 20 -16 46" fill="none" stroke-width="16" stroke-linecap="round"/><path d="M62 136 q-22 20 -16 46" fill="none" stroke="'+(g.body==='armor'?'#f2b440':'#e04838')+'" stroke-width="9" stroke-linecap="round"/>'+
+       '<path d="M138 136 q22 14 20 40" fill="none" stroke-width="16" stroke-linecap="round"/><path d="M138 136 q22 14 20 40" fill="none" stroke="'+(g.body==='armor'?'#f2b440':'#e04838')+'" stroke-width="9" stroke-linecap="round"/></g>';
+  if(g.weapon==='sword')s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M160 176 l26 -110 8 2 -20 112z" fill="#dfe6f0"/><rect x="150" y="172" width="22" height="7" rx="3" fill="#f8d848" transform="rotate(12 161 175)"/></g>';
+  s+='<g transform="translate(46 186)">'+hand+'</g><g transform="translate(158 180)">'+hand+'</g>';
+  if(g.weapon==='fan')s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M158 176 l-26 -44 a52 52 0 0 1 56 -4z" fill="#fff4e0"/><path d="M158 176 l-16 -48 M158 176 l-2 -50 M158 176 l12 -48" stroke="#e04838" stroke-width="2.5"/></g>';
+  // cabeza
+  s+='<g stroke="'+O+'" stroke-width="4"><circle cx="70" cy="86" r="11" fill="#ffd2b0"/><circle cx="130" cy="86" r="11" fill="#ffd2b0"/><circle cx="100" cy="80" r="46" fill="#ffd9b8"/></g>';
+  if(g.head!=='hat')s+='<g stroke="'+O+'" stroke-width="4"><path d="M56 70 q4 -40 44 -42 q40 2 44 42 q-20 -14 -44 -12 q-24 -2 -44 12z" fill="#22223a"/><circle cx="100" cy="24" r="12" fill="#22223a"/></g>';
+  s+='<g stroke="'+O+'"><ellipse cx="84" cy="88" rx="9" ry="11" fill="#fff" stroke-width="3"/><ellipse cx="116" cy="88" rx="9" ry="11" fill="#fff" stroke-width="3"/><circle cx="86" cy="90" r="5" fill="'+O+'" stroke="none"/><circle cx="114" cy="90" r="5" fill="'+O+'" stroke="none"/><circle cx="88" cy="87" r="1.8" fill="#fff" stroke="none"/><circle cx="116" cy="87" r="1.8" fill="#fff" stroke="none"/>'+
+       '<path d="M72 74 l20 6 M128 74 l-20 6" stroke-width="5" stroke-linecap="round"/><path d="M88 108 q12 10 24 0" fill="#fff" stroke-width="3.5" stroke-linejoin="round"/></g>';
+  s+='<g fill="#ff9a8a" opacity=".55"><ellipse cx="74" cy="102" rx="7" ry="4"/><ellipse cx="126" cy="102" rx="7" ry="4"/></g>';
+  if(g.head==='band')s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M56 66 q44 -16 88 0 l-2 12 q-42 -14 -84 0z" fill="#e04838"/><path d="M142 70 q18 4 26 18 q-14 -2 -22 -6 q4 14 -2 24 q-6 -14 -8 -26z" fill="#e04838"/></g>';
+  if(g.head==='hat')s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M30 62 l70 -42 70 42 q-70 14 -140 0z" fill="#e8c070"/><path d="M100 20 l-30 36 M100 20 l0 40 M100 20 l30 36 M100 20 l-52 38 M100 20 l52 38" stroke="#b08a40" stroke-width="2.5"/></g>';
+  if(g.head==='crown')s+='<g stroke="'+O+'" stroke-width="4" stroke-linejoin="round"><path d="M74 44 l6 -22 12 14 8 -20 8 20 12 -14 6 22 q-26 -8 -52 0z" fill="#f8d848"/><circle cx="100" cy="36" r="4" fill="#e04838"/></g>';
+  return s+'</svg>';
+}
+function gadAvail(){const used=state.gadUsed||{step:0,dbl:0,amu:0};
+  return {step:(state.qClaims||[]).length-(used.step||0),dbl:Math.floor(rdBest()/7)-(used.dbl||0),amu:mpState().won.length-(used.amu||0)}}
+function spAvail(){const sp=state.spAlloc||{};const spent=Object.values(sp).reduce((a,b)=>a+b,0);return rdRank(rdXP().xp).i*2+mpState().won.length+1-spent}
+const QUESTS=[
+ {id:'med',zh:'静心十分钟',es:'Meditar 10 minutos',ok:k=>(state.medit[k]||0)>=600},
+ {id:'fit',zh:'练武',es:'Boxeo o entreno',ok:k=>state.trained.includes(k)},
+ {id:'hz',zh:'汉字一局',es:'Una partida de 汉字',ok:k=>(state.hzLog||[]).some(e=>key(new Date(e[0]))===k)},
+ {id:'qu',zh:'今日趣',es:'El reto 趣 del día',ok:k=>(state.qu[k]||[]).length>0}
+];
+function questDone(){const k=todayK();return QUESTS.filter(q=>q.ok(k)).length}
+function renderLobby(){
+  if(!$('lobby'))return;
+  const f=state.foco,tk=todayK(),s=fStreak(),{xp}=rdXP(),rk=rdRank(xp);
+  $('lbSeal').textContent=rk.r[1].slice(-1);$('lbRank').textContent=rk.r[1]+' · '+rk.r[2];$('lbXpBar').style.transform='scaleX('+Math.max(.04,rk.pct)+')';
+  $('lbStreak').querySelector('b').textContent=s;$('lbGong').textContent=xp;
+  $('lbDayN').textContent='第'+cnNum(Math.max(1,s+(f[tk]==='g'?0:1)))+'天';
+  const M=curMeta?curMeta():null;$('lbMeta').textContent=M?('目标 '+(metaStats(M).pct!=null?Math.round(metaStats(M).pct*100)+'%':'')+' · 🏁 '+M.end.slice(5).replace('-','/')):'Tocá para ver el calendario';
+  $('lbMsg').textContent=($('msg')&&$('msg').textContent)||'一天一天。';
+  $('lbHeroSvg').innerHTML=heroSVG();
+  const pb=$('lbPlay');pb.classList.remove('good','bad');
+  if(!f[tk])pb.textContent='今天 好 ✓';else if(f[tk]==='g'){pb.textContent='✓ 今天 好';pb.classList.add('good')}else{pb.textContent='今天 错';pb.classList.add('bad')}
+  const tr=state.trained.includes(tk);$('lbFit').classList.toggle('on',tr);$('lbFitN').textContent=tr?'✓':'+';
+  const md=Math.max(0,Math.ceil((600-(state.medit[tk]||0))/60));$('lbMedN').textContent=md?md+' min':'✓';$('lbMed').classList.toggle('done',!md);
+  const qd=questDone(),claimed=(state.qClaims||[]).includes(tk);$('bdQuest').hidden=claimed;$('bdQuest').textContent=claimed?'':qd+'/4';$('bdQuest').classList.toggle('ready',qd>=3&&!claimed);
+  const sp=spAvail(),ga=gadAvail(),gn=Math.max(0,ga.step)+Math.max(0,ga.dbl)+Math.max(0,ga.amu);$('bdHero').hidden=!(sp>0||gn>0);$('bdHero').textContent=sp>0?sp:gn;
+  const st=mpSteps();$('bdMap').hidden=!st;$('bdMap').textContent=st;
+}
+function showCal(){document.body.classList.add('calview')}
+function showLobby(){document.body.classList.remove('calview');renderLobby()}
+$('lbStreak').onclick=showCal;$('lbDay').onclick=showCal;$('lbCal').onclick=showCal;$('calBack').onclick=showLobby;
+$('lbSet').onclick=()=>$('openSet').click();$('lbSos').onclick=()=>$('openSos').click();
+$('lbMed').onclick=()=>$('openBreath').click();$('lbMic').onclick=()=>$('todayMemo').click();
+$('lbHz').onclick=()=>$('sosGame').click();$('lbBox').onclick=()=>{try{openBoxer()}catch(e){$('sosFight').click()}};
+$('lbPlay').onclick=()=>{$('todayBtn').click();renderLobby();const pb=$('lbPlay');pb.classList.remove('pop');void pb.offsetWidth;pb.classList.add('pop')};
+$('lbFit').onclick=()=>{$('fitBtn').click();renderLobby()};
+$('lbBubble').onclick=()=>{showCal();setTimeout(()=>{try{$('quoteBox').click()}catch(e){}},50)};
+$('lbMap').onclick=()=>{openRoad();document.querySelector('.rdtabs button[data-tab=map]').click()};
+$('lbHero').onclick=()=>openHero('gear');$('lbPlayer').onclick=()=>openHero('skill');
+$('lbQuest').onclick=openQuests;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).classList.remove('open');renderLobby()});
+function openHero(tab){renderHero();$('heroSheet').classList.add('open');document.querySelector('#heroSheet .gtabs button[data-ht='+tab+']').click()}
+document.querySelectorAll('#heroSheet .gtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#heroSheet .gtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hspanel').forEach(p=>p.classList.toggle('on',p.dataset.hp===b.dataset.ht))});
+function renderHero(){
+  const g=gearState(),sx=skXP();
+  $('hsPrev').innerHTML=heroSVG(g);
+  $('hpGear').innerHTML=Object.entries(GEAR).map(([slot,items])=>'<div class="gslot"><span class="gsl">'+SLOT[slot][0]+'<small>'+SLOT[slot][1]+'</small></span><div class="gitems">'+items.map(it=>{const ok=reqOk(it.req),on=g[slot]===it.id;
+      return '<button class="gitem'+(on?' on':'')+(ok?'':' lock')+'" data-slot="'+slot+'" data-id="'+it.id+'" '+(ok?'':'data-req="'+reqTxt(it.req)+'"')+'><b>'+it.zh+'</b><small>'+(ok?it.es:'🔒 '+reqTxt(it.req))+'</small></button>'}).join('')+'</div></div>').join('');
+  const sp=spAvail();
+  $('hpSkill').innerHTML='<p class="gnote">Puntos libres: <b>'+sp+'</b> · cada punto = +30 exp. Se ganan subiendo de rango y venciendo demonios.</p>'+Object.entries(SK).map(([k,[gl,es,col]])=>{const lv=skLv(sx[k]);
+      return '<div class="gskill"><span class="gsk" style="--c:'+col+'">'+gl+'</span><div class="gsb"><div class="gst"><b>'+es+'</b><span>Lv '+lv.l+'</span></div><i class="gbar2"><i style="transform:scaleX('+Math.max(.04,lv.pct)+');background:'+col+'"></i></i><small>'+sx[k]+' / '+lv.hi+' exp</small></div><button class="gplus" data-sk="'+k+'" '+(sp>0?'':'disabled')+' aria-label="Sumar punto">+</button></div>'}).join('');
+  const ga=gadAvail();
+  const GD=[['step','灵符','Talismán de paso','+1 paso en el mapa','Completá 3 misiones del día'],['dbl','加倍','Doble exp','Toda la exp de hoy x2','1 cada 7 días de racha'],['amu','护符','Amuleto','El próximo combate es la mitad de difícil','1 por demonio vencido']];
+  $('hpGad').innerHTML=GD.map(([k,zh,es,ef,how])=>{const n=Math.max(0,ga[k]),act=(k==='dbl'&&(state.dblDays||[]).includes(todayK()))||(k==='amu'&&state.amuOn);
+      return '<div class="gcard"><span class="gci">'+zh.slice(0,1)+'<i>'+n+'</i></span><div class="gcb"><b>'+zh+' · '+es+'</b><small>'+ef+'</small><small class="how">'+how+'</small></div><button class="guse" data-g="'+k+'" '+(n>0&&!act?'':'disabled')+'>'+(act?'Activo':'Usar')+'</button></div>'}).join('');
+}
+$('heroSheet').addEventListener('click',e=>{
+  const it=e.target.closest('.gitem');if(it){if(it.dataset.req){toast('🔒 '+it.dataset.req);return}gearState()[it.dataset.slot]=it.dataset.id;save();renderHero();renderLobby();return}
+  const pl=e.target.closest('.gplus');if(pl&&!pl.disabled){(state.spAlloc=state.spAlloc||{})[pl.dataset.sk]=(state.spAlloc[pl.dataset.sk]||0)+1;save();renderHero();renderLobby();toast(SK[pl.dataset.sk][0]+' +30 exp');return}
+  const gu=e.target.closest('.guse');if(gu&&!gu.disabled){const k=gu.dataset.g;state.gadUsed=state.gadUsed||{step:0,dbl:0,amu:0};state.gadUsed[k]=(state.gadUsed[k]||0)+1;
+    if(k==='step'){state.stepBonus=(state.stepBonus||0)+1;toast('灵符：+1 步')}
+    if(k==='dbl'){(state.dblDays=state.dblDays||[]).push(todayK());toast('加倍：exp x2 hoy')}
+    if(k==='amu'){state.amuOn=true;toast('护符 activo para el próximo combate')}
+    save();renderHero();renderLobby()}
+});
+function openQuests(){renderQuests();$('questSheet').classList.add('open')}
+function renderQuests(){const k=todayK(),n=questDone(),claimed=(state.qClaims||[]).includes(k);
+  $('qsBody').innerHTML=QUESTS.map(q=>{const ok=q.ok(k);return '<div class="qs'+(ok?' ok':'')+'"><span class="qsc">'+(ok?'✓':'')+'</span><div><b>'+q.zh+'</b><small>'+q.es+'</small></div></div>'}).join('')+
+   '<div class="gqrew"><span>3 de 4 → 🎁 灵符 (+1 paso) y +20 功</span><button class="lbplay sm" id="qClaim" '+(n>=3&&!claimed?'':'disabled')+'>'+(claimed?'✓ Reclamado':'Reclamar '+n+'/4')+'</button></div>';
+  $('qClaim').onclick=()=>{(state.qClaims=state.qClaims||[]).push(k);save();renderQuests();renderLobby();toast('🎁 灵符 +1 · +20 功')}}
+// --- ajustes de juego: skill points, doble exp, pasos extra, amuleto, misiones en 功
+const _skXP=skXP;
+skXP=function(){const x=_skXP();const sp=state.spAlloc||{};Object.keys(x).forEach(k=>x[k]+=(sp[k]||0)*30);
+  (state.dblDays||[]).forEach(k=>{if(state.foco[k]==='g')x.yi+=10;if(state.trained.includes(k))x.wu+=20;x.xin+=Math.floor((state.medit[k]||0)/60);
+    x.wen+=2*(state.hzLog||[]).filter(e=>key(new Date(e[0]))===k).reduce((a,e)=>a+e[1],0)});return x};
+const _mpSteps=mpSteps;mpSteps=function(){return _mpSteps()+(state.stepBonus||0)};
+const _rdXP=rdXP;rdXP=function(){const r=_rdXP();r.xp+=20*(state.qClaims||[]).length;return r};
+const _chalStart=chalStart;chalStart=function(g,onWin){CH.half=!!state.amuOn;_chalStart(g,()=>{if(state.amuOn){state.amuOn=false;save()}onWin()})};
+// refrescar lobby con cada render
+const _render=render;render=function(){_render();try{renderLobby()}catch(e){}};
+renderLobby();
 </script>
 </body>
 </html>
