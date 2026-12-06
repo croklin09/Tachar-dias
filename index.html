@@ -736,6 +736,26 @@
   .dsbox h3{margin:4px 0 0;font-family:var(--gfont);font-weight:400;font-size:30px;color:#e04838}
   .dsbox p{margin:0;font-size:14px}.dslost{font-weight:600;color:#d02a1c}.dssub{color:#5a5f78;font-size:13px !important}
   .dsbox .lbplay{margin-top:8px}
+  .lbhearts{display:block;font-size:13px;letter-spacing:1px;color:#e0302a;-webkit-text-stroke:0;text-shadow:0 1px 0 var(--o);line-height:1.1}
+  .lbbtn.log{background:linear-gradient(#5fd0e0,#2a96b0)}
+  .lbjournal{grid-column:1/-1;font-family:system-ui;font-size:12px;line-height:1.35;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000;min-height:0;pointer-events:none}
+  .lbjournal p{margin:0}.lbjournal.fade{animation:jfade 9s forwards}
+  @keyframes jfade{0%,75%{opacity:1}100%{opacity:.25}}
+  .lbhero.ghost{filter:grayscale(1) brightness(1.3) opacity(.55) drop-shadow(0 0 12px #bcd)}
+  .uohd{display:flex;justify-content:space-between;font-family:system-ui;font-size:13px;background:rgba(27,27,47,.35);border-radius:10px;padding:8px 10px;color:#fff}
+  .uostats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .uost{background:#fff;border:3px solid var(--o);border-radius:12px;box-shadow:0 3px 0 var(--o);display:flex;flex-direction:column;align-items:center;padding:6px 2px;color:var(--o);font-family:system-ui}
+  .uost b{font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:22px;line-height:1}.uost span{font-family:var(--gfont);font-size:20px;color:#e04838}.uost small{font-size:10px}.uost em{font-style:normal;font-size:9px;color:#7a7f98;text-align:center}
+  .uosk{background:#fff;border:3px solid var(--o);border-radius:12px;box-shadow:0 3px 0 var(--o);display:flex;gap:8px;align-items:center;padding:6px 8px;color:var(--o)}
+  .uog{flex:none;width:34px;height:34px;border-radius:9px;background:var(--c);border:2.5px solid var(--o);display:grid;place-items:center;font-family:'ZCOOL KuaiLe',sans-serif;font-size:20px;color:#fff}
+  .uob{flex:1;min-width:0;font-family:system-ui}.uot{display:flex;justify-content:space-between;font-size:13px}.uot span{font-family:var(--gfont);font-size:16px;color:var(--o)}
+  .logb{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);padding:10px;color:var(--o);text-align:left;font-family:system-ui;cursor:pointer}
+  .logb>span:nth-child(2){flex:1;display:flex;flex-direction:column}.logb b{font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:17px}.logb small{font-size:12px;color:#5a5f78}.logb em{font-style:normal;font-family:var(--gfont);color:#e04838}
+  .logb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--o)}.logb:disabled{opacity:.5}
+  .logfoc{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--o);border-radius:14px;box-shadow:0 4px 0 var(--o);padding:10px;color:var(--o);font-family:system-ui}
+  .logfoc>div{flex:1;display:flex;flex-direction:column}.logfoc b{font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:17px}.logfoc small{font-size:12px;color:#5a5f78}
+  .tomb{margin:6px auto;width:200px;border:3px solid var(--o);border-radius:60px 60px 8px 8px;background:#d8dce6;padding:16px 10px 10px;display:flex;flex-direction:column;gap:2px;align-items:center}
+  .tomb b{font-family:'ZCOOL KuaiLe',sans-serif;font-size:26px;font-weight:400}.tomb small{font-size:11px;color:#5a5f78}.tomb span{font-size:12px}
   .day .qd{
 position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
@@ -746,7 +766,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
 <div class="lobby" id="lobby">
   <div class="lbbg" aria-hidden="true"></div>
   <div class="lbtop">
-    <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><span class="lbbar hpb" id="lbHpWrap"><em>❤</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span><span class="lbbar"><em>★</em><i class="lbxp"><i id="lbXpBar"></i></i></span></span></button>
+    <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><span class="lbhearts" id="lbHearts">❤❤❤</span><span class="lbbar hpb" id="lbHpWrap"><em>♥</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span><span class="lbbar"><em>★</em><i class="lbxp"><i id="lbXpBar"></i></i></span></span></button>
     <div class="lbcur"><span class="pill fire" id="lbStreak" role="button" tabindex="0" aria-label="Racha · ver calendario">🔥 <b>0</b></span><span class="pill gong">功 <b id="lbGong">0</b></span></div>
     <button class="lbic" id="lbSet" aria-label="设置">⚙</button>
   </div>
@@ -754,6 +774,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <button class="lbbtn map" id="lbMap"><span class="ic">地</span><span>地图<small>Mapa</small></span><i class="bdg" id="bdMap" hidden></i></button>
     <button class="lbbtn hero" id="lbHero"><span class="ic">将</span><span>角色<small>Personaje</small></span><i class="bdg" id="bdHero" hidden></i></button>
     <button class="lbbtn quest" id="lbQuest"><span class="ic">任</span><span>任务<small>Misiones</small></span><i class="bdg" id="bdQuest" hidden></i></button>
+    <button class="lbbtn log" id="lbLog"><span class="ic">记</span><span>记录<small>Registrar</small></span></button>
     <button class="lbbtn cal" id="lbCal"><span class="ic">历</span><span>日历<small>Calendario</small></span></button>
   </div>
   <div class="lbside R">
@@ -769,6 +790,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="lbhero" id="lbHeroSvg" aria-hidden="true"></div>
     <div class="lbpodium" aria-hidden="true"></div>
   </div>
+  <div class="lbjournal" id="lbJournal" aria-live="polite"></div>
   <div class="lbbottom">
     <button class="lbfit" id="lbFit" aria-label="运动"><span>运动</span><b id="lbFitN">✓</b></button>
     <button class="lbplay" id="lbPlay">今天 好</button>
@@ -789,8 +811,15 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   <div class="gsbody" id="qsBody"></div>
 </div>
 <button class="calback" id="calBack" aria-label="Volver al lobby">◀ 大厅</button>
+<div class="gsheet" id="logSheet" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="gshead"><h3 id="lgT">记录 · Registrar</h3><button class="gx" data-close="logSheet" aria-label="关闭">×</button></div>
+  <div class="gsbody" id="logBody"></div>
+</div>
+<div class="gsheet death" id="graveSheet" role="alertdialog" aria-modal="true" aria-labelledby="gvT">
+  <div class="dsbox"><div class="dsicon">墓</div><h3 id="gvT">此世已终</h3><p>Se te acabaron los corazones. Tu guerrero descansa en el 墓园.</p><div id="graveBody"></div><p class="dssub">Tu calendario real sigue intacto. Empieza una nueva vida.</p><button class="lbplay" id="graveNew">新生 · Nuevo personaje</button></div>
+</div>
 <div class="gsheet death" id="deathSheet" role="alertdialog" aria-modal="true" aria-labelledby="dsT">
-  <div class="dsbox"><div class="dsicon">倒</div><h3 id="dsT">你倒下了</h3><p>Caíste. Los 错 te dejaron sin vida.</p><p class="dslost" id="deathLost"></p><p class="dssub">Tropezón no es caída. Y si caés, levantate.</p><button class="lbplay" id="deathRevive">复活 · Revivir</button></div>
+  <div class="dsbox"><div class="dsicon">倒</div><h3 id="dsT">你倒下了</h3><p>Caíste. Ahora sos un fantasma 魂.</p><p class="dslost" id="deathLost"></p><p class="dssub">Tropezón no es caída. Y si caés, levantate.</p><button class="lbplay" id="deathRevive">Entendido</button></div>
 </div>
 
 <div class="wrap">
@@ -914,7 +943,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 45</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 46</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -2576,6 +2605,114 @@ const _renderLobby=renderLobby;renderLobby=function(){_renderLobby();
   $('lbHeroSvg').classList.toggle('hurt',f[tk]==='b');
   try{deathCheck()}catch(e){}
 };
+
+// ===== Fase 1 estilo UO: skills con decimales, stats, corazones, fantasma y muerte =====
+const UOSK={
+ med:['冥想','Meditación','#58b888',['shen']],box:['拳术','Combate','#e0603a',['li','min']],zh:['汉语','Chino','#4f86e0',['zhi']],
+ will:['意志','Voluntad','#a868d8',['shen']],fun:['趣','Vida','#f0a030',['shen']],cook:['烹饪','Cocina','#e85c8a',['min']],
+ focus:['专注','Foco','#3aa0b8',['min','zhi']],read:['读书','Lectura','#7a6ad8',['zhi']],social:['社交','Carisma','#f07a4a',['shen']],care:['养生','Cuidado','#4cb050',['li']]};
+const UOST={li:['力','Fuerza','Vida máxima'],min:['敏','Destreza','Combates más cortos'],zhi:['智','Inteligencia','Más 功 por acción'],shen:['神','Espíritu','Más curación por día 好']};
+const ACTS=[['cook','烹饪','Cociné algo'],['read','读书','Leí 20 minutos'],['social','社交','Charla nueva, salida o asado'],['care','养生','Dormí temprano / celular afuera']];
+const MAXH=3;
+function newChar(gen){return {gen:gen||1,born:Date.now(),bornDay:todayK(),sk:Object.fromEntries(Object.keys(UOSK).map(k=>[k,0])),st:{li:10,min:10,zhi:10,shen:10},
+  hp:100,hearts:MAXH,ghost:null,proc:{t:Date.now(),med:{},days:{},fx:{}},hb:0}}
+function CHR(){if(!state.ch){const c=newChar(1);c.proc.t=parse(ROAD_START).getTime();c.bornDay=ROAD_START;state.ch=c}return state.ch}
+function hpMax(){return 70+Math.round(CHR().st.li*3)}
+function gainOf(base,v){return Math.max(0.1,Math.round(base*Math.pow(1-v/100,1.3)*10)/10)}
+const JOURNAL=[];
+function journal(t){JOURNAL.push(t);if(JOURNAL.length>6)JOURNAL.shift();const j=$('lbJournal');if(j){j.innerHTML=JOURNAL.slice(-3).map(x=>'<p>'+x+'</p>').join('');j.classList.remove('fade');void j.offsetWidth;j.classList.add('fade')}}
+function skGain(k,base,silent){const c=CHR();if(c.ghost||c.dead)return 0;const v=c.sk[k];if(v>=100)return 0;
+  const total=Object.values(c.sk).reduce((a,b)=>a+b,0);if(total>=700)return 0;
+  const g=Math.min(gainOf(base,v),100-v);c.sk[k]=Math.round((v+g)*10)/10;
+  UOSK[k][3].forEach(s=>{const stTot=Object.values(c.st).reduce((a,b)=>a+b,0);if(stTot<225&&c.st[s]<100)c.st[s]=Math.round((c.st[s]+g*0.12)*100)/100});
+  if(!silent)journal('Tu habilidad en '+UOSK[k][0]+' '+UOSK[k][1]+' subió +'+g.toFixed(1)+'. Ahora es '+c.sk[k].toFixed(1)+'.');return g}
+function uoProcess(){
+  const c=CHR();if(c.dead)return;const t0=c.proc.t,now=Date.now(),f=state.foco,tk=todayK();
+  const days=rdDays(c.bornDay<ROAD_START?ROAD_START:c.bornDay,tk);
+  let msgs=0;const G=(k,b)=>{const g=skGain(k,b,msgs>=4);if(g)msgs++};
+  // meditación por minuto
+  days.forEach(k=>{const m=Math.floor((state.medit[k]||0)/60),done=c.proc.med[k]||0;for(let i=done;i<m;i++)G('med',0.35);c.proc.med[k]=Math.max(done,m)});
+  // eventos diarios únicos
+  days.forEach(k=>{const d=c.proc.days[k]||(c.proc.days[k]={});
+    if(f[k]==='g'&&!d.g){d.g=1;G('will',1.0)}
+    if(state.trained.includes(k)&&!d.fit){d.fit=1;G('box',1.6)}
+    if((state.qu[k]||[]).length&&!d.qu){d.qu=1;G('fun',1.0)}});
+  (state.hzLog||[]).forEach(e=>{if(e[0]>t0&&e[0]<=now&&e[1]>0)G('zh',0.25*e[1])});
+  (state.urges||[]).forEach(u=>{if(u>t0&&u<=now)G('will',0.6)});
+  (state.acts||[]).forEach(a=>{if(a.t>t0&&a.t<=now)G(a.k,a.k==='focus'?1.2:1.0)});
+  c.proc.t=now;
+  // vida: efecto neto por día (hoy se recalcula si cambia la marca)
+  const mx=hpMax();
+  days.forEach(k=>{let fx=0;if(f[k]==='b')fx-=35;else{if(f[k]==='g')fx+=10+Math.floor((c.st.shen-10)/5);if((state.medit[k]||0)>=600)fx+=5;if(state.trained.includes(k))fx+=5;if((state.qu[k]||[]).length)fx+=3}
+    const prev=c.proc.fx[k]||0;if(fx!==prev&&!c.ghost){c.hp=Math.max(-999,Math.min(mx,c.hp+(fx-prev)));c.proc.fx[k]=fx}else if(c.ghost)c.proc.fx[k]=fx;
+    if(c.hp<=0&&!c.ghost&&k<tk)uoDie(k)});
+  // corazones: +1 cada 14 días de racha (máx 3)
+  const s=fStreak(),blk=Math.floor(s/14);if(s===0)c.hb=0;else if(blk>c.hb){c.hb=blk;if(c.hearts<MAXH){c.hearts++;journal('❤ Recuperaste un corazón por tu racha de '+s+' días.')}}
+  save();
+}
+function uoDie(k){const c=CHR();c.hearts--;
+  if(c.hearts<=0){(state.graves=state.graves||[]).push({gen:c.gen,born:c.bornDay,died:k,sk:{...c.sk},st:{...c.st}});c.dead=true;save();showGrave();return}
+  c.ghost={t:Date.now(),day:k};c.hp=0;journal('☠ Moriste. Sos un fantasma 魂. Buscá el santuario para revivir.');save();
+  $('deathLost').textContent='Te quedan '+'❤'.repeat(c.hearts)+'. Completá la quest 还魂 para revivir.';$('deathSheet').classList.add('open')}
+async function questStatus(){const c=CHR();if(!c.ghost)return null;const after=c.ghost.day,f=state.foco;
+  const ds=Object.keys(f).filter(k=>k>after);
+  const q1=ds.some(k=>f[k]==='g'),q2=Object.entries(state.medit).some(([k,v])=>k>after&&v>=600);
+  let q3=false;try{const ks=(await memoKeys()||[]).map(String);q3=ks.some(x=>{const [d,ts]=x.split('#');return ts?(+ts>c.ghost.t):d>after})}catch(e){}
+  return [q1,q2,q3]}
+async function revive(){const c=CHR(),q=await questStatus();if(!q||!q.every(Boolean)){toast('Te falta completar la quest 还魂');return}
+  Object.keys(c.sk).forEach(k=>c.sk[k]=Math.round(c.sk[k]*0.9*10)/10);
+  const ga=gadAvail();state.gadUsed=state.gadUsed||{step:0,dbl:0,amu:0};['step','dbl','amu'].forEach(k=>{if(ga[k]>0)state.gadUsed[k]+=ga[k]});
+  c.ghost=null;c.hp=Math.round(hpMax()/2);save();journal('✨ Reviviste. Perdiste 10% de tus skills y tus gadgets.');renderLobby();renderHero&&renderHero()}
+function showGrave(){const c=CHR(),gv=state.graves[state.graves.length-1];
+  $('graveBody').innerHTML='<div class="tomb"><b>第'+cnNum(gv.gen)+'世</b><small>'+gv.born+' — '+gv.died+'</small>'+
+   Object.entries(gv.sk).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>'<span>'+UOSK[k][0]+' '+v.toFixed(1)+'</span>').join('')+'</div>';
+  $('graveSheet').classList.add('open')}
+$('graveNew').onclick=()=>{const g=(state.ch&&state.ch.gen||1)+1;state.ch=newChar(g);save();$('graveSheet').classList.remove('open');journal('🌱 Nace tu 第'+cnNum(g)+'世. Todo empieza de nuevo.');renderLobby()};
+// UO -> sistemas existentes (demonios, equipo)
+const MAPK={wu:'box',xin:'med',wen:'zh',yi:'will'};
+function uoV(k){return CHR().sk[MAPK[k]||k]||0}
+mpNeed=function(g){if(g.need[0]==='all')return ['box','med','zh','will'].every(k=>CHR().sk[k]>=45)&&todayK()>=ROAD_GOAL;return uoV(g.need[0])>=(g.need[1]-1)*15};
+mpNeedTxt=function(g){if(g.need[0]==='all')return 'Combate, Meditación, Chino y Voluntad 45.0 y el 21/3';const k=MAPK[g.need[0]];return UOSK[k][0]+' '+UOSK[k][1]+' '+((g.need[1]-1)*15).toFixed(1)};
+reqOk=function(r){if(!r)return true;if(r[0]==='streak')return rdBest()>=r[1];if(r[0]==='rank')return rdRank(rdXP().xp).i>=r[1];if(r[0]==='demons')return mpState().won.length>=r[1];return uoV(r[0])>=(r[1]-1)*15};
+reqTxt=function(r){if(r[0]==='streak')return 'Racha de '+r[1]+' días';if(r[0]==='rank')return 'Rango '+RANKS[r[1]][1];if(r[0]==='demons')return 'Vencer '+r[1]+' demonios';const k=MAPK[r[0]];return UOSK[k][0]+' '+((r[1]-1)*15).toFixed(1)};
+spAvail=function(){return 0};
+const _rdXP3=rdXP;rdXP=function(){const r=_rdXP3();r.xp=Math.round(r.xp*(1+Math.max(0,CHR().st.zhi-10)/100));return r};
+hpCalc=function(){return {hp:CHR().hp,deaths:[]}};deathCheck=function(){};
+const _chalStart2=chalStart;chalStart=function(g,w){const f=Math.max(.5,1-(CHR().st.min-10)/150);window._chF=f;_chalStart2(g,w)};
+const _chalTimer=chalTimer;chalTimer=function(sec,tick,done){_chalTimer(Math.round(sec*(window._chF||1)),tick,done)};
+function uoSkillsHTML(){const c=CHR();const tot=Object.values(c.sk).reduce((a,b)=>a+b,0),stt=Object.values(c.st).reduce((a,b)=>a+b,0);
+  return '<div class="uohd"><span>Skills <b>'+tot.toFixed(1)+'</b> / 700</span><span>Stats <b>'+Math.round(stt)+'</b> / 225</span></div>'+
+   '<div class="uostats">'+Object.entries(UOST).map(([k,[g,es,ef]])=>'<div class="uost"><b>'+g+'</b><span>'+Math.floor(c.st[k])+'</span><small>'+es+'</small><em>'+ef+'</em></div>').join('')+'</div>'+
+   Object.entries(UOSK).sort((a,b)=>c.sk[b[0]]-c.sk[a[0]]).map(([k,[g,es,col]])=>'<div class="uosk"><span class="uog" style="--c:'+col+'">'+g.slice(0,1)+'</span><div class="uob"><div class="uot"><b>'+g+' · '+es+'</b><span>'+c.sk[k].toFixed(1)+'</span></div><i class="gbar2"><i style="transform:scaleX('+Math.max(.01,c.sk[k]/100)+');background:'+col+'"></i></i></div></div>').join('')}
+renderSkills=function(){$('skills').innerHTML=uoSkillsHTML()};
+const _renderHero=renderHero;renderHero=function(){_renderHero();$('hpSkill').innerHTML=uoSkillsHTML()};
+// registrar acciones
+function openLog(){renderLog();$('logSheet').classList.add('open')}
+function actsToday(k){const d=todayK();return (state.acts||[]).filter(a=>a.k===k&&key(new Date(a.t))===d).length}
+let FOC=null;
+function renderLog(){
+  $('logBody').innerHTML=ACTS.map(([k,g,es])=>{const n=actsToday(k);return '<button class="logb" data-k="'+k+'" '+(n>=3?'disabled':'')+'><span class="uog" style="--c:'+UOSK[k][2]+'">'+g.slice(0,1)+'</span><span><b>'+g+' · '+UOSK[k][1]+'</b><small>'+es+'</small></span><em>'+n+'/3</em></button>'}).join('')+
+   '<div class="logfoc"><span class="uog" style="--c:'+UOSK.focus[2]+'">专</span><div><b>专注 · Foco</b><small>Bloque de trabajo profundo, 25 minutos sin celular</small></div><button class="guse" id="focBtn">'+(FOC?'<span id="focT"></span>':'Empezar')+'</button></div>';
+  $('logBody').querySelectorAll('.logb').forEach(b=>b.onclick=()=>{(state.acts=state.acts||[]).push({t:Date.now(),k:b.dataset.k});save();uoProcess();renderLog();renderLobby()});
+  $('focBtn').onclick=()=>{if(FOC){if(confirmStop()){clearInterval(FOC.iv);FOC=null;renderLog()}return}
+    FOC={end:Date.now()+25*60000};FOC.iv=setInterval(()=>{const l=Math.max(0,FOC.end-Date.now());const el=$('focT');if(el)el.textContent=Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0');
+      if(!l){clearInterval(FOC.iv);FOC=null;(state.acts=state.acts||[]).push({t:Date.now(),k:'focus'});save();uoProcess();try{sndBell(3)}catch(e){};renderLog();renderLobby();toast('专注 completado')}},500);renderLog()};
+}
+function confirmStop(){return true}
+$('lbLog').onclick=openLog;
+// lobby: corazones, vida, diario, fantasma
+const _renderLobby2=renderLobby;renderLobby=function(){try{uoProcess()}catch(e){console.error(e)}
+  _renderLobby2();const c=CHR(),mx=hpMax(),hp=Math.max(0,c.hp);
+  $('lbHp').style.transform='scaleX('+(hp/mx)+')';$('lbHpN').textContent=hp+'/'+mx;$('lbHpWrap').classList.toggle('low',hp<=35);
+  $('lbHearts').textContent='❤'.repeat(Math.max(0,c.hearts))+'♡'.repeat(Math.max(0,MAXH-c.hearts));
+  $('lbHeroSvg').classList.toggle('ghost',!!c.ghost);
+  if(c.ghost){questStatus().then(q=>{if(!q)return;$('lbMsg').innerHTML='魂 Quest 还魂: '+['1 día 好','meditar 10 min','grabar un audio'].map((t,i)=>(q[i]?'✓ ':'○ ')+t).join(' · ')+(q.every(Boolean)?' — tocá para revivir':'')})}
+  if(c.dead)showGrave();
+};
+$('lbBubble').onclick=async()=>{const c=CHR();if(c.ghost){const q=await questStatus();if(q&&q.every(Boolean))revive();else toast('Completá la quest para revivir');return}showCal();setTimeout(()=>{try{$('quoteBox').click()}catch(e){}},50)};
+$('deathRevive').onclick=()=>{$('deathSheet').classList.remove('open');renderLobby()};
+renderLobby();
+document.querySelectorAll('[data-close=logSheet]').forEach(b=>b.onclick=()=>{$('logSheet').classList.remove('open');renderLobby()});
 </script>
 </body>
 </html>
