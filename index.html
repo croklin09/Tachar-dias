@@ -720,6 +720,22 @@
   body.calview .stats,body.calview .cal,body.calview .tip{background:linear-gradient(180deg,#2457c4,#1c46a6) !important}
   body.calview .day:not(.fg):not(.fb):not(.empty){background:rgba(255,255,255,.14)}
   body.calview .calhead button{border:3px solid var(--o);box-shadow:0 3px 0 var(--o);background:#2f6fe0}
+  .lbbar{display:flex;align-items:center;gap:4px;margin-top:2px}
+  .lbbar em{font-style:normal;font-size:11px;width:12px;-webkit-text-stroke:0;color:#fff;text-shadow:0 1px 0 var(--o)}
+  .lbbar .lbxp{flex:1;margin:0}
+  .lbhp{flex:1;display:block;height:9px;border-radius:5px;background:#5a1a14;border:2px solid var(--o);overflow:hidden}
+  .lbhp>i{display:block;height:100%;background:linear-gradient(#ff8a7a,#e0302a);transform-origin:left;transition:transform .5s}
+  .lbbar span{font-size:11px;color:var(--o);font-family:var(--gfont);min-width:22px;text-align:right}
+  .hpb.low .lbhp>i{animation:hplow .8s steps(2) infinite}
+  @keyframes hplow{50%{opacity:.4}}
+  .lbhero.hurt{animation:hurt .5s 2;filter:drop-shadow(0 0 10px rgba(224,48,42,.6))}
+  @keyframes hurt{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .gsheet.death{background:rgba(20,10,20,.82);align-items:center;justify-content:center}
+  .dsbox{width:100%;max-width:360px;background:#fff;color:var(--o);border:4px solid var(--o);border-radius:20px;box-shadow:0 6px 0 var(--o);padding:20px 18px;text-align:center;font-family:system-ui;display:flex;flex-direction:column;gap:6px}
+  .dsicon{align-self:center;width:72px;height:72px;border-radius:16px;background:linear-gradient(#ff7a6a,#d02a1c);border:3px solid var(--o);display:grid;place-items:center;font-family:'ZCOOL KuaiLe',sans-serif;font-size:44px;color:#fff;margin-top:-56px;box-shadow:0 4px 0 var(--o)}
+  .dsbox h3{margin:4px 0 0;font-family:var(--gfont);font-weight:400;font-size:30px;color:#e04838}
+  .dsbox p{margin:0;font-size:14px}.dslost{font-weight:600;color:#d02a1c}.dssub{color:#5a5f78;font-size:13px !important}
+  .dsbox .lbplay{margin-top:8px}
   .day .qd{
 position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
@@ -730,7 +746,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
 <div class="lobby" id="lobby">
   <div class="lbbg" aria-hidden="true"></div>
   <div class="lbtop">
-    <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><i class="lbxp"><i id="lbXpBar"></i></i></span></button>
+    <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><span class="lbbar hpb" id="lbHpWrap"><em>❤</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span><span class="lbbar"><em>★</em><i class="lbxp"><i id="lbXpBar"></i></i></span></span></button>
     <div class="lbcur"><span class="pill fire" id="lbStreak" role="button" tabindex="0" aria-label="Racha · ver calendario">🔥 <b>0</b></span><span class="pill gong">功 <b id="lbGong">0</b></span></div>
     <button class="lbic" id="lbSet" aria-label="设置">⚙</button>
   </div>
@@ -773,6 +789,9 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   <div class="gsbody" id="qsBody"></div>
 </div>
 <button class="calback" id="calBack" aria-label="Volver al lobby">◀ 大厅</button>
+<div class="gsheet death" id="deathSheet" role="alertdialog" aria-modal="true" aria-labelledby="dsT">
+  <div class="dsbox"><div class="dsicon">倒</div><h3 id="dsT">你倒下了</h3><p>Caíste. Los 错 te dejaron sin vida.</p><p class="dslost" id="deathLost"></p><p class="dssub">Tropezón no es caída. Y si caés, levantate.</p><button class="lbplay" id="deathRevive">复活 · Revivir</button></div>
+</div>
 
 <div class="wrap">
   <h1 class="sr-only">一天一天</h1>
@@ -895,7 +914,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 44</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 45</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -2527,6 +2546,36 @@ const _chalStart=chalStart;chalStart=function(g,onWin){CH.half=!!state.amuOn;_ch
 // refrescar lobby con cada render
 const _render=render;render=function(){_render();try{renderLobby()}catch(e){}};
 renderLobby();
+
+// ===== Vida (HP) y muerte =====
+const HPMAX=100,HP_DMG=35;
+function hpCalc(){
+  const f=state.foco;let hp=HPMAX,deaths=[];
+  for(const k of rdDays(ROAD_START,todayK())){
+    if(f[k]==='b'){hp-=HP_DMG;if(hp<=0){deaths.push(k);hp=HPMAX}continue}
+    if(f[k]==='g')hp+=10;if((state.medit[k]||0)>=600)hp+=5;if(state.trained.includes(k))hp+=5;if((state.qu[k]||[]).length)hp+=3;
+    hp=Math.min(HPMAX,hp)}
+  return {hp,deaths};
+}
+const _rdXP2=rdXP;rdXP=function(){const r=_rdXP2();const d=hpCalc().deaths.length;r.xp=Math.max(0,r.xp-60*d);return r};
+function deathCheck(){
+  const {deaths}=hpCalc();const seen=state.deathsSeen||0;
+  if(deaths.length>seen){
+    const ga=gadAvail();const lost=[];state.gadUsed=state.gadUsed||{step:0,dbl:0,amu:0};
+    [['step','灵符'],['dbl','加倍'],['amu','护符']].forEach(([k,zh])=>{if(ga[k]>0){lost.push(ga[k]+' '+zh);state.gadUsed[k]+=ga[k]}});
+    state.amuOn=false;state.deathsSeen=deaths.length;save();
+    $('deathLost').textContent=(lost.length?'Perdiste: '+lost.join(', ')+' · ':'')+'−60 功';
+    $('deathSheet').classList.add('open');
+  }else if(deaths.length<seen){state.deathsSeen=deaths.length;save()}
+}
+$('deathRevive').onclick=()=>{$('deathSheet').classList.remove('open');renderLobby();toast('复活！Volviste con la vida completa')};
+const _renderLobby=renderLobby;renderLobby=function(){_renderLobby();
+  const {hp}=hpCalc(),f=state.foco,tk=todayK();
+  $('lbHp').style.transform='scaleX('+Math.max(0,hp/HPMAX)+')';$('lbHpN').textContent=hp;
+  $('lbHpWrap').classList.toggle('low',hp<=35);
+  $('lbHeroSvg').classList.toggle('hurt',f[tk]==='b');
+  try{deathCheck()}catch(e){}
+};
 </script>
 </body>
 </html>
