@@ -1141,6 +1141,39 @@
   body.uo .pdname .lbbar span{font-size:10px;color:var(--pink2);min-width:24px;text-align:right}
   body.uo .lobby .lbbottom{width:min(100%,380px);display:flex}
   @media (max-height:720px){.pd{padding-top:30px}.pdb{height:23px;font-size:12.5px}.pdeq button,.pdsos,.pdset{width:27px;height:27px}}
+  /* ===== paperdoll v2: homenaje a UO, místico oriental ===== */
+  .pd{max-height:660px}
+  .pdcrown{top:-26px;gap:10px}
+  img.pdmed{width:58px;height:58px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));border:0;background:none;box-shadow:none;border-radius:0}
+  .pdslots{gap:6px}
+  .pdwar{width:32px;height:32px;padding:2px;display:grid;place-items:center;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 45% 40%,#2a2622,#0c0a09);
+    border:1px solid #1a1816;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.6)}
+  .pdwar img{width:24px;height:24px;object-fit:contain}
+  .pdview{background:radial-gradient(70% 45% at 50% 62%,#1c2433 0%,#0d1018 55%,#06070a 100%) !important}
+  .pdmist{position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background:radial-gradient(60% 18% at 30% 92%,rgba(170,190,220,.22),transparent 70%),radial-gradient(55% 14% at 72% 96%,rgba(170,190,220,.18),transparent 70%),radial-gradient(40% 30% at 50% 40%,rgba(120,150,210,.10),transparent 70%)}
+  @media (prefers-reduced-motion:no-preference){.pdmist{animation:mist 14s ease-in-out infinite alternate}}
+  @keyframes mist{to{transform:translateX(4%) scale(1.04);opacity:.75}}
+  .pdfig{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);height:min(84%,calc(100% - 46px));max-width:118%;aspect-ratio:348/857;cursor:pointer;animation:none !important}
+  .pdfig i{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+  .pdfig::after{content:"";position:absolute;inset:-6% -30% -2%;z-index:-1;background:radial-gradient(40% 50% at 50% 55%,rgba(120,160,230,.16),transparent 70%)}
+  .pdlives{position:absolute;top:6px;right:6px;display:flex;gap:2px;z-index:2}
+  .pdlives img{width:14px;height:34px;object-fit:contain}
+  .pdlives img.out{opacity:.85}
+  .pditems{position:absolute;left:4px;bottom:22px;display:flex;align-items:flex-end;gap:2px;z-index:2}
+  .pdit,.pdpack{padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+  .pdit img{height:34px;width:auto}
+  .pdpack{position:absolute;right:4px;bottom:20px;z-index:2}.pdpack img{height:42px;width:auto}
+  .pdit:active,.pdpack:active,.pdwar:active{transform:translateY(1px)}
+  .pdit:focus-visible,.pdpack:focus-visible,.pdwar:focus-visible,.pdfig:focus-visible{outline:1px solid #f2dc8a !important}
+  .pdpack .bdg{top:-4px;right:-4px}
+  body.uo .pdview .lbbubble{top:8px;left:8px;transform:none;max-width:calc(100% - 64px);text-align:left;font-size:13px;z-index:3}
+  body.uo .pdview .lbday{top:auto;bottom:4px;left:50%;transform:translateX(-50%);align-items:center;font-size:12px !important;z-index:2}
+  body.uo .pdview .lbday small{display:none}
+  body.uo .pdview .lbjournal{bottom:auto;top:24%;font-size:10.5px;text-align:center}
+  .pdb.help{color:#ffd9a8}
+  .pdseal{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--cn);font-size:12px;color:#f5e6c4;background:radial-gradient(circle at 40% 35%,#c4473a,#7b1b14);box-shadow:inset 0 0 0 1px #d8b169;align-self:center}
+  .pdgem{width:12px;height:12px;flex:none;align-self:center;transform:rotate(45deg);background:linear-gradient(135deg,#9fd0ff,#2c5aa0);border:1px solid #0e1830;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
   @media (prefers-reduced-motion:reduce){body.uo .lbhero.is3d.turn{animation:none}}
 </style>
 </head>
@@ -1151,36 +1184,40 @@
   <div class="pd">
     <div class="pdcrown">
       <span class="pdstat" id="lbStreak" role="button" tabindex="0" aria-label="Racha, ver calendario"><span class="pg">连</span><b>0</b></span>
-      <span class="pdmed" aria-hidden="true"><span id="lbSeal">凡</span></span>
+      <img class="pdmed" id="lbSealImg" src="assets/pd/medal.webp" alt="" width="58" height="58">
       <span class="pdstat gong"><span class="pg">功</span><b id="lbGong">0</b></span>
     </div>
     <div class="pdbody">
       <div class="pdslots">
-        <button class="pdsos" id="lbSos" aria-label="SOS">救</button>
+        <button class="pdwar" id="lbBox" aria-label="影子拳 · Sombra"><img src="assets/pd/glove.webp" alt="" width="26" height="26"></button>
         <div class="pdeq" id="pdEq"></div>
-        <button class="pdset" id="lbSet" aria-label="设置 · Ajustes">设</button>
       </div>
       <div class="pdview">
+        <div class="pdmist" aria-hidden="true"></div>
         <button class="lbday" id="lbDay" aria-label="Ver calendario"><span id="lbDayN">第一天</span><small id="lbMeta">目标</small></button>
+        <div class="pdlives" id="pdLives" aria-label="Vidas"></div>
         <button class="lbbubble" id="lbBubble"><span id="lbMsg"></span></button>
-        <div class="lbhero" id="lbHeroSvg" role="button" tabindex="0" aria-label="Girar al guerrero"></div>
-        <div class="lbpodium" aria-hidden="true"></div>
+        <div class="lbhero pdfig" id="lbHeroSvg" role="button" tabindex="0" aria-label="Equipo"></div>
+        <div class="pditems">
+          <button class="pdit" id="lbHz" aria-label="汉字 · Chino"><img src="assets/pd/slips.webp" alt="" width="44" height="36"></button>
+          <button class="pdit" id="lbMic" aria-label="录音 · Audio"><img src="assets/pd/bell.webp" alt="" width="30" height="36"></button>
+        </div>
+        <button class="pdpack" id="lbHero" aria-label="行囊 · Equipo"><img src="assets/pd/bundle.webp" alt="" width="52" height="44"><i class="bdg" id="bdHero" hidden></i></button>
         <div class="lbjournal" id="lbJournal" aria-live="polite"></div>
       </div>
       <nav class="pdbtns" aria-label="Menú">
+        <button class="pdb help" id="lbSos">帮助</button>
+        <button class="pdb" id="lbSet">设置</button>
         <button class="pdb" id="lbMap">地图<i class="bdg" id="bdMap" hidden></i></button>
-        <button class="pdb" id="lbHero">角色<i class="bdg" id="bdHero" hidden></i></button>
         <button class="pdb" id="lbQuest">任务<i class="bdg" id="bdQuest" hidden></i></button>
+        <button class="pdb" id="pdSkills">技能</button>
         <button class="pdb" id="lbLog">记录</button>
-        <button class="pdb" id="lbCal">日历</button>
         <button class="pdb med" id="lbMed">冥想 <small id="lbMedN">10</small></button>
-        <button class="pdb" id="lbBox">影子拳</button>
-        <button class="pdb" id="lbHz">汉字</button>
-        <button class="pdb" id="lbMic">录音</button>
+        <button class="pdb" id="lbCal">日历</button>
       </nav>
     </div>
     <button class="pdname" id="lbPlayer" aria-label="角色 · Skills">
-      <span class="pdn"><b>修行者</b><small id="lbRank">凡人</small><span class="lbhearts" id="lbHearts">♥♥♥</span></span>
+      <span class="pdn"><span class="pdseal" id="lbSeal">凡</span><b>修行者</b><small id="lbRank">凡人</small><span class="lbhearts" id="lbHearts" hidden></span><i class="pdgem" aria-hidden="true"></i></span>
       <span class="lbbar hpb" id="lbHpWrap"><em>命</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span>
       <span class="lbbar"><em>功</em><i class="lbxp"><i id="lbXpBar"></i></i></span>
     </button>
@@ -1337,7 +1374,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 57</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 58</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -3257,6 +3294,17 @@ function pdEq(){const el=$('pdEq');if(!el)return;const g=gearState();
     return '<button data-slot="'+sl+'" class="'+(g[sl]==='none'||g[sl]==='bare'?'empty':'')+'" aria-label="'+SLOT[sl][1]+': '+(it?it.es:'')+'">'+(g[sl]==='none'||g[sl]==='bare'?SLOT[sl][0]:it.zh.slice(0,1))+'</button>'}).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>openHero('gear'))}
 (function(){const _r=renderLobby;renderLobby=function(){_r.apply(this,arguments);try{pdEq()}catch(e){}};try{pdEq()}catch(e){}})();
+
+// ===== paperdoll v2 =====
+var PD_ORDER=[['body','armor','body_armor'],['back','gourd','back_gourd'],['hands','gloves','hands_gloves'],['head','band','head_band'],['head','hat','head_hat'],['head','crown','head_helm'],['weapon','fan','wpn_fan'],['weapon','sword','wpn_sword'],['weapon','guandao','wpn_guandao']];
+function pdFig(){const el=$('lbHeroSvg');if(!el)return;const g=gearState();el.classList.remove('is3d');
+  el.innerHTML=['base'].concat(PD_ORDER.filter(([sl,id])=>g[sl]===id).map(x=>x[2])).map(n=>'<i style="background-image:url(assets/pd/'+n+'.webp)"></i>').join('')}
+function pdLives(){const el=$('pdLives');if(!el)return;let h=3;try{h=Math.max(0,CHR().hearts)}catch(e){}
+  el.innerHTML=[0,1,2].map(i=>'<img src="assets/pd/'+(i<h?'candle':'candle_out')+'.webp" alt="" width="14" height="34" class="'+(i<h?'':'out')+'">').join('');el.setAttribute('aria-label',h+' de 3 vidas')}
+heroTurn=function(){openHero('gear')};
+(function(){const _r=renderLobby;renderLobby=function(){_r.apply(this,arguments);try{pdFig();pdLives()}catch(e){}};
+  $('pdSkills').onclick=()=>openHero('skill');$('lbHeroSvg').onclick=()=>openHero('gear');
+  try{pdFig();pdLives()}catch(e){}})();
 </script>
 </body>
 </html>
