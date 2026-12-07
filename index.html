@@ -1080,6 +1080,67 @@
   body.uo .bxkey,body.uo .bxnames{font-family:var(--ui)}
   body.uo .full button:not(.btn){background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:3px;font-family:var(--ui)}
   body.uo .emogrid button{font-size:24px}
+  /* ===== LOBBY = PAPERDOLL DE ULTIMA ONLINE ===== */
+  body.uo .lobby{display:flex !important;flex-direction:column;gap:10px;align-items:center;justify-content:center;grid-template-columns:none;padding:calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom))}
+  body.uo .lbbg{background:radial-gradient(70% 55% at 50% 45%,transparent,rgba(8,6,5,.75)),url(assets/world/world_ground.webp) 18% 74%/1400px auto no-repeat,#15110e !important;filter:saturate(.7) brightness(.55)}
+  body.uo .lbbg::before,body.uo .lbbg::after{display:none}
+  body.uo{--stone:var(--grain),linear-gradient(180deg,#9a968e 0%,#7e7a73 30%,#6b6862 70%,#57544f 100%)}
+  .pd{position:relative;width:min(100%,380px);flex:1;min-height:0;max-height:640px;display:flex;flex-direction:column;padding:34px 10px 10px;
+    background:var(--stone);border:1px solid #1a1816;border-radius:46% 46% 8px 8px / 12% 12% 8px 8px;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset 0 0 0 5px rgba(40,38,35,.55),inset 0 0 0 6px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.6)}
+  .pdcrown{position:absolute;left:0;right:0;top:-22px;display:flex;align-items:flex-end;justify-content:center;gap:14px;pointer-events:none}
+  .pdcrown>*{pointer-events:auto}
+  .pdmed{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--stone);border:1px solid #1a1816;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.2),inset 0 0 0 5px rgba(30,28,26,.6),0 3px 8px rgba(0,0,0,.5)}
+  .pdmed span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--cn);font-size:19px;color:#f5e6c4;
+    background:radial-gradient(circle at 40% 35%,#c4473a,#7b1b14);box-shadow:inset 0 0 0 1px #d8b169}
+  .pdstat{display:flex;align-items:baseline;gap:4px;padding:2px 9px;margin-bottom:6px;border-radius:3px;background:var(--stone);border:1px solid #1a1816;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-family:var(--ui);font-size:13px;color:#1c1a18;cursor:pointer;font-variant-numeric:tabular-nums}
+  .pdstat .pg{font-family:var(--cn);color:#5a1a12}.pdstat b{font-weight:700}
+  .pdbody{flex:1;min-height:0;display:grid;grid-template-columns:34px 1fr auto;gap:7px}
+  .pdslots{display:flex;flex-direction:column;gap:5px;align-items:center}
+  .pdeq{display:flex;flex-direction:column;gap:5px}
+  .pdeq button,.pdsos,.pdset{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:2px;cursor:pointer;font-family:var(--cn);font-size:15px;
+    background:#100e0c;color:#cdbb92;border:1px solid #1a1816;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 2px 5px rgba(0,0,0,.8)}
+  .pdeq button.empty{color:#4d4a45}
+  .pdsos{background:radial-gradient(circle at 40% 35%,#c4473a,#7b1b14);color:#f5e6c4;border-radius:50%;box-shadow:inset 0 0 0 1px #d8b169,0 1px 0 rgba(0,0,0,.5)}
+  .pdset{margin-top:auto}
+  .pdview{position:relative;min-height:0;overflow:hidden;border-radius:2px;background:radial-gradient(80% 60% at 50% 70%,#1d1915,#080706);
+    border:1px solid #1a1816;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 4px 18px rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+  body.uo .pdview .lbhero.is3d{height:auto;width:min(96%,300px);aspect-ratio:372/542;max-height:80%;margin-bottom:10px}
+  body.uo .pdview .lbhero.is3d .h3d{height:100%;width:auto;max-width:100%}
+  body.uo .pdview .lbpodium{display:none}
+  body.uo .pdview .lbday{position:absolute;top:6px;left:6px;transform:none;background:transparent !important;box-shadow:none !important;border:0 !important;-webkit-backdrop-filter:none;backdrop-filter:none;
+    align-items:flex-start;padding:0 !important;font-size:15px !important;color:#e8cf95 !important}
+  body.uo .pdview .lbday small{color:#9c8865}
+  /* texto sobre la cabeza, como en UO */
+  body.uo .pdview .lbbubble{position:absolute;top:18%;left:50%;transform:translateX(-50%);max-width:94%;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;
+    font-family:var(--cn) !important;font-size:14px;line-height:1.3;color:#f0d77a !important;text-align:center;text-shadow:0 0 2px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000 !important;cursor:pointer}
+  body.uo .pdview .lbbubble::after{display:none}
+  body.uo .pdview .lbjournal{position:absolute;left:6px;right:6px;bottom:4px;font-size:11px;color:#d8d0bc;text-shadow:0 1px 0 #000;text-align:left}
+  .pdbtns{display:flex;flex-direction:column;gap:5px;justify-content:center}
+  .pdb{position:relative;min-width:72px;height:26px;padding:0 10px;border-radius:13px;cursor:pointer;font-family:var(--cn);font-size:13.5px;letter-spacing:.12em;color:#f2dc8a;
+    background:radial-gradient(120% 90% at 50% 20%,#7aa0d8 0%,#3a62a8 45%,#1f3a72 100%);border:1px solid #0e1830;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,20,.45),0 1px 0 rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.5);text-shadow:0 1px 0 #0b1530}
+  .pdb small{font-family:var(--ui);font-size:9.5px;letter-spacing:0;color:#cfe0ff}
+  .pdb:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,20,.6)}
+  .pdb:focus-visible,.pdeq button:focus-visible,.pdsos:focus-visible,.pdset:focus-visible,.pdname:focus-visible,.pdstat:focus-visible{outline:2px solid #f2dc8a !important;outline-offset:1px}
+  @media (hover:hover){.pdb:hover{filter:brightness(1.15)}}
+  body.uo .pdb.med.done{filter:saturate(.35) brightness(.85)}
+  body.uo .pdb .bdg{top:-5px;right:-4px}
+  .pdname{margin-top:8px;display:flex;flex-direction:column;gap:3px;padding:6px 12px 7px;text-align:left;cursor:pointer;border-radius:2px;
+    background:var(--paper),linear-gradient(180deg,#ead9ae,var(--parch2));border:1px solid #1a1816;color:var(--pink);
+    box-shadow:inset 0 0 0 1px rgba(176,141,82,.6),inset 0 0 0 3px rgba(43,29,18,.35),0 1px 0 rgba(255,255,255,.2)}
+  .pdn{display:flex;align-items:baseline;gap:8px}
+  .pdn b{font-family:var(--disp);font-size:16px;color:var(--pink);letter-spacing:.04em}
+  .pdn small{font-size:11px;color:var(--pmute);flex:1}
+  body.uo .pdname .lbhearts{color:#a92a20;text-shadow:none;font-size:12px}
+  body.uo .pdname .lbbar{display:flex;align-items:center;gap:6px}
+  body.uo .pdname .lbbar em{font-style:normal;font-family:var(--cn);font-size:11px;color:var(--pink2);width:14px}
+  body.uo .pdname .lbhp,body.uo .pdname .lbxp{flex:1;height:5px;background:rgba(43,29,18,.2);border:1px solid rgba(43,29,18,.6);box-shadow:none}
+  body.uo .pdname .lbbar span{font-size:10px;color:var(--pink2);min-width:24px;text-align:right}
+  body.uo .lobby .lbbottom{width:min(100%,380px);display:flex}
+  @media (max-height:720px){.pd{padding-top:30px}.pdb{height:23px;font-size:12.5px}.pdeq button,.pdsos,.pdset{width:27px;height:27px}}
   @media (prefers-reduced-motion:reduce){body.uo .lbhero.is3d.turn{animation:none}}
 </style>
 </head>
@@ -1087,32 +1148,43 @@
 <div class="ink" aria-hidden="true"></div>
 <div class="lobby" id="lobby">
   <div class="lbbg" aria-hidden="true"></div>
-  <div class="lbtop">
-    <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><span class="lbhearts" id="lbHearts">❤❤❤</span><span class="lbbar hpb" id="lbHpWrap"><em>♥</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span><span class="lbbar"><em>★</em><i class="lbxp"><i id="lbXpBar"></i></i></span></span></button>
-    <div class="lbcur"><span class="pill fire" id="lbStreak" role="button" tabindex="0" aria-label="Racha · ver calendario"><span class="pg">连</span> <b>0</b></span><span class="pill gong"><span class="pg">功</span> <b id="lbGong">0</b></span></div>
-    <button class="lbic" id="lbSet" aria-label="设置 · Ajustes">设</button>
+  <div class="pd">
+    <div class="pdcrown">
+      <span class="pdstat" id="lbStreak" role="button" tabindex="0" aria-label="Racha, ver calendario"><span class="pg">连</span><b>0</b></span>
+      <span class="pdmed" aria-hidden="true"><span id="lbSeal">凡</span></span>
+      <span class="pdstat gong"><span class="pg">功</span><b id="lbGong">0</b></span>
+    </div>
+    <div class="pdbody">
+      <div class="pdslots">
+        <button class="pdsos" id="lbSos" aria-label="SOS">救</button>
+        <div class="pdeq" id="pdEq"></div>
+        <button class="pdset" id="lbSet" aria-label="设置 · Ajustes">设</button>
+      </div>
+      <div class="pdview">
+        <button class="lbday" id="lbDay" aria-label="Ver calendario"><span id="lbDayN">第一天</span><small id="lbMeta">目标</small></button>
+        <button class="lbbubble" id="lbBubble"><span id="lbMsg"></span></button>
+        <div class="lbhero" id="lbHeroSvg" role="button" tabindex="0" aria-label="Girar al guerrero"></div>
+        <div class="lbpodium" aria-hidden="true"></div>
+        <div class="lbjournal" id="lbJournal" aria-live="polite"></div>
+      </div>
+      <nav class="pdbtns" aria-label="Menú">
+        <button class="pdb" id="lbMap">地图<i class="bdg" id="bdMap" hidden></i></button>
+        <button class="pdb" id="lbHero">角色<i class="bdg" id="bdHero" hidden></i></button>
+        <button class="pdb" id="lbQuest">任务<i class="bdg" id="bdQuest" hidden></i></button>
+        <button class="pdb" id="lbLog">记录</button>
+        <button class="pdb" id="lbCal">日历</button>
+        <button class="pdb med" id="lbMed">冥想 <small id="lbMedN">10</small></button>
+        <button class="pdb" id="lbBox">影子拳</button>
+        <button class="pdb" id="lbHz">汉字</button>
+        <button class="pdb" id="lbMic">录音</button>
+      </nav>
+    </div>
+    <button class="pdname" id="lbPlayer" aria-label="角色 · Skills">
+      <span class="pdn"><b>修行者</b><small id="lbRank">凡人</small><span class="lbhearts" id="lbHearts">♥♥♥</span></span>
+      <span class="lbbar hpb" id="lbHpWrap"><em>命</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span>
+      <span class="lbbar"><em>功</em><i class="lbxp"><i id="lbXpBar"></i></i></span>
+    </button>
   </div>
-  <div class="lbside L">
-    <button class="lbbtn map" id="lbMap"><span class="ic">地</span><span>地图<small>Mapa</small></span><i class="bdg" id="bdMap" hidden></i></button>
-    <button class="lbbtn hero" id="lbHero"><span class="ic">将</span><span>角色<small>Personaje</small></span><i class="bdg" id="bdHero" hidden></i></button>
-    <button class="lbbtn quest" id="lbQuest"><span class="ic">任</span><span>任务<small>Misiones</small></span><i class="bdg" id="bdQuest" hidden></i></button>
-    <button class="lbbtn log" id="lbLog"><span class="ic">记</span><span>记录<small>Registrar</small></span></button>
-    <button class="lbbtn cal" id="lbCal"><span class="ic">历</span><span>日历<small>Calendario</small></span></button>
-  </div>
-  <div class="lbside R">
-    <button class="lbbtn sos" id="lbSos"><span class="ic">救</span><span>SOS</span></button>
-    <button class="lbbtn med" id="lbMed"><span class="ic">静</span><span>冥想<small id="lbMedN">10</small></span></button>
-    <button class="lbbtn box" id="lbBox"><span class="ic">拳</span><span>影子拳<small>Sombra</small></span></button>
-    <button class="lbbtn hz" id="lbHz"><span class="ic">文</span><span>汉字<small>Chino</small></span></button>
-    <button class="lbbtn mic" id="lbMic"><span class="ic">声</span><span>录音<small>Audio</small></span></button>
-  </div>
-  <div class="lbstage">
-    <button class="lbday" id="lbDay" aria-label="Ver calendario"><span id="lbDayN">第一天</span><small id="lbMeta">目标</small></button>
-    <button class="lbbubble" id="lbBubble"><span id="lbMsg"></span></button>
-    <div class="lbhero" id="lbHeroSvg" role="button" tabindex="0" aria-label="Girar al guerrero"></div>
-    <div class="lbpodium" aria-hidden="true"></div>
-  </div>
-  <div class="lbjournal" id="lbJournal" aria-live="polite"></div>
   <div class="lbbottom">
     <button class="lbfit" id="lbFit" aria-label="运动"><span>运动</span><b id="lbFitN">✓</b></button>
     <button class="lbplay" id="lbPlay">今天 好</button>
@@ -1265,7 +1337,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 56</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 57</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -3178,6 +3250,13 @@ renderMap=function(){wdSetup();const s=wdState();$('mpBoard').style.display='non
   if($('mpSteps'))$('mpSteps').parentNode.innerHTML='<b>'+mpState().won.length+'</b>/9 斩';
   if($('mpHint'))$('mpHint').textContent=nxt?('Próximo: '+GUARDS[nxt.gi].zh+' · '+mpNeedTxt(GUARDS[nxt.gi])):'修行圆满';
   requestAnimationFrame(()=>{wdDraw();wdLoop()})};
+
+// ===== paperdoll: casilleros de equipo (como UO) =====
+function pdEq(){const el=$('pdEq');if(!el)return;const g=gearState();
+  el.innerHTML=['head','body','hands','weapon','back'].map(sl=>{const it=GEAR[sl].find(x=>x.id===g[sl]);const base=['band','robe','bare','none'].includes(g[sl]);
+    return '<button data-slot="'+sl+'" class="'+(g[sl]==='none'||g[sl]==='bare'?'empty':'')+'" aria-label="'+SLOT[sl][1]+': '+(it?it.es:'')+'">'+(g[sl]==='none'||g[sl]==='bare'?SLOT[sl][0]:it.zh.slice(0,1))+'</button>'}).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>openHero('gear'))}
+(function(){const _r=renderLobby;renderLobby=function(){_r.apply(this,arguments);try{pdEq()}catch(e){}};try{pdEq()}catch(e){}})();
 </script>
 </body>
 </html>
