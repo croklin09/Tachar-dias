@@ -607,7 +607,7 @@
   .lbbg{position:absolute;inset:0;z-index:-1;background:
     radial-gradient(60% 40% at 50% 58%,rgba(255,255,255,.55),transparent 70%),
     linear-gradient(180deg,#3d7bea 0%,#5fb0ff 45%,#a8dcff 70%,#f6e6c8 70.5%,#eed6ad 100%)}
-  .lbbg::before{content:"";position:absolute;left:0;right:0;bottom:30%;height:38%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E%3Cpath d='M0 160 L0 90 L60 40 L110 85 L170 20 L240 90 L300 50 L400 110 L400 160Z' fill='%237aa9e8'/%3E%3Cpath d='M0 160 L0 120 L80 80 L150 120 L220 70 L310 120 L400 95 L400 160Z' fill='%236897df'/%3E%3Cg fill='%23e04838' stroke='%231b1b2f' stroke-width='3'%3E%3Cpath d='M175 92 h50 l-8 -10 h-34z'/%3E%3Cpath d='M180 110 h40 l-8 -10 h-24z'/%3E%3C/g%3E%3Crect x='190' y='110' width='20' height='30' fill='%23f2d29a' stroke='%231b1b2f' stroke-width='3'/%3E%3C/svg%3E") center bottom/cover no-repeat;opacity:.9}
+  .lbbg::before{content:"";position:absolute;left:0;right:0;bottom:30%;height:38%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E%3Cpath d='M0 160 L0 90 L60 40 L110 85 L170 20 L240 90 L300 50 L400 110 L400 160Z' fill='%237aa9e8'/%3E%3Cpath d='M0 160 L0 120 L80 80 L150 120 L220 70 L310 120 L400 95 L400 160Z' fill='%236897df'/%3E%3Cg fill='%23e04838' stroke='%231b1b2f' stroke-width='3'%3E%3Cpath d='M315 92 h50 l-8 -10 h-34z'/%3E%3Cpath d='M320 110 h40 l-8 -10 h-24z'/%3E%3C/g%3E%3Crect x='330' y='110' width='20' height='30' fill='%23f2d29a' stroke='%231b1b2f' stroke-width='3'/%3E%3C/svg%3E") center bottom/cover no-repeat;opacity:.9}
   .lbbg::after{content:"";position:absolute;inset:0;background:radial-gradient(4px 4px at 20% 20%,#fff 60%,transparent 62%),radial-gradient(3px 3px at 70% 12%,#fff 60%,transparent 62%),radial-gradient(5px 5px at 85% 30%,#fff 60%,transparent 62%),radial-gradient(3px 3px at 35% 35%,#fff 60%,transparent 62%);opacity:.6}
   .lobby button{font-family:var(--gfont);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .lobby .tx,.lbbtn span,.lbplay,.lbday,.pill{paint-order:stroke fill;-webkit-text-stroke:3px var(--o)}
@@ -643,6 +643,12 @@
   @keyframes idle{50%{transform:scaleY(.975) translateY(2px)}}
   @media (prefers-reduced-motion:reduce){.lbhero,.bdg.ready{animation:none}}
   .lbhero svg,.hspreview svg{width:100%;height:100%;display:block}
+  .h3d{position:relative;height:100%;aspect-ratio:372/542;margin:0 auto}
+  .h3d i{position:absolute;inset:0;background-size:800% 100%;background-repeat:no-repeat;pointer-events:none}
+  .lbhero.is3d{aspect-ratio:auto;height:min(46vh,330px);width:auto;cursor:pointer;touch-action:pan-y;margin-bottom:-14px}
+  .lbhero.is3d.turn{animation:hop .28s ease-out}
+  @keyframes hop{40%{transform:translateY(-10px) scaleY(1.03)}}
+  .hspreview .h3d{height:150px}
   .lbpodium{width:70%;max-width:230px;height:26px;margin-top:-22px;border-radius:50%;background:radial-gradient(#fff6e0,#e8c890);border:3px solid var(--o)}
   .lbbottom{grid-column:1/-1;display:flex;gap:10px;align-items:stretch}
   .lbplay{flex:1;min-height:64px;border-radius:16px;border:3px solid var(--o);background:linear-gradient(#ffe45c,#f7b500);box-shadow:0 6px 0 var(--o);color:#fff;font-size:28px;letter-spacing:.02em}
@@ -787,7 +793,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   <div class="lbstage">
     <button class="lbday" id="lbDay" aria-label="Ver calendario"><span id="lbDayN">第一天</span><small id="lbMeta">目标</small></button>
     <button class="lbbubble" id="lbBubble"><span id="lbMsg"></span></button>
-    <div class="lbhero" id="lbHeroSvg" aria-hidden="true"></div>
+    <div class="lbhero" id="lbHeroSvg" role="button" aria-label="Girar al guerrero"></div>
     <div class="lbpodium" aria-hidden="true"></div>
   </div>
   <div class="lbjournal" id="lbJournal" aria-live="polite"></div>
@@ -943,7 +949,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 46</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 47</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -2467,6 +2473,23 @@ function reqOk(r){if(!r)return true;const sx=skXP();
   if(r[0]==='streak')return rdBest()>=r[1];if(r[0]==='rank')return rdRank(rdXP().xp).i>=r[1];
   if(r[0]==='demons')return mpState().won.length>=r[1];return skLv(sx[r[0]]).l>=r[1]}
 function reqTxt(r){if(r[0]==='streak')return 'Racha de '+r[1]+' días';if(r[0]==='rank')return 'Rango '+RANKS[r[1]][1];if(r[0]==='demons')return 'Vencer '+r[1]+' demonios';return SK[r[0]][0]+' Lv '+r[1]}
+// ===== Héroe 3D (sprites renderizados en Blender, 8 direcciones) =====
+var H3_ORDER=[['body','armor','body_armor'],['hands','gloves','hands_gloves'],['back','gourd','back_gourd'],
+  ['head','band','head_band'],['head','hat','head_hat'],['head','crown','head_helm'],
+  ['weapon','fan','wpn_fan'],['weapon','sword','wpn_sword'],['weapon','guandao','wpn_guandao']];
+var heroDir=0;
+function hero3D(g,dir,set){g=g||gearState();set=set||'lobby';dir=((dir%8)+8)%8;
+  const L=['base'].concat(H3_ORDER.filter(([sl,id])=>g[sl]===id).map(x=>x[2]));
+  const x=(dir*100/7).toFixed(4);
+  return '<div class="h3d">'+L.map(n=>'<i style="background-image:url(assets/hero/'+set+'/'+n+'.webp);background-position:'+x+'% 0"></i>').join('')+'</div>'}
+function heroTurn(d){heroDir=(heroDir+d+8)%8;const el=$('lbHeroSvg');el.innerHTML=hero3D(null,heroDir);
+  el.classList.remove('turn');void el.offsetWidth;el.classList.add('turn')}
+(function(){const el=$('lbHeroSvg');if(!el)return;el.classList.add('is3d');let x0=null,moved=false;
+  el.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false});
+  el.addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>28){heroTurn(dx>0?-1:1);x0=e.clientX;moved=true}});
+  el.addEventListener('pointerup',()=>{if(x0!=null&&!moved)heroTurn(1);x0=null});
+  el.addEventListener('pointercancel',()=>{x0=null});
+  ['lobby','map'].forEach(set=>['base'].concat(H3_ORDER.map(x=>x[2])).forEach(n=>{const im=new Image();im.src='assets/hero/'+set+'/'+n+'.webp'}))})();
 function heroSVG(g){g=g||gearState();const O='#1b1b2f';let s='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">';
   s+='<ellipse cx="100" cy="236" rx="62" ry="11" fill="rgba(0,0,0,.22)"/>';
   if(g.back==='gourd')s+='<g stroke="'+O+'" stroke-width="4"><circle cx="146" cy="118" r="16" fill="#e7b24a"/><circle cx="146" cy="92" r="11" fill="#e7b24a"/><rect x="141" y="76" width="10" height="7" rx="2" fill="#a8482a"/></g>';
@@ -2513,7 +2536,7 @@ function renderLobby(){
   $('lbDayN').textContent='第'+cnNum(Math.max(1,s+(f[tk]==='g'?0:1)))+'天';
   const M=curMeta?curMeta():null;$('lbMeta').textContent=M?('目标 '+(metaStats(M).pct!=null?Math.round(metaStats(M).pct*100)+'%':'')+' · 🏁 '+M.end.slice(5).replace('-','/')):'Tocá para ver el calendario';
   $('lbMsg').textContent=($('msg')&&$('msg').textContent)||'一天一天。';
-  $('lbHeroSvg').innerHTML=heroSVG();
+  $('lbHeroSvg').innerHTML=hero3D(null,heroDir);
   const pb=$('lbPlay');pb.classList.remove('good','bad');
   if(!f[tk])pb.textContent='今天 好 ✓';else if(f[tk]==='g'){pb.textContent='✓ 今天 好';pb.classList.add('good')}else{pb.textContent='今天 错';pb.classList.add('bad')}
   const tr=state.trained.includes(tk);$('lbFit').classList.toggle('on',tr);$('lbFitN').textContent=tr?'✓':'+';
@@ -2539,7 +2562,7 @@ function openHero(tab){renderHero();$('heroSheet').classList.add('open');documen
 document.querySelectorAll('#heroSheet .gtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#heroSheet .gtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hspanel').forEach(p=>p.classList.toggle('on',p.dataset.hp===b.dataset.ht))});
 function renderHero(){
   const g=gearState(),sx=skXP();
-  $('hsPrev').innerHTML=heroSVG(g);
+  $('hsPrev').innerHTML=hero3D(g,0);
   $('hpGear').innerHTML=Object.entries(GEAR).map(([slot,items])=>'<div class="gslot"><span class="gsl">'+SLOT[slot][0]+'<small>'+SLOT[slot][1]+'</small></span><div class="gitems">'+items.map(it=>{const ok=reqOk(it.req),on=g[slot]===it.id;
       return '<button class="gitem'+(on?' on':'')+(ok?'':' lock')+'" data-slot="'+slot+'" data-id="'+it.id+'" '+(ok?'':'data-req="'+reqTxt(it.req)+'"')+'><b>'+it.zh+'</b><small>'+(ok?it.es:'🔒 '+reqTxt(it.req))+'</small></button>'}).join('')+'</div></div>').join('');
   const sp=spAvail();
