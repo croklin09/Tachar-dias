@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1310">
+<meta name="theme-color" content="#15110e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>一天一天</title>
@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E3%80%87%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8B%E4%B9%88%E4%B9%9D%E4%BA%8C%E4%BA%94%E4%BB%8A%E4%BB%8E%E4%BF%AE%E5%80%BC%E5%81%9C%E5%85%AB%E5%85%AD%E5%86%A5%E5%86%AC%E5%88%86%E5%88%9D%E5%8D%81%E5%8D%85%E5%8D%8A%E5%8F%8C%E5%90%97%E5%9B%9B%E5%A4%84%E5%A4%8F%E5%A4%A7%E5%A4%A9%E5%A7%8B%E5%AD%90%E5%AD%97%E5%AE%9C%E5%AF%92%E5%B0%8F%E5%BB%BF%E5%BC%80%E5%BD%95%E5%BD%B1%E5%BE%97%E5%BF%8C%E6%80%8E%E6%83%8A%E6%83%B3%E6%8B%B3%E6%98%8E%E6%98%A5%E6%9A%91%E6%9C%88%E6%9C%9B%E6%9E%9C%E6%A0%87%E6%A0%B7%E6%AD%A3%E6%B0%B4%E6%B1%89%E6%B8%85%E6%BB%A1%E7%99%BD%E7%99%BE%E7%9B%AE%E7%A7%8B%E7%A7%8D%E7%AB%8B%E7%AC%AC%E7%BB%93%E7%BB%AD%E7%BD%AE%E8%85%8A%E8%87%B3%E8%8A%92%E8%9B%B0%E8%AE%BE%E8%B0%B7%E8%BF%87%E8%BF%91%E8%BF%9E%E9%99%8D%E9%9B%A8%E9%9B%AA%E9%9B%B6%E9%9C%9C%E9%9C%B2%E9%9F%B3" rel="stylesheet">
 <link rel="stylesheet" href="assets/icons/style.css">
@@ -765,16 +765,237 @@
   .day .qd{
 position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--amber);transform:rotate(45deg);pointer-events:none}
   @media (max-height:700px){.qus{width:28px;height:28px;font-size:18px}.qut b{font-size:13px}}
+  /* ===================== TEMA UO · 江湖 =====================
+     Lenguaje: gumps de Ultima Online. Marco de madera laqueada oscura con filete dorado (HUD, menús)
+     + pergamino (listas, hojas para leer). Un solo acento: bermellón 朱 (sello / acción principal).
+     Barras semánticas estilo UO: vida roja, experiencia azul. Radio único: 3px. */
+  body.uo{
+    --v0:#15110e;--v1:#1e1813;--v2:#2a221b;--v3:#3b3026;--trim:#b08d52;--trim2:#6f5634;
+    --parch:#e4d1a3;--parch2:#d3b981;--parch3:#bf9f68;--pink:#2b1d12;--pink2:#5e4630;--pmute:#7d6648;
+    --red:#a92a20;--red2:#7b1b14;--hp:#b8302a;--xp:#2f5c9c;--jade:#3f7a5c;
+    --disp:'Cinzel','ZCOOL XiaoWei','Noto Serif SC',serif;--cn:'ZCOOL XiaoWei','Noto Serif SC',serif;
+    --body:'Geist','Noto Sans SC',system-ui,sans-serif;
+    --o:#0e0b08;--gfont:var(--disp);
+    --bg:var(--v0);--card:var(--v1);--sunk:#120e0b;--line:#4a3b2c;--ink:#ecdcb4;--ink2:#cfbb90;--mute:#9c8865;
+    --accent:var(--red);--accent2:#cfbb90;--ok:#7fae8c;--bad:#d06a5a;--amber:#c9a24e;--seal:var(--red);--moss:var(--jade);
+    --r-ctl:3px;--r-card:3px;--brush:var(--cn);
+    --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    font-family:var(--body);background:var(--v0);color:var(--ink)}
+  body.uo .ink,body.uo::before,body.uo::after{display:none}
+
+  /* ---------- primitivas ---------- */
+  /* pergamino */
+  body.uo .gslot,body.uo .gskill,body.uo .gcard,body.uo .qs,body.uo .uosk,body.uo .uost,body.uo .logb,body.uo .logfoc,body.uo .dsbox,body.uo .lbbubble,
+  body.uo #road .rdtop,body.uo #road .skills,body.uo #road .chbox,body.uo .gbdlg,body.uo #road .gbdlg{
+    background:var(--paper),radial-gradient(120% 90% at 50% 40%,#ead9ae 0%,var(--parch) 55%,var(--parch2) 100%) !important;
+    color:var(--pink) !important;border:2px solid var(--o) !important;border-radius:3px !important;
+    box-shadow:inset 0 0 0 1px var(--trim),inset 0 0 0 3px rgba(43,29,18,.85),inset 0 0 22px rgba(110,72,25,.28),0 2px 0 var(--o),0 4px 10px rgba(0,0,0,.45) !important;
+    outline:0 !important;-webkit-text-stroke:0 !important;text-shadow:none !important}
+  /* madera laqueada (HUD) */
+  body.uo .lbplayer,body.uo .pill,body.uo .lbic,body.uo .lbbtn,body.uo .gx,body.uo .gtabs button,body.uo .lbfit,body.uo .calback,body.uo .lbday,
+  body.uo #road .rdx,body.uo #road .rdtabs button,body.uo .guse,body.uo .gplus,body.uo #road .chop button,body.uo #road .rdw,
+  body.uo .stats,body.uo .cal,body.uo .tip,body.uo .calhead button,body.uo header .mark,body.uo .gear,body.uo .sosbtn,body.uo .btn,body.uo .row button,body.uo .bopts button,body.uo .gopts button,body.uo .gfoot button,body.uo .sos .stack button,body.uo .emogrid button,body.uo .chop button{
+    background:var(--grain),linear-gradient(180deg,#3a2e24 0%,#271f18 55%,#1c1611 100%) !important;color:var(--ink) !important;
+    border:1px solid var(--o) !important;border-radius:3px !important;
+    box-shadow:inset 0 0 0 1px var(--trim2),inset 0 1px 0 rgba(255,225,170,.14),0 2px 0 var(--o),0 3px 6px rgba(0,0,0,.4) !important;
+    -webkit-text-stroke:0 !important;text-shadow:0 1px 0 rgba(0,0,0,.7) !important;font-family:var(--disp) !important;transform:none}
+  body.uo .lbbtn:active,body.uo .lbplay:active,body.uo .lbfit:active,body.uo .lbic:active,body.uo .lbplayer:active,body.uo .gtabs button:active,body.uo .btn:active,body.uo .logb:active,body.uo .gx:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--trim2),inset 0 2px 4px rgba(0,0,0,.5) !important}
+  @media (hover:hover){body.uo .lbbtn:hover,body.uo .gtabs button:hover,body.uo .btn:hover,body.uo .gitem:not(.lock):hover{filter:brightness(1.12)}}
+  body.uo :focus-visible{outline:2px solid var(--trim) !important;outline-offset:2px}
+  /* acción principal: laca bermellón con filete dorado */
+  body.uo .lbplay,body.uo #todayBtn,body.uo .btn.primary,body.uo .row .primary,body.uo .bfoot .btn:not(.ghost),body.uo #road .chgo,body.uo #road .rdurge,body.uo #road .chhold,body.uo .dsbox .lbplay,body.uo .gqrew button{
+    background:var(--grain),linear-gradient(180deg,#bd3b2e 0%,var(--red) 50%,var(--red2) 100%) !important;color:#f5e6c4 !important;
+    border:1px solid var(--o) !important;border-radius:3px !important;
+    box-shadow:inset 0 0 0 1px #d8b169,inset 0 0 0 3px rgba(60,10,6,.6),inset 0 1px 0 rgba(255,220,180,.3),0 3px 0 var(--o),0 5px 12px rgba(0,0,0,.45) !important;
+    -webkit-text-stroke:0 !important;text-shadow:0 1px 0 rgba(40,6,3,.8) !important;font-family:var(--disp) !important;letter-spacing:.04em}
+  body.uo .lbplay.good,body.uo #todayBtn.fgood{background:var(--grain),linear-gradient(180deg,#4f8d6b,var(--jade) 55%,#2a5640) !important;box-shadow:inset 0 0 0 1px #d8b169,inset 0 0 0 3px rgba(10,30,20,.55),0 3px 0 var(--o) !important}
+  body.uo .lbplay.bad,body.uo #todayBtn.fbad{background:var(--grain),linear-gradient(180deg,#4a3a34,#2f2420) !important;color:#d9a89c !important}
+  /* títulos */
+  body.uo .gshead h3,body.uo #road .rdtitle,body.uo #title,body.uo .sheet h3,body.uo .breath h3,body.uo .ghead h3,body.uo .sos h2,body.uo .calhead h2,body.uo .dsbox h3,body.uo .panel h3{
+    font-family:var(--disp) !important;font-weight:700 !important;color:#e8cf95 !important;-webkit-text-stroke:0 !important;paint-order:normal;
+    text-shadow:0 1px 0 #000,0 0 12px rgba(176,141,82,.25) !important;letter-spacing:.04em;text-wrap:balance}
+  body.uo .dsbox h3{color:var(--red) !important;text-shadow:none !important}
+
+  /* ---------- LOBBY ---------- */
+  body.uo .lobby{font-family:var(--disp);color:var(--ink)}
+  body.uo .lobby .tx,body.uo .lbbtn span,body.uo .lbplay,body.uo .lbday,body.uo .pill,body.uo .lbpl b,body.uo .lbbtn small,body.uo .lbday small,body.uo .gtabs button,body.uo .gtabs button small{-webkit-text-stroke:0 !important;paint-order:normal}
+  body.uo .lbbg{background:
+     radial-gradient(40% 26% at 50% 66%,rgba(214,150,70,.28),transparent 70%),
+     radial-gradient(10% 6% at 78% 15%,rgba(236,220,180,.85),rgba(236,220,180,.15) 60%,transparent 70%),
+     linear-gradient(180deg,#141621 0%,#272436 32%,#4a3540 52%,#6b4a3a 64%,#2a2019 64.4%,#1d1611 82%,#120e0b 100%)}
+  body.uo .lbbg::before{opacity:.75;filter:brightness(.38) sepia(.6) hue-rotate(-20deg) saturate(.7);bottom:35.5%}
+  body.uo .lbbg::after{background:var(--grain),radial-gradient(1.5px 1.5px at 20% 12%,#e8dcc0 60%,transparent 62%),radial-gradient(1px 1px at 64% 8%,#e8dcc0 60%,transparent 62%),radial-gradient(1.5px 1.5px at 88% 26%,#e8dcc0 60%,transparent 62%),radial-gradient(1px 1px at 38% 22%,#e8dcc0 60%,transparent 62%),radial-gradient(1px 1px at 10% 30%,#e8dcc0 60%,transparent 62%);opacity:.8}
+  /* barra de estado estilo gump de UO */
+  body.uo .lbplayer{padding:6px 10px 6px 6px;gap:9px}
+  body.uo .lbseal{background:linear-gradient(180deg,#bd3b2e,var(--red2));border:1px solid var(--o);border-radius:3px;box-shadow:inset 0 0 0 1px #d8b169;font-family:var(--cn);color:#f5e6c4;font-size:22px}
+  body.uo .lbpl b{font-family:var(--disp);font-weight:700;font-size:15px;color:#e8cf95;letter-spacing:.03em}
+  body.uo .lbpl small{font-family:var(--body);color:var(--ink2);font-size:11px}
+  body.uo .lbhearts{color:var(--hp);text-shadow:0 1px 0 #000;font-size:12px;letter-spacing:2px}
+  body.uo .lbhp,body.uo .lbxp{height:7px;border-radius:0;border:1px solid var(--o);background:#120d0a;box-shadow:inset 0 0 0 1px #3a2e24}
+  body.uo .lbhp>i{background:linear-gradient(180deg,#e0574a,var(--hp) 60%,#7d1d18)}
+  body.uo .lbxp>i{background:linear-gradient(180deg,#5d8ccc,var(--xp) 60%,#1e3d6b)}
+  body.uo .lbbar em{color:var(--ink2);text-shadow:none;font-size:10px}
+  body.uo .lbbar span{color:var(--ink2);font-family:var(--body);font-size:10.5px;font-variant-numeric:tabular-nums}
+  body.uo .pill{border-radius:3px !important;min-width:70px;padding:3px 9px;font-size:15px;font-variant-numeric:tabular-nums}
+  body.uo .pill .pg{font-family:var(--cn);color:var(--trim);font-size:15px}
+  body.uo .pill b{color:#f0dca8;font-weight:700}
+  body.uo .lbic{font-family:var(--cn) !important;font-size:20px;color:var(--trim) !important}
+  /* íconos de hechizo (botonera) */
+  body.uo .lbbtn{width:66px;padding:5px 2px 4px;gap:2px}
+  body.uo .lbbtn .ic{font-family:var(--cn);font-size:28px;color:#e2c27e;text-shadow:0 1px 0 #000,0 0 10px rgba(226,194,126,.25)}
+  body.uo .lbbtn>span:nth-child(2){font-family:var(--cn);font-size:12px;color:var(--ink)}
+  body.uo .lbbtn small{font-family:var(--body);font-size:9.5px;color:var(--mute);letter-spacing:.02em}
+  body.uo .lbbtn.sos .ic{color:#f08a74}
+  body.uo .lbbtn.med.done{filter:none}body.uo .lbbtn.med.done .ic{color:#8fbf9c}
+  body.uo .bdg{background:radial-gradient(circle at 40% 35%,#d0483a,var(--red2));border:1px solid var(--o);color:#f5e6c4;font-family:var(--body);font-size:11px;line-height:19px;height:21px;min-width:21px;box-shadow:0 1px 0 #000}
+  body.uo .bdg.ready{background:radial-gradient(circle at 40% 35%,#6fb08a,var(--jade))}
+  body.uo .lbday{padding:5px 16px 4px;font-family:var(--cn) !important;font-size:22px;color:#e8cf95 !important}
+  body.uo .lbday small{font-family:var(--body);font-size:10.5px;color:var(--ink2)}
+  body.uo .lbbubble{font-family:var(--cn);font-size:14px;padding:7px 12px}
+  body.uo .lbbubble::after{border-top-color:var(--parch2);filter:drop-shadow(0 2px 0 var(--o))}
+  body.uo .lbpodium{background:radial-gradient(closest-side,rgba(20,14,10,.9),rgba(20,14,10,.6) 70%,transparent);border:0;box-shadow:inset 0 0 0 2px rgba(176,141,82,.45);height:24px;margin-top:-20px}
+  body.uo .lbjournal{font-family:var(--body);color:#e8dcc0}
+  body.uo .lbplay{font-family:var(--cn) !important;font-size:26px}
+  body.uo .lbfit{font-family:var(--cn) !important;font-size:14px}
+  body.uo .lbfit b{color:var(--trim)}
+  body.uo .lbfit.on{box-shadow:inset 0 0 0 1px #d8b169,0 2px 0 var(--o) !important}
+  body.uo .lbfit.on b{color:#f08a74}
+
+  /* ---------- HOJAS (角色 / 任务 / 记录) ---------- */
+  body.uo .gsheet{background:var(--grain),radial-gradient(120% 60% at 50% 0%,#2a221b,var(--v0) 70%);color:var(--ink);font-family:var(--body)}
+  body.uo .gsheet.death{background:rgba(10,7,5,.86)}
+  body.uo .gshead h3{font-size:21px}
+  body.uo .gx{width:40px;height:40px;font-size:18px;color:#e8cf95 !important}
+  body.uo .gtabs{gap:4px}
+  body.uo .gtabs button{font-family:var(--cn) !important;font-size:16px;padding:6px 2px}
+  body.uo .gtabs button small{font-family:var(--body);font-size:10px;color:var(--mute)}
+  body.uo .gtabs button.on{background:var(--paper),linear-gradient(180deg,#ead9ae,var(--parch2)) !important;color:var(--pink) !important;text-shadow:none !important;box-shadow:inset 0 0 0 1px var(--trim),0 2px 0 var(--o) !important}
+  body.uo .gtabs button.on small{color:var(--pink2)}
+  body.uo .hspreview{height:160px;background:radial-gradient(closest-side at 50% 82%,rgba(176,141,82,.22),transparent),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25));border-bottom:1px solid var(--trim2)}
+  body.uo .hspreview .h3d{height:160px}
+  body.uo .gsl{font-family:var(--cn);color:var(--red)}body.uo .gsl small{font-family:var(--body);color:var(--pmute)}
+  body.uo .gitem{background:rgba(255,248,225,.35);border:1px solid rgba(43,29,18,.55);border-radius:3px;color:var(--pink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  body.uo .gitem b{font-family:var(--cn)}body.uo .gitem small{font-family:var(--body);color:var(--pmute)}
+  body.uo .gitem.on{background:rgba(169,42,32,.12);border:1px solid var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+  body.uo .gitem.on b{color:var(--red)}
+  body.uo .gitem.lock{background:rgba(43,29,18,.06);opacity:.62}
+  body.uo .gnote,body.uo .uohd,body.uo .gqrew{background:rgba(0,0,0,.28);border:1px solid var(--trim2);border-radius:3px;color:var(--ink2);font-family:var(--body)}
+  body.uo .uohd b{color:#e8cf95}
+  /* skills: lista de pergamino de UO */
+  body.uo .uosk{gap:9px;padding:7px 9px;box-shadow:inset 0 0 0 1px var(--trim),inset 0 0 14px rgba(110,72,25,.22),0 1px 0 var(--o) !important}
+  body.uo .uog,body.uo .gsk,body.uo .gci{background:var(--grain),linear-gradient(180deg,#3a2e24,#1c1611) !important;border:1px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--trim2);color:#e2c27e !important;font-family:var(--cn) !important}
+  body.uo .gci i{background:var(--parch);border:1px solid var(--o);color:var(--pink);font-family:var(--body);font-weight:600}
+  body.uo .uob,body.uo .gsb,body.uo .gcb{font-family:var(--body)}
+  body.uo .uot{color:var(--pink)}body.uo .uot b{font-family:var(--cn);font-weight:400;font-size:14px}
+  body.uo .uot span{font-family:var(--body) !important;font-weight:600;color:var(--pink) !important;font-variant-numeric:tabular-nums}
+  body.uo .gbar2{height:5px;border-radius:0;border:1px solid rgba(43,29,18,.6);background:rgba(43,29,18,.12)}
+  body.uo .gbar2>i{background:linear-gradient(180deg,#5d8ccc,var(--xp)) !important}
+  body.uo .uost{padding:7px 2px}
+  body.uo .uost b{font-family:var(--cn);color:var(--pink)}
+  body.uo .uost span{font-family:var(--disp);color:var(--red);font-variant-numeric:tabular-nums}
+  body.uo .uost small{font-family:var(--body);color:var(--pink2)}body.uo .uost em{color:var(--pmute)}
+  body.uo .gcb b,body.uo .qs b,body.uo .logb b,body.uo .logfoc b{font-family:var(--cn);color:var(--pink)}
+  body.uo .gcb small,body.uo .qs small,body.uo .logb small,body.uo .logfoc small,body.uo .gsb small,body.uo .gcb .how{color:var(--pmute)}
+  body.uo .logb em,body.uo .gst span{font-family:var(--body);font-weight:600;color:var(--red)}
+  body.uo .guse,body.uo .gplus{font-family:var(--cn) !important;font-size:15px}
+  body.uo .qsc{background:rgba(255,248,225,.4);border:1px solid var(--pink);border-radius:2px;width:28px;height:28px;color:var(--red);font-size:18px}
+  body.uo .qs.ok .qsc{background:var(--red);color:#f5e6c4;border-color:var(--o)}
+  body.uo .dsicon{background:linear-gradient(180deg,#bd3b2e,var(--red2));border:1px solid var(--o);border-radius:3px;box-shadow:inset 0 0 0 1px #d8b169,0 2px 0 #000;font-family:var(--cn)}
+  body.uo .dsbox p{font-family:var(--body)}body.uo .dslost{color:var(--red)}body.uo .dssub{color:var(--pmute)}
+  body.uo .tomb{background:linear-gradient(180deg,#8c867c,#5f5a52);border:1px solid var(--o);color:#1d1a16;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+  body.uo .tomb b{font-family:var(--cn)}
+
+  /* ---------- 修行之路 (mapa) ---------- */
+  body.uo #road{background:var(--grain),radial-gradient(120% 50% at 50% 0%,#2a221b,var(--v0) 70%) !important;color:var(--ink) !important;font-family:var(--body) !important}
+  body.uo #road .rdtitle{font-size:22px !important}
+  body.uo #road .rdx{color:#e8cf95 !important;font-family:var(--disp) !important}
+  body.uo #road .rdseal{background:linear-gradient(180deg,#bd3b2e,var(--red2)) !important;border:1px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px #d8b169 !important;font-family:var(--cn) !important;color:#f5e6c4 !important}
+  body.uo #road .rdrk b{font-family:var(--cn) !important;color:var(--pink) !important}
+  body.uo #road .rdrk small,body.uo #road .rdsub,body.uo #road .rdhours{color:var(--pmute) !important}
+  body.uo #road .gbar{background:#120d0a !important;border:1px solid var(--o) !important;border-radius:0 !important;height:7px}
+  body.uo #road .gbar i{background:linear-gradient(180deg,#5d8ccc,var(--xp)) !important}
+  body.uo #road .rdtabs button{font-family:var(--cn) !important;color:var(--ink) !important}
+  body.uo #road .rdtabs button small{font-family:var(--body) !important;color:var(--mute) !important;-webkit-text-stroke:0 !important}
+  body.uo #road .rdtabs button.on{background:var(--paper),linear-gradient(180deg,#ead9ae,var(--parch2)) !important;color:var(--pink) !important;text-shadow:none !important}
+  body.uo #road .mpbar,body.uo #road .mpbar *{color:var(--ink2) !important}
+  body.uo #road .mpsteps b{color:#f08a74 !important}
+  body.uo #road .mpscroll{border:2px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--trim),0 0 0 1px var(--trim2),0 4px 12px rgba(0,0,0,.5) !important;background:#c9b07c !important}
+  body.uo .mpcv{filter:sepia(.62) saturate(.72) contrast(1.06) brightness(.97)}
+  body.uo .gblbl{background:var(--red2);color:#f5e6c4;border:1px solid var(--o);font-family:var(--cn) !important}
+  body.uo .gbreg{background:var(--parch);color:var(--pink);border:1px solid var(--o);box-shadow:0 1px 0 var(--o);font-family:var(--cn) !important}
+  body.uo .gbmv{background:var(--parch);border:1px solid var(--o);color:var(--pink);border-radius:2px}
+  body.uo .gbmv.foe{background:var(--red);color:#f5e6c4}
+  body.uo .gbmv.lock{background:#6b6158;color:#d8c8a8}
+  body.uo #road .skg,body.uo #road .chg{background:var(--grain),linear-gradient(180deg,#3a2e24,#1c1611) !important;border:1px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--trim2) !important;color:#e2c27e !important;font-family:var(--cn) !important}
+  body.uo #road .skt span{color:var(--red) !important}
+  body.uo #road .rdw.on{background:linear-gradient(180deg,#bd3b2e,var(--red2)) !important;color:#f5e6c4 !important}
+  body.uo #road .chbr{background:var(--jade) !important;border:1px solid var(--o) !important;border-radius:0 !important}
+  body.uo #road .rdn .bl b,body.uo #road .rdn .bl{color:var(--ink) !important}
+  body.uo #road .rdn .bl em{color:#f08a74 !important}
+
+  /* ---------- 日历 y pantallas viejas ---------- */
+  body.uo.calview{background:var(--grain),radial-gradient(120% 50% at 50% 0%,#2a221b,var(--v0) 70%) fixed !important}
+  body.uo .wrap{font-family:var(--body) !important}
+  body.uo .stats,body.uo .cal,body.uo .tip{padding:12px !important}
+  body.uo .stats::before,body.uo .stats::after,body.uo .cal::before,body.uo .cal::after{display:none !important}
+  body.uo .day{border-radius:2px !important;font-family:var(--body)}
+  body.uo .day:not(.fg):not(.fb):not(.empty){background:rgba(236,220,180,.06) !important;color:var(--ink2)}
+  body.uo .day.fg{background:linear-gradient(180deg,#4f8d6b,var(--jade)) !important;color:#f0e6cc !important}
+  body.uo .day.fb{background:linear-gradient(180deg,#bd3b2e,var(--red2)) !important;color:#f5e6c4 !important}
+  body.uo .day.today{box-shadow:inset 0 0 0 1px var(--trim) !important}
+  body.uo .dow{color:var(--mute);font-family:var(--cn)}
+  body.uo .calback{font-family:var(--cn) !important;font-size:16px;color:#e8cf95 !important}
+  body.uo .tipt b{font-family:var(--cn);color:#e8cf95}body.uo .tipt small{color:var(--ink2)}
+  body.uo .quote,body.uo .alm,body.uo .yj{font-family:var(--cn)}
+  body.uo .ring .num b{font-family:var(--disp)}
+  /* overlays: intro, SOS, meditación, juegos */
+  body.uo .calm{background:var(--grain),radial-gradient(80% 55% at 50% 38%,#2c231b,var(--v0) 72%) !important}
+  body.uo .calm-ring{background:radial-gradient(circle,rgba(201,162,78,.28),rgba(201,162,78,.04) 70%);border:1px solid rgba(201,162,78,.5)}
+  body.uo .calm-c b{font-family:var(--cn);color:#e8cf95;font-weight:400}
+  body.uo .calm-q{font-family:var(--cn);color:var(--ink);font-size:18px}
+  body.uo .calm-skip{color:var(--mute)}
+  body.uo .sos{background:var(--grain),radial-gradient(circle at 50% 30%,#2e1f18,var(--v0) 70%) !important}
+  body.uo .sos .n{font-family:var(--disp);color:#e8cf95}
+  body.uo .sosstep{background:var(--paper),linear-gradient(180deg,#ead9ae,var(--parch2)) !important;color:var(--pink) !important;border:1px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--trim) !important}
+  body.uo .sosstep b{color:var(--red) !important;font-family:var(--cn)}body.uo .sosstep small{color:var(--pink2) !important}
+  body.uo .breath,body.uo .full{background:var(--grain),radial-gradient(120% 55% at 50% 0%,#2a221b,var(--v0) 70%) !important}
+  body.uo .bcircle{border-color:rgba(201,162,78,.55) !important;background:radial-gradient(circle,rgba(201,162,78,.22),rgba(201,162,78,.03) 70%) !important}
+  body.uo .bcircle b{font-family:var(--cn);color:#e8cf95}
+  body.uo .bopts button.sel,body.uo .tabs button.sel{background:var(--paper),linear-gradient(180deg,#ead9ae,var(--parch2)) !important;color:var(--pink) !important;text-shadow:none !important}
+  body.uo .btn.ghost{background:transparent !important;box-shadow:inset 0 0 0 1px var(--trim2) !important}
+  body.uo .ghz,body.uo .gq{font-family:var(--cn);color:#e8cf95}
+  body.uo .gbar{background:#120d0a;border-radius:0}body.uo .gbar i{background:var(--trim)}
+  body.uo .sheet .panel{background:var(--grain),linear-gradient(180deg,#2a221b,var(--v1)) !important;border:1px solid var(--o);box-shadow:inset 0 0 0 1px var(--trim2),0 -6px 24px rgba(0,0,0,.5);border-radius:3px 3px 0 0 !important}
+  body.uo .panel input{background:#120e0b;border:1px solid var(--trim2);border-radius:3px;color:var(--ink)}
+  body.uo #road .skills .uohd,body.uo .gslot .uohd{background:rgba(43,29,18,.1) !important;color:var(--pink) !important;border-color:rgba(43,29,18,.35) !important}
+  body.uo #road .skills .uohd b{color:var(--red) !important}
+  body.uo #road .rdscroll{background:var(--paper),radial-gradient(120% 90% at 50% 40%,#ead9ae,var(--parch) 55%,var(--parch2)) !important;border:2px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--trim),inset 0 0 0 3px rgba(43,29,18,.85),inset 0 0 26px rgba(110,72,25,.3) !important}
+  body.uo #road .rdsvg polyline{stroke:var(--pink2) !important}
+  body.uo #road .rdn .bg{background:var(--grain),linear-gradient(180deg,#3a2e24,#1c1611) !important;border:1px solid var(--o) !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--trim2) !important;color:#e2c27e !important;font-family:var(--cn) !important}
+  body.uo #road .rdn.won .bg{background:linear-gradient(180deg,#4f8d6b,var(--jade)) !important}
+  body.uo #road .rdn.now .bg,body.uo #road .rdn.major .bg{box-shadow:inset 0 0 0 1px #d8b169,0 0 0 2px var(--red) !important}
+  body.uo #road .rdn .bl{background:rgba(255,248,225,.55) !important;border:1px solid rgba(43,29,18,.35) !important;border-radius:2px !important;color:var(--pink) !important;box-shadow:none !important}
+  body.uo #road .rdn .bl b{color:var(--red) !important;font-family:var(--cn) !important}
+  body.uo #road .rdn .bl small,body.uo #road .rdn .dl small{color:var(--pink2) !important}
+  body.uo #road .rdn .bl em{color:var(--red) !important}
+  body.uo #road .rdn .dt{background:var(--pink2) !important;border-color:var(--o) !important}
+  body.uo #road .rdn.g .dt{background:var(--jade) !important}body.uo #road .rdn.b .dt{background:var(--red) !important}
+  body.uo #road .rdpeak{color:rgba(43,29,18,.12) !important}
+  body.uo #road .rdreg{background:linear-gradient(180deg,rgba(110,72,25,.05),rgba(110,72,25,.13)) !important;border-top:1px dashed rgba(43,29,18,.35) !important}
+  body.uo #road .rgw{color:rgba(43,29,18,.07) !important;font-family:var(--cn) !important}
+  body.uo #road .rgn b{color:var(--pink) !important;font-family:var(--cn) !important}body.uo #road .rgn small{color:var(--pmute) !important}
+  @media (prefers-reduced-motion:reduce){body.uo .lbhero.is3d.turn{animation:none}}
 </style>
 </head>
-<body>
+<body class="uo">
 <div class="ink" aria-hidden="true"></div>
 <div class="lobby" id="lobby">
   <div class="lbbg" aria-hidden="true"></div>
   <div class="lbtop">
     <button class="lbplayer" id="lbPlayer" aria-label="角色 · Personaje"><span class="lbseal" id="lbSeal">凡</span><span class="lbpl"><b>修行者</b><small id="lbRank">凡人</small><span class="lbhearts" id="lbHearts">❤❤❤</span><span class="lbbar hpb" id="lbHpWrap"><em>♥</em><i class="lbhp"><i id="lbHp"></i></i><span id="lbHpN">100</span></span><span class="lbbar"><em>★</em><i class="lbxp"><i id="lbXpBar"></i></i></span></span></button>
-    <div class="lbcur"><span class="pill fire" id="lbStreak" role="button" tabindex="0" aria-label="Racha · ver calendario">🔥 <b>0</b></span><span class="pill gong">功 <b id="lbGong">0</b></span></div>
-    <button class="lbic" id="lbSet" aria-label="设置">⚙</button>
+    <div class="lbcur"><span class="pill fire" id="lbStreak" role="button" tabindex="0" aria-label="Racha · ver calendario"><span class="pg">连</span> <b>0</b></span><span class="pill gong"><span class="pg">功</span> <b id="lbGong">0</b></span></div>
+    <button class="lbic" id="lbSet" aria-label="设置 · Ajustes">设</button>
   </div>
   <div class="lbside L">
     <button class="lbbtn map" id="lbMap"><span class="ic">地</span><span>地图<small>Mapa</small></span><i class="bdg" id="bdMap" hidden></i></button>
@@ -793,7 +1014,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   <div class="lbstage">
     <button class="lbday" id="lbDay" aria-label="Ver calendario"><span id="lbDayN">第一天</span><small id="lbMeta">目标</small></button>
     <button class="lbbubble" id="lbBubble"><span id="lbMsg"></span></button>
-    <div class="lbhero" id="lbHeroSvg" role="button" aria-label="Girar al guerrero"></div>
+    <div class="lbhero" id="lbHeroSvg" role="button" tabindex="0" aria-label="Girar al guerrero"></div>
     <div class="lbpodium" aria-hidden="true"></div>
   </div>
   <div class="lbjournal" id="lbJournal" aria-live="polite"></div>
@@ -949,7 +1170,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 47</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 48</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -2489,6 +2710,7 @@ function heroTurn(d){heroDir=(heroDir+d+8)%8;const el=$('lbHeroSvg');el.innerHTM
   el.addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>28){heroTurn(dx>0?-1:1);x0=e.clientX;moved=true}});
   el.addEventListener('pointerup',()=>{if(x0!=null&&!moved)heroTurn(1);x0=null});
   el.addEventListener('pointercancel',()=>{x0=null});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();heroTurn(1)}else if(e.key==='ArrowLeft')heroTurn(-1);else if(e.key==='ArrowRight')heroTurn(1)});
   ['lobby','map'].forEach(set=>['base'].concat(H3_ORDER.map(x=>x[2])).forEach(n=>{const im=new Image();im.src='assets/hero/'+set+'/'+n+'.webp'}))})();
 function heroSVG(g){g=g||gearState();const O='#1b1b2f';let s='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">';
   s+='<ellipse cx="100" cy="236" rx="62" ry="11" fill="rgba(0,0,0,.22)"/>';
@@ -2676,7 +2898,7 @@ function uoProcess(){
 function uoDie(k){const c=CHR();c.hearts--;
   if(c.hearts<=0){(state.graves=state.graves||[]).push({gen:c.gen,born:c.bornDay,died:k,sk:{...c.sk},st:{...c.st}});c.dead=true;save();showGrave();return}
   c.ghost={t:Date.now(),day:k};c.hp=0;journal('☠ Moriste. Sos un fantasma 魂. Buscá el santuario para revivir.');save();
-  $('deathLost').textContent='Te quedan '+'❤'.repeat(c.hearts)+'. Completá la quest 还魂 para revivir.';$('deathSheet').classList.add('open')}
+  $('deathLost').textContent='Te quedan '+'♥'.repeat(c.hearts)+'. Completá la quest 还魂 para revivir.';$('deathSheet').classList.add('open')}
 async function questStatus(){const c=CHR();if(!c.ghost)return null;const after=c.ghost.day,f=state.foco;
   const ds=Object.keys(f).filter(k=>k>after);
   const q1=ds.some(k=>f[k]==='g'),q2=Object.entries(state.medit).some(([k,v])=>k>after&&v>=600);
@@ -2727,7 +2949,7 @@ $('lbLog').onclick=openLog;
 const _renderLobby2=renderLobby;renderLobby=function(){try{uoProcess()}catch(e){console.error(e)}
   _renderLobby2();const c=CHR(),mx=hpMax(),hp=Math.max(0,c.hp);
   $('lbHp').style.transform='scaleX('+(hp/mx)+')';$('lbHpN').textContent=hp+'/'+mx;$('lbHpWrap').classList.toggle('low',hp<=35);
-  $('lbHearts').textContent='❤'.repeat(Math.max(0,c.hearts))+'♡'.repeat(Math.max(0,MAXH-c.hearts));
+  $('lbHearts').textContent='♥'.repeat(Math.max(0,c.hearts))+'♡'.repeat(Math.max(0,MAXH-c.hearts));
   $('lbHeroSvg').classList.toggle('ghost',!!c.ghost);
   if(c.ghost){questStatus().then(q=>{if(!q)return;$('lbMsg').innerHTML='魂 Quest 还魂: '+['1 día 好','meditar 10 min','grabar un audio'].map((t,i)=>(q[i]?'✓ ':'○ ')+t).join(' · ')+(q.every(Boolean)?' — tocá para revivir':'')})}
   if(c.dead)showGrave();
