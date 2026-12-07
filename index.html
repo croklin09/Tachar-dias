@@ -1192,7 +1192,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 50</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 51</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -3013,7 +3013,7 @@ function wdSetup(){
   cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();wdTap(e.clientX-r.left,e.clientY-r.top)});
   new ResizeObserver(()=>wdDraw()).observe(cv);
 }
-function wdView(){const cv=$('wdCv'),w=cv.clientWidth,h=cv.clientHeight,s=wdState();const p=WD.pl||[s.x+.5,s.y+.5];const c=wdP(p[0],p[1],.9);return {w,h,cx:c[0]-w/2/WD.k,cy:c[1]-h/2/WD.k}}
+function wdView(){const cv=$('wdCv'),w=cv.clientWidth,h=cv.clientHeight,s=wdState();const p=WD.pl||[s.x+.5,s.y+.5];const c=wdP(p[0],p[1],.9);const off=WD.dlg&&$('wdDlg')?Math.min(h*.35,$('wdDlg').offsetHeight*.55):0;return {w,h,cx:c[0]-w/2/WD.k,cy:c[1]-(h/2-off)/WD.k+0}}
 function wdHeroLayers(){const g=gearState();return ['base'].concat(H3_ORDER.filter(([sl,id])=>g[sl]===id).map(x=>x[2]))}
 function wdDraw(){const cv=$('wdCv');if(!cv||!cv.clientWidth)return;const dpr=Math.min(3,window.devicePixelRatio||1),V=wdView(),k=WD.k,s=wdState();
   if(cv.width!==Math.round(V.w*dpr)){cv.width=Math.round(V.w*dpr);cv.height=Math.round(V.h*dpr)}
@@ -3073,8 +3073,8 @@ function wdArrive(){const f=WD.then;WD.then=null;const s=wdState();save();
   const o=wdObjAt(s.x,s.y);if(o==='moongate')wdTalkGate()}
 function wdFace(tx,ty){const s=wdState();const dx=tx-s.x,dy=ty-s.y;if(dx||dy)s.h=Math.round(Math.atan2(dx,-dy)*180/Math.PI)}
 function wdDlg(t,p,btns){WD.dlg=1;$('wdT').innerHTML=t;$('wdP').innerHTML=p;$('wdB').innerHTML=btns.map((b,i)=>'<button data-i="'+i+'" class="'+(b.cls||'')+'">'+b.t+'</button>').join('');
-  $('wdB').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=btns[+b.dataset.i].f;wdClose();f&&f()});$('wdDlg').classList.add('on');wdDraw()}
-function wdClose(){WD.dlg=null;$('wdDlg').classList.remove('on')}
+  $('wdB').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=btns[+b.dataset.i].f;wdClose();f&&f()});$('wdDlg').classList.add('on');requestAnimationFrame(wdDraw)}
+function wdClose(){WD.dlg=null;$('wdDlg').classList.remove('on');wdDraw()}
 var NPC_ACT={med:()=>$('lbMed').click(),box:()=>$('lbBox').click(),hz:()=>$('lbHz').click(),cook:()=>$('lbLog').click(),social:()=>$('lbLog').click(),care:()=>$('lbLog').click()};
 var NPC_TXT={monk:'Sentate conmigo. Diez minutos de silencio valen más que mil palabras.',boxer:'¡Guardia arriba! La sombra no perdona al que baja las manos.',teacher:'Un carácter por día y en un año leés poesía.',doctor:'Dormí temprano y dejá el celular afuera. Tu cuerpo te lo va a agradecer.',cook:'Cociná algo con tus manos. Lo que comés también es entrenamiento.',tea:'Siéntese, tome un té. Una charla nueva cambia el día.'};
 function wdTalkNpc(n){wdFace(n.x,n.y);const v=uoV?uoV(n.skill):0;
