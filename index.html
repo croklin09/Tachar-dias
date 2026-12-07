@@ -14,10 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<link href="assets/fonts/display.css" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E3%80%87%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8B%E4%B9%88%E4%B9%9D%E4%BA%8C%E4%BA%94%E4%BB%8A%E4%BB%8E%E4%BF%AE%E5%80%BC%E5%81%9C%E5%85%AB%E5%85%AD%E5%86%A5%E5%86%AC%E5%88%86%E5%88%9D%E5%8D%81%E5%8D%85%E5%8D%8A%E5%8F%8C%E5%90%97%E5%9B%9B%E5%A4%84%E5%A4%8F%E5%A4%A7%E5%A4%A9%E5%A7%8B%E5%AD%90%E5%AD%97%E5%AE%9C%E5%AF%92%E5%B0%8F%E5%BB%BF%E5%BC%80%E5%BD%95%E5%BD%B1%E5%BE%97%E5%BF%8C%E6%80%8E%E6%83%8A%E6%83%B3%E6%8B%B3%E6%98%8E%E6%98%A5%E6%9A%91%E6%9C%88%E6%9C%9B%E6%9E%9C%E6%A0%87%E6%A0%B7%E6%AD%A3%E6%B0%B4%E6%B1%89%E6%B8%85%E6%BB%A1%E7%99%BD%E7%99%BE%E7%9B%AE%E7%A7%8B%E7%A7%8D%E7%AB%8B%E7%AC%AC%E7%BB%93%E7%BB%AD%E7%BD%AE%E8%85%8A%E8%87%B3%E8%8A%92%E8%9B%B0%E8%AE%BE%E8%B0%B7%E8%BF%87%E8%BF%91%E8%BF%9E%E9%99%8D%E9%9B%A8%E9%9B%AA%E9%9B%B6%E9%9C%9C%E9%9C%B2%E9%9F%B3" rel="stylesheet">
 <link rel="stylesheet" href="assets/icons/style.css">
 <style>
   :root{--bg:#0d1310;--card:#131b17;--sunk:#0f1612;--line:#22302a;--ink:#ebe7dc;--ink2:#c9c8bb;--mute:#8e978c;--accent:#7cb58f;--accent2:#c9c8bb;--ok:#7cb58f;--bad:#d4796c;--amber:#d8a650;--seal:#c4473a;--brush:'Ma Shan Zheng','Noto Serif SC','Noto Serif CJK SC',serif;--moss:#4f8a63;--r-ctl:10px;--r-card:14px;--sans:'Geist','Noto Sans SC',system-ui,sans-serif;--mono:'Geist Mono','Noto Sans SC',ui-monospace,monospace;--serif:var(--sans)}
@@ -1084,6 +1083,8 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   .wdb button:active{background:rgba(43,29,18,.1)}
   .wdb button:focus-visible{outline:1px solid var(--red) !important;outline-offset:-1px}
   @media (prefers-reduced-motion:reduce){.wdlg::after{animation:none}}
+  body.uo .hes{font-family:var(--body) !important;font-size:11px;font-weight:400;color:var(--mute);letter-spacing:0;margin-left:6px;text-shadow:none}
+  body.uo .wd canvas:focus-visible{outline:1px solid var(--trim) !important;outline-offset:-1px}
   @media (prefers-reduced-motion:reduce){body.uo .lbhero.is3d.turn{animation:none}}
 </style>
 </head>
@@ -1123,7 +1124,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   </div>
 </div>
 <div class="gsheet" id="heroSheet" role="dialog" aria-modal="true" aria-labelledby="hsT">
-  <div class="gshead"><h3 id="hsT">角色 · Personaje</h3><button class="gx" data-close="heroSheet" aria-label="关闭">×</button></div>
+  <div class="gshead"><h3 id="hsT">角色 <small class="hes">Personaje</small></h3><button class="gx" data-close="heroSheet" aria-label="关闭">×</button></div>
   <div class="gtabs"><button class="on" data-ht="gear">装备<small>Equipo</small></button><button data-ht="skill">技能<small>Skills</small></button><button data-ht="gad">道具<small>Gadgets</small></button></div>
   <div class="gsbody">
     <div class="hspreview" id="hsPrev"></div>
@@ -1133,12 +1134,12 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   </div>
 </div>
 <div class="gsheet" id="questSheet" role="dialog" aria-modal="true" aria-labelledby="qsT">
-  <div class="gshead"><h3 id="qsT">任务 · Misiones de hoy</h3><button class="gx" data-close="questSheet" aria-label="关闭">×</button></div>
+  <div class="gshead"><h3 id="qsT">任务 <small class="hes">Misiones de hoy</small></h3><button class="gx" data-close="questSheet" aria-label="关闭">×</button></div>
   <div class="gsbody" id="qsBody"></div>
 </div>
 <button class="calback" id="calBack" aria-label="Volver al lobby">◀ 大厅</button>
 <div class="gsheet" id="logSheet" role="dialog" aria-modal="true" aria-labelledby="lgT">
-  <div class="gshead"><h3 id="lgT">记录 · Registrar</h3><button class="gx" data-close="logSheet" aria-label="关闭">×</button></div>
+  <div class="gshead"><h3 id="lgT">记录 <small class="hes">Registrar</small></h3><button class="gx" data-close="logSheet" aria-label="关闭">×</button></div>
   <div class="gsbody" id="logBody"></div>
 </div>
 <div class="gsheet death" id="graveSheet" role="alertdialog" aria-modal="true" aria-labelledby="gvT">
@@ -1239,7 +1240,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   <div class="panel">
     <h3>设置</h3>
     <label for="startIn">开始日期</label>
-    <input type="date" id="startIn">
+    <input type="date" id="startIn" name="start" autocomplete="off">
     <label for="goalIn">目标（天）</label>
     <p class="note" id="goalNote" style="margin:-2px 0 6px"></p>
     <input type="number" id="goalIn" name="goal" autocomplete="off" min="1" max="999" inputmode="numeric">
@@ -1269,7 +1270,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 54</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 55</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -2855,7 +2856,7 @@ function renderLobby(){
   $('lbSeal').textContent=rk.r[1].slice(-1);$('lbRank').textContent=rk.r[1]+' · '+rk.r[2];$('lbXpBar').style.transform='scaleX('+Math.max(.04,rk.pct)+')';
   $('lbStreak').querySelector('b').textContent=s;$('lbGong').textContent=xp;
   $('lbDayN').textContent='第'+cnNum(Math.max(1,s+(f[tk]==='g'?0:1)))+'天';
-  const M=curMeta?curMeta():null;$('lbMeta').textContent=M?('目标 '+(metaStats(M).pct!=null?Math.round(metaStats(M).pct*100)+'%':'')+' · 🏁 '+M.end.slice(5).replace('-','/')):'Tocá para ver el calendario';
+  const M=curMeta?curMeta():null;$('lbMeta').textContent=M?('目标 '+(metaStats(M).pct!=null?Math.round(metaStats(M).pct*100)+'%':'')+'  终 '+M.end.slice(5).replace('-','/')):'Tocá para ver el calendario';
   $('lbMsg').textContent=($('msg')&&$('msg').textContent)||'一天一天。';
   $('lbHeroSvg').innerHTML=hero3D(null,heroDir);
   const pb=$('lbPlay');pb.classList.remove('good','bad');
@@ -2906,8 +2907,8 @@ $('heroSheet').addEventListener('click',e=>{
 function openQuests(){renderQuests();$('questSheet').classList.add('open')}
 function renderQuests(){const k=todayK(),n=questDone(),claimed=(state.qClaims||[]).includes(k);
   $('qsBody').innerHTML=QUESTS.map(q=>{const ok=q.ok(k);return '<div class="qs'+(ok?' ok':'')+'"><span class="qsc">'+(ok?'✓':'')+'</span><div><b>'+q.zh+'</b><small>'+q.es+'</small></div></div>'}).join('')+
-   '<div class="gqrew"><span>3 de 4 → 🎁 灵符 (+1 paso) y +20 功</span><button class="lbplay sm" id="qClaim" '+(n>=3&&!claimed?'':'disabled')+'>'+(claimed?'✓ Reclamado':'Reclamar '+n+'/4')+'</button></div>';
-  $('qClaim').onclick=()=>{(state.qClaims=state.qClaims||[]).push(k);save();renderQuests();renderLobby();toast('🎁 灵符 +1 · +20 功')}}
+   '<div class="gqrew"><span>3 de 4 → 赏 灵符 (+1 paso) y +20 功</span><button class="lbplay sm" id="qClaim" '+(n>=3&&!claimed?'':'disabled')+'>'+(claimed?'✓ Reclamado':'Reclamar '+n+'/4')+'</button></div>';
+  $('qClaim').onclick=()=>{(state.qClaims=state.qClaims||[]).push(k);save();renderQuests();renderLobby();toast('赏 灵符 +1 · +20 功')}}
 // --- ajustes de juego: skill points, doble exp, pasos extra, amuleto, misiones en 功
 const _skXP=skXP;
 skXP=function(){const x=_skXP();const sp=state.spAlloc||{};Object.keys(x).forEach(k=>x[k]+=(sp[k]||0)*30);
@@ -2996,7 +2997,7 @@ function uoProcess(){
 }
 function uoDie(k){const c=CHR();c.hearts--;
   if(c.hearts<=0){(state.graves=state.graves||[]).push({gen:c.gen,born:c.bornDay,died:k,sk:{...c.sk},st:{...c.st}});c.dead=true;save();showGrave();return}
-  c.ghost={t:Date.now(),day:k};c.hp=0;journal('☠ Moriste. Sos un fantasma 魂. Buscá el santuario para revivir.');save();
+  c.ghost={t:Date.now(),day:k};c.hp=0;journal('Moriste. Sos un fantasma 魂. Buscá el santuario para revivir.');save();
   $('deathLost').textContent='Te quedan '+'♥'.repeat(c.hearts)+'. Completá la quest 还魂 para revivir.';$('deathSheet').classList.add('open')}
 async function questStatus(){const c=CHR();if(!c.ghost)return null;const after=c.ghost.day,f=state.foco;
   const ds=Object.keys(f).filter(k=>k>after);
@@ -3006,7 +3007,7 @@ async function questStatus(){const c=CHR();if(!c.ghost)return null;const after=c
 async function revive(){const c=CHR(),q=await questStatus();if(!q||!q.every(Boolean)){toast('Te falta completar la quest 还魂');return}
   Object.keys(c.sk).forEach(k=>c.sk[k]=Math.round(c.sk[k]*0.9*10)/10);
   const ga=gadAvail();state.gadUsed=state.gadUsed||{step:0,dbl:0,amu:0};['step','dbl','amu'].forEach(k=>{if(ga[k]>0)state.gadUsed[k]+=ga[k]});
-  c.ghost=null;c.hp=Math.round(hpMax()/2);save();journal('✨ Reviviste. Perdiste 10% de tus skills y tus gadgets.');renderLobby();renderHero&&renderHero()}
+  c.ghost=null;c.hp=Math.round(hpMax()/2);save();journal(' Reviviste. Perdiste 10% de tus skills y tus gadgets.');renderLobby();renderHero&&renderHero()}
 function showGrave(){const c=CHR(),gv=state.graves[state.graves.length-1];
   $('graveBody').innerHTML='<div class="tomb"><b>第'+cnNum(gv.gen)+'世</b><small>'+gv.born+' — '+gv.died+'</small>'+
    Object.entries(gv.sk).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>'<span>'+UOSK[k][0]+' '+v.toFixed(1)+'</span>').join('')+'</div>';
@@ -3082,12 +3083,13 @@ function wdSetup(){
   if(WD.ready)return;WD.ready=true;WD.objMap={};
   WORLD.objs.forEach(([x,y,t])=>{if(t==='door'){const wx=wdObjAt0(x-1,y)==='wall'||wdObjAt0(x+1,y)==='wall';t=wx?'door_x':'door_y'}WD.objMap[x+','+y]=t});
   function wdObjAt0(x,y){const o=WORLD.objs.find(q=>q[0]===x&&q[1]===y);return o&&o[2]}
-  const sc=$('mpScroll');sc.insertAdjacentHTML('beforeend','<div class="wd" id="wd"><canvas id="wdCv" aria-label="Mapa del mundo. Tocá para caminar."></canvas><div class="wdzone" id="wdZone"></div><div class="wdzoom"><button id="wdIn" aria-label="Acercar">＋</button><button id="wdOut" aria-label="Alejar">－</button><button id="wdHome" aria-label="Volver a la aldea">归</button></div></div>');
+  const sc=$('mpScroll');sc.insertAdjacentHTML('beforeend','<div class="wd" id="wd"><canvas id="wdCv" tabindex="0" aria-label="Mapa del mundo. Tocá para caminar o usá las flechas."></canvas><div class="wdzone" id="wdZone"></div><div class="wdzoom"><button id="wdIn" aria-label="Acercar">＋</button><button id="wdOut" aria-label="Alejar">－</button><button id="wdHome" aria-label="Volver a la aldea">归</button></div></div>');
   $('road').insertAdjacentHTML('beforeend','<div class="wdlg" id="wdDlg" role="dialog" aria-modal="false"><h4 id="wdT"></h4><p id="wdP"></p><div class="wdb" id="wdB"></div></div>');
   $('wdIn').onclick=()=>{WD.k=Math.min(1,WD.k*1.3);wdDraw()};$('wdOut').onclick=()=>{WD.k=Math.max(.2,WD.k/1.3);wdDraw()};
   $('wdHome').onclick=()=>wdTalkGate(true);
   const cv=$('wdCv');
   cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();wdTap(e.clientX-r.left,e.clientY-r.top)});
+  cv.addEventListener('keydown',e=>{const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();const s=wdState();if(wdWalk(s.x+d[0],s.y+d[1]))wdGo(s.x+d[0],s.y+d[1],false)});
   new ResizeObserver(()=>wdDraw()).observe(cv);
 }
 function wdView(){const cv=$('wdCv'),w=cv.clientWidth,h=cv.clientHeight,s=wdState();const p=WD.pl||[s.x+.5,s.y+.5];const c=wdP(p[0],p[1],.9);return {w,h,cx:c[0]-w/2/WD.k,cy:c[1]-h/2/WD.k}}
@@ -3173,7 +3175,7 @@ function wdWin(d){const g=GUARDS[d.gi],m=mpState();const key=g.c+','+g.r;if(!m.w
   wdDlg(g.final?'心魔已斩 <small>La Meta</small>':'斩 <small>'+g.zh+'</small>',g.final?'Venciste al demonio interior. 修行圆满.':'El camino está abierto. +40 功',[{t:'好 · Seguir',cls:'pri'}])}
 function wdDie(d){const g=GUARDS[d.gi],c=CHR(),s=wdState();
   c.hearts--;if(c.hearts<=0){(state.graves=state.graves||[]).push({gen:c.gen,born:c.bornDay,died:todayK(),sk:{...c.sk},st:{...c.st},by:g.zh});c.dead=true;save();closeRoadSafe();showGrave();return}
-  journal('☠ '+g.zh+' te mató. Perdiste un ♥. Volviste a la aldea.');s.x=WORLD.spawn[0];s.y=WORLD.spawn[1];WD.path=[];WD.pl=null;save();
+  journal(''+g.zh+' te mató. Perdiste un ♥. Volviste a la aldea.');s.x=WORLD.spawn[0];s.y=WORLD.spawn[1];WD.path=[];WD.pl=null;save();
   try{renderLobby()}catch(e){}
   wdDlg('你倒下了 <small>Caíste</small>',g.zh+' fue más fuerte. Te quedan '+'♥'.repeat(c.hearts)+'.<br>Volvés a la aldea. Entrená y volvé.',[{t:'好 · Entendido',cls:'pri'}])}
 renderMap=function(){wdSetup();const s=wdState();$('mpBoard').style.display='none';
