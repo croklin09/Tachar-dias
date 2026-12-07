@@ -1007,6 +1007,83 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
   .wdb button.pri{color:#f5e6c4;background:var(--grain),linear-gradient(180deg,#bd3b2e,var(--red) 50%,var(--red2));box-shadow:inset 0 0 0 1px #d8b169,0 2px 0 #0e0b08}
   .wdb button.bad{color:#f08a74}
   .wdb button:active{transform:translateY(1px)}
+  /* ---------- 精致 · delicadeza: menos peso, piezas más chicas ---------- */
+  body.uo{--hair:inset 0 0 0 1px rgba(176,141,82,.38);--lift:0 1px 0 rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.28)}
+  /* HUD del lobby: marcos finos y translúcidos */
+  body.uo .lbplayer,body.uo .pill,body.uo .lbic,body.uo .lbbtn,body.uo .lbfit,body.uo .lbday,body.uo .calback{
+    background:linear-gradient(180deg,rgba(40,31,24,.78),rgba(22,17,13,.82)) !important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    border:1px solid rgba(14,11,8,.8) !important;box-shadow:var(--hair),var(--lift) !important}
+  body.uo .lbtop{gap:6px}
+  body.uo .lbplayer{padding:4px 9px 4px 4px;gap:7px}
+  body.uo .lbseal{width:30px;height:30px;font-size:17px;box-shadow:inset 0 0 0 1px rgba(216,177,105,.7)}
+  body.uo .lbpl b{font-size:13px}body.uo .lbpl small{font-size:10px}
+  body.uo .lbhearts{font-size:10px;letter-spacing:1px}
+  body.uo .lbhp,body.uo .lbxp{height:4px;box-shadow:none;border-color:rgba(14,11,8,.9)}
+  body.uo .lbbar span{font-size:9.5px}
+  body.uo .lbcur{gap:3px}
+  body.uo .pill{min-width:54px;padding:1px 8px;font-size:12.5px}body.uo .pill .pg{font-size:12px}
+  body.uo .lbic{width:32px;height:32px;font-size:15px}
+  body.uo .lbside{gap:6px}
+  body.uo .lbbtn{width:48px;padding:5px 0 4px;gap:0}
+  body.uo .lbbtn .ic{font-size:20px;text-shadow:0 1px 0 #000}
+  body.uo .lbbtn>span:nth-child(2){font-size:9.5px;color:var(--ink2);line-height:1.15}
+  body.uo .lbbtn small{display:none}
+  body.uo .bdg{top:-5px;right:-5px;min-width:15px;height:15px;font-size:9px;line-height:13px;padding:0 3px}
+  body.uo .lbday{padding:3px 12px 2px;font-size:16px}body.uo .lbday small{font-size:9.5px}
+  body.uo .lbbubble{font-size:12.5px;padding:5px 10px;box-shadow:inset 0 0 0 1px rgba(176,141,82,.55),0 1px 0 #0e0b08,0 3px 8px rgba(0,0,0,.35) !important;border-width:1px !important}
+  body.uo .lbbottom{gap:8px}
+  body.uo .lbplay{min-height:46px;font-size:19px;letter-spacing:.08em;border-width:1px !important;box-shadow:inset 0 0 0 1px rgba(216,177,105,.55),0 1px 0 #0e0b08,0 3px 8px rgba(0,0,0,.35) !important}
+  body.uo .lbfit{width:58px;font-size:11.5px}body.uo .lbfit b{font-size:16px}
+  @media (max-height:720px){body.uo .lbbtn{width:44px}body.uo .lbbtn .ic{font-size:18px}body.uo .lbplay{min-height:42px;font-size:17px}}
+  /* diálogo del mapa: pergamino chico */
+  .wdlg{left:50% !important;right:auto !important;transform:translateX(-50%);width:min(300px,calc(100% - 24px));padding:9px 11px 9px !important;border-width:1px !important;
+    box-shadow:inset 0 0 0 1px rgba(176,141,82,.6),0 1px 0 #0e0b08,0 4px 14px rgba(0,0,0,.45) !important}
+  .wdlg h4{font-size:16px !important;margin:0 0 2px !important}.wdlg h4 small{font-size:10.5px !important}
+  .wdlg p{font-size:12.5px !important;line-height:1.4 !important;margin:0 0 8px !important}
+  .wdsk{font-size:11px !important;margin-top:3px !important}
+  .wdb{flex-direction:row !important;flex-wrap:wrap;gap:5px !important}
+  .wdb button{flex:1 1 auto;min-height:30px !important;padding:0 10px;font-size:13px !important;box-shadow:inset 0 0 0 1px rgba(176,141,82,.4),0 1px 0 #0e0b08 !important}
+  .wdb button.pri{box-shadow:inset 0 0 0 1px rgba(216,177,105,.6),0 1px 0 #0e0b08 !important}
+  .wdzone{padding:2px 8px}.wdzone b{font-size:13px}.wdzone small{font-size:9px}
+  .wdzoom button{width:28px;height:28px;font-size:13px}
+  /* otros diálogos */
+  body.uo .dsbox{max-width:290px;padding:16px 14px 12px;gap:4px}
+  body.uo .dsicon{width:48px;height:48px;font-size:28px;margin-top:-38px}
+  body.uo .dsbox h3{font-size:22px !important}body.uo .dsbox p{font-size:12.5px}
+  body.uo .dsbox .lbplay{min-height:38px;font-size:16px}
+  body.uo #road .chbox{max-width:310px !important;padding:16px 14px 12px !important}
+  /* pergaminos y pestañas más finos en todas las hojas */
+  body.uo .gslot,body.uo .gskill,body.uo .gcard,body.uo .qs,body.uo .uosk,body.uo .uost,body.uo .logb,body.uo .logfoc,body.uo #road .rdtop,body.uo #road .skills{
+    border-width:1px !important;box-shadow:inset 0 0 0 1px rgba(176,141,82,.5),inset 0 0 16px rgba(110,72,25,.18),0 1px 0 #0e0b08,0 2px 6px rgba(0,0,0,.3) !important}
+  body.uo .gtabs button,body.uo #road .rdtabs button,body.uo .gx,body.uo #road .rdx,body.uo .guse,body.uo .gplus{box-shadow:var(--hair),0 1px 0 #0e0b08 !important}
+  body.uo .gtabs button,body.uo #road .rdtabs button{padding:4px 2px !important;font-size:14px !important}
+  body.uo .gx,body.uo #road .rdx{width:32px !important;height:32px !important;font-size:14px !important}
+  body.uo .gshead h3,body.uo #road .rdtitle{font-size:18px !important}
+  body.uo #road .rdtop{padding:8px 10px !important;gap:9px !important}
+  body.uo #road .rdseal{width:36px !important;height:36px !important;font-size:20px !important}
+  body.uo #road .rdurge{padding:4px 8px !important;font-size:13px !important}
+  body.uo .uog,body.uo .gsk{width:28px !important;height:28px !important;font-size:16px !important}
+  body.uo .gci{width:40px !important;height:40px !important;font-size:22px !important}
+  body.uo .uosk{padding:5px 8px !important}
+  body.uo .lbplay:not(.lobby .lbplay){}
+  /* diálogo estilo Pokémon: caja de texto abajo + menú chico arriba a la derecha */
+  .wdlg{left:10px !important;right:10px !important;transform:none !important;width:auto !important;bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+    padding:8px 12px 10px !important;min-height:64px;border:2px solid #0e0b08 !important;
+    box-shadow:inset 0 0 0 2px #e9d8ab,inset 0 0 0 3px rgba(43,29,18,.75),0 3px 10px rgba(0,0,0,.45) !important}
+  .wdlg h4{font-size:14px !important;margin:0 0 1px !important}
+  .wdlg p{font-size:13px !important;line-height:1.45 !important;margin:0 !important;min-height:2.9em;cursor:pointer}
+  .wdlg::after{content:'▼';position:absolute;right:10px;bottom:5px;font-size:9px;color:var(--pink2);animation:gbblink2 .8s steps(2) infinite}
+  .wdb{position:absolute;right:0;bottom:calc(100% + 6px);display:flex !important;flex-direction:column !important;gap:0 !important;padding:5px 4px;min-width:140px;
+    background:var(--paper),linear-gradient(180deg,#ead9ae,var(--parch2));border:2px solid #0e0b08;border-radius:3px;
+    box-shadow:inset 0 0 0 2px #e9d8ab,inset 0 0 0 3px rgba(43,29,18,.75),0 3px 10px rgba(0,0,0,.45)}
+  .wdb button,.wdb button.pri,.wdb button.bad{all:unset;box-sizing:border-box;display:block;position:relative;padding:5px 12px 5px 20px !important;min-height:0 !important;
+    font-family:var(--cn) !important;font-size:14px !important;color:var(--pink) !important;cursor:pointer;border-radius:2px;white-space:nowrap}
+  .wdb button.bad{color:var(--red) !important}
+  .wdb button::before{content:'▶';position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--red);opacity:0}
+  .wdb button.pri::before,.wdb button:hover::before,.wdb button:focus-visible::before{opacity:1}
+  .wdb button:active{background:rgba(43,29,18,.1)}
+  .wdb button:focus-visible{outline:1px solid var(--red) !important;outline-offset:-1px}
+  @media (prefers-reduced-motion:reduce){.wdlg::after{animation:none}}
   @media (prefers-reduced-motion:reduce){body.uo .lbhero.is3d.turn{animation:none}}
 </style>
 </head>
@@ -1192,7 +1269,7 @@ position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;back
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 51</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 53</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -3013,7 +3090,7 @@ function wdSetup(){
   cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();wdTap(e.clientX-r.left,e.clientY-r.top)});
   new ResizeObserver(()=>wdDraw()).observe(cv);
 }
-function wdView(){const cv=$('wdCv'),w=cv.clientWidth,h=cv.clientHeight,s=wdState();const p=WD.pl||[s.x+.5,s.y+.5];const c=wdP(p[0],p[1],.9);const off=WD.dlg&&$('wdDlg')?Math.min(h*.35,$('wdDlg').offsetHeight*.55):0;return {w,h,cx:c[0]-w/2/WD.k,cy:c[1]-(h/2-off)/WD.k+0}}
+function wdView(){const cv=$('wdCv'),w=cv.clientWidth,h=cv.clientHeight,s=wdState();const p=WD.pl||[s.x+.5,s.y+.5];const c=wdP(p[0],p[1],.9);return {w,h,cx:c[0]-w/2/WD.k,cy:c[1]-h/2/WD.k}}
 function wdHeroLayers(){const g=gearState();return ['base'].concat(H3_ORDER.filter(([sl,id])=>g[sl]===id).map(x=>x[2]))}
 function wdDraw(){const cv=$('wdCv');if(!cv||!cv.clientWidth)return;const dpr=Math.min(3,window.devicePixelRatio||1),V=wdView(),k=WD.k,s=wdState();
   if(cv.width!==Math.round(V.w*dpr)){cv.width=Math.round(V.w*dpr);cv.height=Math.round(V.h*dpr)}
@@ -3072,9 +3149,10 @@ function wdArrive(){const f=WD.then;WD.then=null;const s=wdState();save();
   if(f){f();return}
   const o=wdObjAt(s.x,s.y);if(o==='moongate')wdTalkGate()}
 function wdFace(tx,ty){const s=wdState();const dx=tx-s.x,dy=ty-s.y;if(dx||dy)s.h=Math.round(Math.atan2(dx,-dy)*180/Math.PI)}
-function wdDlg(t,p,btns){WD.dlg=1;$('wdT').innerHTML=t;$('wdP').innerHTML=p;$('wdB').innerHTML=btns.map((b,i)=>'<button data-i="'+i+'" class="'+(b.cls||'')+'">'+b.t+'</button>').join('');
-  $('wdB').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=btns[+b.dataset.i].f;wdClose();f&&f()});$('wdDlg').classList.add('on');requestAnimationFrame(wdDraw)}
-function wdClose(){WD.dlg=null;$('wdDlg').classList.remove('on');wdDraw()}
+function wdType(el,html){clearInterval(WD.tt);el.innerHTML=html;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push([tw.currentNode,tw.currentNode.data]);ns.forEach(n=>n[0].data='');let i=0,j=0;WD.tt=setInterval(()=>{if(i>=ns.length){clearInterval(WD.tt);return}const [n,d]=ns[i];j+=2;n.data=d.slice(0,j);if(j>=d.length){i++;j=0}},22);el.onclick=()=>{clearInterval(WD.tt);ns.forEach(([n,d])=>n.data=d)}}
+function wdDlg(t,p,btns){WD.dlg=1;$('wdT').innerHTML=t;wdType($('wdP'),p);$('wdB').innerHTML=btns.map((b,i)=>'<button data-i="'+i+'" class="'+(b.cls||'')+'">'+b.t+'</button>').join('');
+  $('wdB').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=btns[+b.dataset.i].f;wdClose();f&&f()});$('wdDlg').classList.add('on')}
+function wdClose(){clearInterval(WD.tt);WD.dlg=null;$('wdDlg').classList.remove('on')}
 var NPC_ACT={med:()=>$('lbMed').click(),box:()=>$('lbBox').click(),hz:()=>$('lbHz').click(),cook:()=>$('lbLog').click(),social:()=>$('lbLog').click(),care:()=>$('lbLog').click()};
 var NPC_TXT={monk:'Sentate conmigo. Diez minutos de silencio valen más que mil palabras.',boxer:'¡Guardia arriba! La sombra no perdona al que baja las manos.',teacher:'Un carácter por día y en un año leés poesía.',doctor:'Dormí temprano y dejá el celular afuera. Tu cuerpo te lo va a agradecer.',cook:'Cociná algo con tus manos. Lo que comés también es entrenamiento.',tea:'Siéntese, tome un té. Una charla nueva cambia el día.'};
 function wdTalkNpc(n){wdFace(n.x,n.y);const v=uoV?uoV(n.skill):0;
