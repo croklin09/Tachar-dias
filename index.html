@@ -648,7 +648,7 @@
     <div class="row"><button id="exportBtn">导出备份</button><button id="importBtn">导入</button></div>
     <input type="file" id="importIn" accept="application/json" hidden>
     <div class="row"><button class="danger" id="resetBtn">清除所有记录</button></div>
-    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 40</p>
+    <p class="note" style="text-align:center;margin-top:14px" translate="no">版本 40.1</p>
   </div>
 </div>
 <div class="sheet" id="emoSheet" role="dialog" aria-modal="true" aria-labelledby="emoTitle">
@@ -1295,7 +1295,9 @@ $('newMeta').onclick=()=>$('openSet').click();
 $('saveSet').onclick=()=>{state.reasons=[0,1,2,3,4].map(i=>$('r'+i).value.trim()).filter(Boolean);if($('startIn').value)state.start=$('startIn').value;if(!curMeta()){const g=parseInt($('goalIn').value,10);if(g>0)declareMeta(g)}save();render();$('setSheet').classList.remove('open')};
 $('resetBtn').onclick=e=>{const b=e.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='再点一下确认';return}state.marked=[];state.foco={};save();render();$('setSheet').classList.remove('open')};
 $('exportBtn').onclick=()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const nm='yitian-backup-'+todayK()+'.json',js=JSON.stringify(state,null,2);
+  if(window.YitianAndroid){YitianAndroid.saveBackup(nm,js);return}
+  const blob=new Blob([js],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yitian-backup-'+todayK()+'.json';document.body.appendChild(a);a.click();a.remove();
   toast('备份已下载（不含录音）');
 };
